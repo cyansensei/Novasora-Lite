@@ -1,0 +1,298 @@
+/* =====================================================================
+   HALAMAN SETUP LAYAR PENUH (pastel biru, gaya game)
+   ===================================================================== */
+#sp {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  opacity: 0;
+  transform: translateX(26px);
+  pointer-events: none;
+  transition:
+    opacity 0.25s,
+    transform 0.32s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+#sp.on {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.spf {
+  width: 434px;
+  padding: 14px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  overflow-y: auto;
+}
+.splist {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 12px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.splist::-webkit-scrollbar,
+.spf::-webkit-scrollbar {
+  width: 7px;
+}
+.splist::-webkit-scrollbar-thumb,
+.spf::-webkit-scrollbar-thumb {
+  background: #aecbed;
+  border-radius: 4px;
+}
+.spbtn {
+  height: 58px;
+  border-radius: 16px;
+  font-weight: 800;
+  font-size: 20px;
+  color: #fff;
+  background: linear-gradient(#8fd2ff, #4a9cf0);
+  box-shadow: 0 4px 0 #3a7bc8;
+  text-shadow: 0 1px 2px rgba(20, 70, 150, 0.45);
+  transition:
+    transform 0.1s,
+    box-shadow 0.1s;
+}
+.spbtn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #3a7bc8;
+}
+.spbtn.alt {
+  background: linear-gradient(#fff, #e4effc);
+  color: #4a6d9c;
+  box-shadow: 0 4px 0 #bcd2ec;
+  text-shadow: none;
+}
+.spbtn.alt:active {
+  box-shadow: 0 1px 0 #bcd2ec;
+}
+#fTL {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+#fTL button {
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: inset 0 0 0 2px #cfe1f7;
+  font-weight: 800;
+  font-size: 15px;
+  color: #3d5f8c;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#fTL button.on {
+  background: linear-gradient(#27487c, #173360);
+  color: #ffe600;
+  box-shadow: none;
+}
+/* tombol konfirmasi (anti salah pencet) */
+/* popup form setup (tengah layar) */
+/* popup konfirmasi (hapus, selesai, reset) */
+#cfOv {
+  position: absolute;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+}
+#cfOv.on {
+  opacity: 1;
+  pointer-events: auto;
+}
+.cfpop {
+  width: 420px;
+  max-width: calc(100% - 40px);
+  padding: 22px 22px 18px;
+  will-change: transform;
+}
+.cft {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.cfx {
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.45;
+  word-break: break-word;
+}
+.cfx:empty {
+  display: none;
+}
+.cfa {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+.spbtn.danger {
+  background: linear-gradient(#ff8b7d, #e0483c);
+  box-shadow: 0 4px 0 #a82a1f;
+}
+.spbtn.danger:active {
+  box-shadow: 0 1px 0 #a82a1f;
+}
+/* popup progres Challenge / Achievement */
+.pc.tap {
+  cursor: pointer;
+}
+#pgOv {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 35, 75, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease-out;
+}
+#pgOv.on {
+  opacity: 1;
+  pointer-events: auto;
+}
+.pgpop {
+  width: 460px;
+  max-width: calc(100% - 40px);
+  padding: 20px 22px 18px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow:
+    0 12px 34px rgba(10, 30, 70, 0.4),
+    inset 0 0 0 2px #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transform: scale(0.94);
+  transition: transform 0.2s cubic-bezier(0.22, 0.8, 0.3, 1);
+  will-change: transform;
+}
+#pgOv.on .pgpop {
+  transform: scale(1);
+}
+.pgpop .ptag {
+  font-size: 14px;
+  font-weight: 800;
+  color: #5b8aa3;
+}
+.pgpop .ptt {
+  font-size: 24px;
+  font-weight: 800;
+  color: #2a4a78;
+  line-height: 1.2;
+  word-break: break-word;
+}
+.pgpop .prw {
+  font-size: 15px;
+  font-weight: 800;
+  color: #4d8099;
+}
+.pgpop .pbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.pgpop .pbar .b2 {
+  flex: 1;
+  height: 22px;
+  border-radius: 12px;
+  background: #d9eff4;
+  overflow: hidden;
+}
+.pgpop .pbar .b2 i {
+  display: block;
+  height: 100%;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #8de3f2, #37c8ff);
+  transition: width 0.25s;
+}
+.pgpop .pbar span {
+  min-width: 70px;
+  text-align: right;
+  font-size: 20px;
+  font-weight: 800;
+  color: #2f5d78;
+}
+.pgpop .pplus {
+  height: 64px;
+  border-radius: 16px;
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1;
+  color: #fff;
+  background: linear-gradient(#86def0, #38b8e6);
+  box-shadow: 0 4px 0 #2b93bb;
+}
+.pgpop .pplus:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #2b93bb;
+}
+.pgpop .pplus:disabled {
+  background: #d6e8ee;
+  color: #8fb0bd;
+  box-shadow: none;
+  transform: none;
+}
+.pgpop .pacts {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 10px;
+  margin-top: 4px;
+}
+#fTL {
+  max-height: 128px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+/* halaman Task (harian / mingguan) */
+.pgseg {
+  position: absolute;
+  top: 86px;
+  display: none;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: inset 0 0 0 2px #cdeef5;
+}
+.pgseg button {
+  height: 36px;
+  padding: 0 22px;
+  border-radius: 16px;
+  font-weight: 800;
+  font-size: 16px;
+  color: #4d8099;
+}
+.pgseg button.on {
+  background: linear-gradient(#86def0, #38b8e6);
+  color: #fff;
+  box-shadow: 0 2px 0 #2b93bb;
+}
+.toast {
+  top: auto;
+  bottom: 92px;
+  transform: translate(-50%, 14px);
+}
+.toast.show {
+  transform: translate(-50%, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

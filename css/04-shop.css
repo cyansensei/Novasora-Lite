@@ -1,0 +1,420 @@
+/* ===== SHOP (skala 0.64 dari gambar referensi) ===== */
+#shop {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  opacity: 0;
+  transform: translateX(26px);
+  pointer-events: none;
+  transition:
+    opacity 0.25s,
+    transform 0.32s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+#shop.on {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.sbar {
+  position: absolute;
+  top: 0;
+  width: 1178px;
+  height: 37px;
+  background: #f6f7f9;
+  border-radius: 0 0 7px 7px;
+  box-shadow: 0 3px 6px rgba(40, 70, 120, 0.3);
+}
+.sbar > * {
+  position: absolute;
+}
+.sback {
+  left: 31px;
+  top: 4px;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  z-index: 3;
+}
+.sback svg {
+  width: 55px;
+  height: 55px;
+}
+.stitle {
+  left: 104px;
+  top: 0;
+  height: 37px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 27px;
+  font-weight: 800;
+  color: #26405f;
+}
+.stitle i {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  background: #1c3150;
+  color: #fff;
+  font:
+    800 15px/22px 'Noto Sans',
+    sans-serif;
+  text-align: center;
+}
+.sres {
+  top: 0;
+  height: 37px;
+  display: flex;
+  align-items: center;
+  font-size: 19px;
+  font-weight: 700;
+  color: #26405f;
+  letter-spacing: -0.2px;
+}
+.sres svg {
+  display: block;
+  flex: none;
+}
+.sres.e svg {
+  width: 20px;
+  height: 26px;
+  margin-right: 8px;
+}
+.sres.c svg {
+  width: 34px;
+  height: 30px;
+  margin-right: 6px;
+}
+.sres.d svg {
+  width: 25px;
+  height: 30px;
+  margin-right: 9px;
+}
+.sbar .sp {
+  width: 26px;
+  height: 26px;
+  top: 6px;
+  padding: 0;
+}
+.sbar .sp svg {
+  width: 26px;
+  height: 26px;
+}
+.sbar .sl {
+  top: 8px;
+  width: 2px;
+  height: 22px;
+  background: rgba(150, 168, 200, 0.45);
+  transform: skewX(-12deg);
+}
+.sbar .si {
+  top: 5px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+}
+.sbar .si svg {
+  width: 100%;
+  height: 100%;
+}
+.sbar button:active {
+  transform: scale(0.9);
+}
+.stabs {
+  position: absolute;
+  top: 97px;
+  width: 210px;
+}
+.stab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 200px;
+  height: 58px;
+  margin-bottom: 13px;
+  padding-left: 30px;
+  font-size: 22px;
+  color: #26405f;
+  background: #f6f7f9;
+  box-shadow: 0 2px 3px rgba(40, 70, 120, 0.25);
+  text-align: left;
+}
+.stab svg {
+  width: 26px;
+  height: 24px;
+  flex: none;
+}
+.stab.sel {
+  width: 206px;
+  height: 60px;
+  color: #ffe600;
+  font-style: italic;
+  background: linear-gradient(#233f70, #162f5c);
+  box-shadow: 0 3px 5px rgba(10, 30, 70, 0.4);
+  clip-path: polygon(0 0, 100% 0, 96% 100%, 0 100%);
+}
+.stab:active {
+  filter: brightness(0.95);
+}
+.sframe {
+  position: absolute;
+  top: 108px;
+  width: 566px;
+  bottom: 22px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.5);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.85),
+    inset 0 1px 6px rgba(255, 255, 255, 0.6),
+    0 0 0 1px rgba(150, 178, 214, 0.22),
+    0 4px 14px rgba(40, 70, 120, 0.14);
+}
+/* daftar produk menggulung di dalam bingkai: pita atas/bawah (8px) tetap diam, tepi isi memudar halus */
+.sgrid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 8px;
+  bottom: 8px;
+  padding: 10px 12px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  display: grid;
+  grid-template-columns: repeat(4, 131px);
+  gap: 8px 6px;
+  align-content: start;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 9px, #000 calc(100% - 9px), transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 9px, #000 calc(100% - 9px), transparent 100%);
+}
+.sgrid::-webkit-scrollbar {
+  display: none;
+}
+.sempty {
+  grid-column: 1/-1;
+  align-self: center;
+  padding: 120px 0;
+  text-align: center;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #6b82a6;
+}
+/* kartu produk: template mengikuti referensi (131x221 = rasio 290x484). Tanpa kotak kecil & tanpa ikon produk. */
+.scard {
+  position: relative;
+  height: 221px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 9px 10px 12px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #f0f3f6 0%, #e1e5ea 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.9),
+    inset 0 1px 4px rgba(255, 255, 255, 0.7),
+    0 0 0 1px rgba(150, 170, 198, 0.28),
+    0 3px 7px rgba(50, 75, 115, 0.13);
+}
+.scard::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(62deg, transparent 0 30%, rgba(255, 255, 255, 0.38) 30% 52%, transparent 52%),
+    linear-gradient(-58deg, transparent 0 58%, rgba(255, 255, 255, 0.3) 58% 80%, transparent 80%);
+}
+.sname {
+  position: relative;
+  width: 100%;
+  height: 33px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.45px;
+  color: #25405f;
+  border-bottom: 2px solid #b9c2cb;
+  margin-bottom: 0;
+}
+.sname.m {
+  font-size: 11px;
+  letter-spacing: -0.2px;
+}
+.sname.s {
+  font-size: 10px;
+  letter-spacing: -0.2px;
+}
+.simg {
+  position: relative;
+  width: 90px;
+  height: 79px;
+  margin-top: 16px;
+  flex: none;
+}
+.simg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9px;
+  transform: skewX(-8deg);
+  background: linear-gradient(180deg, #fdfdfd 0%, #f2f4f6 100%);
+  box-shadow:
+    inset 0 0 0 2px #fff,
+    0 2px 3px rgba(60, 80, 110, 0.25),
+    0 0 0 1px #dfe4ea;
+}
+.simg::after {
+  content: '';
+  position: absolute;
+  inset: 3px 4px;
+  border-radius: 7px;
+  transform: skewX(-8deg);
+  pointer-events: none;
+  background:
+    linear-gradient(135deg, transparent 0 38%, rgba(190, 200, 212, 0.15) 38% 50%, transparent 52%),
+    linear-gradient(45deg, transparent 0 46%, rgba(190, 200, 212, 0.12) 46% 57%, transparent 60%);
+}
+.sx {
+  position: absolute;
+  z-index: 1;
+  right: 6px;
+  bottom: 4px;
+  font-size: 16px;
+  font-style: italic;
+  font-weight: 900;
+  line-height: 1;
+  color: #1f3b5c;
+  text-shadow:
+    -1px -1px 0 #fff,
+    1px -1px 0 #fff,
+    -1px 1px 0 #fff,
+    1px 1px 0 #fff;
+}
+/* tombol Purchase: jajargenjang biru muda + bar harga navy + ikon mata uang menonjol di kiri (mengikuti referensi) */
+.sbuy {
+  position: relative;
+  margin-top: auto;
+  width: 118px;
+  height: 56px;
+  display: block;
+  transform: scale(0.958);
+}
+.sbg {
+  position: absolute;
+  left: 6px;
+  top: 0;
+  width: 106px;
+  height: 56px;
+  transform: skewX(-10deg);
+  overflow: hidden;
+}
+.sbg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.sprice {
+  position: absolute;
+  inset: 0;
+  display: block;
+  color: #fff;
+}
+.sprice .pbar {
+  position: absolute;
+  left: 26px;
+  top: 4px;
+  right: 9px;
+  height: 21px;
+  transform: skewX(-10deg);
+}
+.sprice svg {
+  position: absolute;
+  left: 5px;
+  top: -1px;
+  width: 30px;
+  height: 25px;
+  transform: rotate(-4deg);
+  filter: drop-shadow(0 1px 1px rgba(60, 40, 0, 0.35));
+}
+.sprice svg.cr {
+  filter: hue-rotate(13deg) saturate(1.1) brightness(1.1) drop-shadow(0 1px 1px rgba(60, 40, 0, 0.35));
+}
+.sprice b.long {
+  font-size: 14px;
+  left: 40px;
+  right: 12px;
+}
+.sprice b {
+  position: absolute;
+  left: 36px;
+  right: 13px;
+  top: 4px;
+  height: 21px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.sbtn {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 27px;
+  bottom: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  line-height: 1;
+  letter-spacing: -0.1px;
+}
+
+/* Purchase: versi lebih halus, kalem, tenang (bentuk tetap) */
+.sbuy {
+  transition:
+    transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.22s ease;
+  filter: drop-shadow(0 3px 4px rgba(60, 110, 160, 0.2));
+}
+.sbuy:hover {
+  transform: scale(0.958) translateY(-1px);
+  filter: drop-shadow(0 4px 6px rgba(60, 110, 160, 0.24));
+}
+.sbuy:active {
+  transform: scale(0.958) translateY(1px);
+  filter: drop-shadow(0 1px 2px rgba(60, 110, 160, 0.2));
+}
+.sbg {
+  border-radius: 12px;
+  background: linear-gradient(180deg, #a2e5fd 0%, #85d8f9 55%, #74cef6 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+.sbg::after {
+  background:
+    linear-gradient(110deg, transparent 0 66%, rgba(80, 170, 240, 0.16) 66% 100%),
+    linear-gradient(60deg, transparent 0 44%, rgba(255, 255, 255, 0.14) 44% 70%, transparent 70%);
+}
+.sprice .pbar {
+  border-radius: 8px;
+  background: linear-gradient(#456287, #3b5779);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.sbtn {
+  color: #2b5a86;
+  font-weight: 700;
+}

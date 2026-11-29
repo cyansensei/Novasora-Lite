@@ -1,0 +1,496 @@
+/* ===== halaman Task: sentuhan lembut (tenang, tidak polos) ===== */
+#pg.istask .pgseg button {
+  color: #8aa2bb;
+}
+#pg.istask .pgseg button.on {
+  color: #33557f;
+}
+#pg.istask .tkbar {
+  box-shadow: inset 0 1px 2px rgba(60, 90, 130, 0.18);
+}
+/* ===== tombol Task: Selesai, Claim, Claim All (halus & tenang) ===== */
+#pg.istask .tkbtn {
+  transition:
+    transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.2s;
+  color: #2d5d86;
+  font-weight: 700;
+}
+#pg.istask .tkbtn::before {
+  background:
+    linear-gradient(118deg, rgba(255, 255, 255, 0) 0 58%, rgba(255, 255, 255, 0.2) 58% 80%, rgba(255, 255, 255, 0) 80%),
+    linear-gradient(180deg, #a6e6ff 0%, #8adcfb 55%, #78d0f6 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 3px 8px rgba(70, 130, 180, 0.2);
+}
+#pg.istask .tkbtn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.03);
+}
+#pg.istask .tkbtn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+#pg.istask .tkbtn:disabled {
+  color: #8499b0;
+}
+#pg.istask .tkbtn:disabled::before {
+  background:
+    linear-gradient(
+      118deg,
+      rgba(255, 255, 255, 0) 0 58%,
+      rgba(255, 255, 255, 0.35) 58% 80%,
+      rgba(255, 255, 255, 0) 80%
+    ),
+    linear-gradient(#eef3f9, #dde6f0);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.7),
+    0 2px 5px rgba(80, 110, 150, 0.1);
+}
+#pg.istask .pgbot .bclaim,
+#pg.istask .pgbot .bbig {
+  transition:
+    transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.2s;
+}
+#pg.istask .pgbot .bclaim:hover:not(:disabled),
+#pg.istask .pgbot .bbig:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.03);
+}
+#pg.istask .pgbot .bclaim::before,
+#pg.istask .pgbot .bbig::before {
+  background:
+    linear-gradient(
+      118deg,
+      rgba(255, 255, 255, 0) 0 56%,
+      rgba(255, 255, 255, 0.26) 56% 78%,
+      rgba(255, 255, 255, 0) 78%
+    ),
+    linear-gradient(#fff4ae, #ffe468 55%, #ffd84a);
+}
+#pg.istask .pgbot .bbig {
+  color: #6a5410;
+}
+#pg.istask .pgbot .bclaim:disabled:not(.got)::before {
+  background:
+    linear-gradient(118deg, rgba(255, 255, 255, 0) 0 56%, rgba(255, 255, 255, 0.4) 56% 78%, rgba(255, 255, 255, 0) 78%),
+    linear-gradient(#f0f5fb, #dbe6f2);
+}
+#pg.istask .pgbot .bclaim:disabled:not(.got) {
+  color: #8196ae;
+}
+/* ===== halaman Challenge & Achievement: lebih hangat, lembut, menyenangkan ===== */
+#pg:not(.istask) {
+  background:
+    radial-gradient(480px 320px at 85% 6%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(420px 320px at 70% 100%, rgba(196, 226, 250, 0.55), rgba(196, 226, 250, 0) 70%),
+    radial-gradient(260px 200px at 8% 70%, rgba(214, 232, 255, 0.5), rgba(214, 232, 255, 0) 70%),
+    linear-gradient(180deg, #d9f1f8 0%, #ebf7fb 55%, #f7fcfe 100%);
+}
+#pg:not(.istask) .pgsum {
+  background: rgba(255, 255, 255, 0.85);
+  color: #5a8aa3;
+  box-shadow:
+    inset 0 0 0 2px #d3edf4,
+    0 1px 4px rgba(90, 160, 190, 0.12);
+}
+#pg:not(.istask) .pc {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0) 0 58%, rgba(214, 236, 252, 0.4) 58% 66%, rgba(255, 255, 255, 0) 66%),
+    linear-gradient(#ffffff, #eef6fc);
+  box-shadow:
+    0 3px 10px rgba(80, 130, 180, 0.14),
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.95),
+    inset 0 0 0 2.5px #dcecf7;
+  transition:
+    transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.2s;
+}
+#pg:not(.istask) .pc::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 14px;
+  bottom: 14px;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(#9fe0f6, #7ab8f0);
+}
+#pg:not(.istask) .pc.tap:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 5px 14px rgba(80, 130, 180, 0.18),
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.95),
+    inset 0 0 0 2.5px #d3e6f4;
+}
+#pg:not(.istask) .pc.ok {
+  background: linear-gradient(#f3f8fc, #e6eef6);
+}
+#pg:not(.istask) .pc.ok::before {
+  background: linear-gradient(#c3d3e2, #aebfd0);
+}
+#pg:not(.istask) .pci {
+  background: radial-gradient(circle at 35% 30%, #ffffff, #d5effa 70%);
+  box-shadow:
+    inset 0 0 0 2px #fff,
+    0 2px 6px rgba(90, 150, 200, 0.2);
+}
+#pg:not(.istask) .pcn {
+  color: #2f4f73;
+}
+#pg:not(.istask) .pcb .b2 {
+  background: #d9e8f3;
+  box-shadow: inset 0 1px 2px rgba(60, 100, 150, 0.14);
+}
+#pg:not(.istask) .pcb .b2 i {
+  background: linear-gradient(90deg, #9fe6f6, #58b7f0);
+}
+#pg:not(.istask) .pcb span {
+  color: #5f86a6;
+}
+#pg:not(.istask) .chip {
+  background: linear-gradient(#eef8fd, #dfeef9);
+  color: #4f7798;
+  box-shadow: inset 0 0 0 1px #d2e5f3;
+}
+#pg:not(.istask) .pbt {
+  border-radius: 13px;
+  font-weight: 700;
+  background: linear-gradient(180deg, #a6e6ff, #7fd3f8);
+  color: #25577f;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.5),
+    0 3px 8px rgba(70, 130, 180, 0.22);
+  transition:
+    transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.2s;
+}
+#pg:not(.istask) .pbt:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.03);
+}
+#pg:not(.istask) .pbt:active:not(:disabled) {
+  transform: translateY(1px);
+}
+#pg:not(.istask) .pbt.gold {
+  background: linear-gradient(#fff4ae, #ffdf5c);
+  color: #6a5410;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.55),
+    0 3px 8px rgba(190, 140, 20, 0.25);
+}
+#pg:not(.istask) .pbt.sm {
+  background: linear-gradient(#f0f7fc, #dceaf5);
+  color: #5f86a6;
+  box-shadow: inset 0 0 0 1px #d0e2f1;
+}
+#pg:not(.istask) .pbt:disabled {
+  background: linear-gradient(#eef3f8, #dfe7ef);
+  color: #8a9fb5;
+  box-shadow: inset 0 0 0 1px #d5e0eb;
+}
+/* ===== Task: penyesuaian bentuk agar tidak kaku (lebih bulat, lega, miring tipis) ===== */
+#pg.istask .pgseg button.on::after {
+  left: 22px;
+  right: 22px;
+}
+#pg.istask .tkt {
+  padding-bottom: 2px;
+  background: linear-gradient(90deg, #c9d8e8, rgba(201, 216, 232, 0)) bottom/100% 1.5px no-repeat;
+  padding-bottom: 7px;
+}
+#pg.istask .tkc {
+  font-size: 17px;
+  gap: 16px;
+}
+#pg.istask .tkc b {
+  font-size: 17px;
+}
+#pg.istask .tkbar {
+  margin-top: 7px;
+}
+#pg.istask .tkbtn::before,
+#pg.istask .pgbot .bclaim::before,
+#pg.istask .pgbot .bbig::before {
+  transform: skewX(-6deg);
+  border-radius: 14px;
+}
+#pg.istask .pgbot .bbar {
+  height: 18px;
+}
+#pg.istask .pgbot .bbar i {
+  border-radius: 999px;
+}
+/* tombol Claim / Claim All yang tidak bisa diklaim -> abu-abu lembut */
+#pg.istask .pgbot .bclaim:disabled::before,
+#pg.istask .pgbot .bbig:disabled::before {
+  background:
+    linear-gradient(
+      118deg,
+      rgba(255, 255, 255, 0) 0 56%,
+      rgba(255, 255, 255, 0.22) 56% 78%,
+      rgba(255, 255, 255, 0) 78%
+    ),
+    linear-gradient(#dfe2e7, #cdd1d8);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.45),
+    0 2px 0 #b8bdc5;
+}
+#pg.istask .pgbot .bclaim:disabled,
+#pg.istask .pgbot .bbig:disabled {
+  color: #868d98;
+  filter: none;
+  transform: none;
+}
+/* keadaan selesai (semua diklaim): panel dan ubin ikut abu-abu */
+#pg.istask .pgbot.done .bpanel {
+  background: linear-gradient(#b9bfc9, #aeb5c0);
+  box-shadow: none;
+}
+#pg.istask .pgbot.done .btile::before {
+  background: linear-gradient(#c7ccd4, #b8bec8);
+  box-shadow: inset 0 0 0 1px #a4abb6;
+}
+#pg.istask .pgbot.done .bbar {
+  background: #c4cad3;
+  border-color: #98a1ae;
+}
+#pg.istask .pgbot.done .bbar i {
+  background: linear-gradient(#a9b1bd, #98a1ae);
+}
+.pgbot {
+  position: absolute;
+  bottom: 12px;
+  height: 74px;
+  display: none;
+  align-items: stretch;
+  gap: 12px;
+}
+#pg.istask .pgbot {
+  display: flex;
+}
+/* panel kiri: judul, hitungan, bar, ikon diamond, tombol Claim */
+.pgbot .bpanel {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px 0 12px;
+  border-radius: 9px;
+  background: linear-gradient(#fafcff, #e4eefa);
+  box-shadow:
+    inset 0 0 0 1.5px #d3e3f4,
+    0 3px 8px rgba(60, 100, 150, 0.18);
+}
+.pgbot .bm {
+  flex: 1;
+  min-width: 0;
+  padding-top: 3px;
+}
+.pgbot .bl {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  white-space: nowrap;
+  color: #233a5e;
+}
+.pgbot .bl > b {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+}
+.pgbot .bl > span {
+  flex: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: #5d7391;
+  margin-right: 2px;
+}
+.pgbot .bl > span b {
+  font-size: 16px;
+  font-weight: 800;
+  color: #233a5e;
+}
+.pgbot .bbar {
+  position: relative;
+  height: 21px;
+  margin-top: 4px;
+  border-radius: 5px;
+  border: 2px solid #2d4a73;
+  background: #cddbeb;
+  overflow: hidden;
+  transform: skewX(-8deg);
+}
+.pgbot .bbar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(#79d8ff, #2a93ea);
+  transition: width 0.5s;
+}
+.pgbot .bbar.full i {
+  background: linear-gradient(#2487b3, #1b7099);
+}
+/* ikon hadiah diamond */
+.pgbot .btile {
+  position: relative;
+  flex: none;
+  width: 62px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+.pgbot .btile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 6px;
+  transform: skewX(-8deg);
+  background: linear-gradient(#f6f9fe, #d6e4f4);
+  box-shadow:
+    inset 0 0 0 2px #b7cde6,
+    0 2px 4px rgba(50, 80, 130, 0.2);
+}
+.pgbot .btile svg {
+  width: 36px;
+  height: 42px;
+  margin-bottom: 6px;
+}
+.pgbot .btile em {
+  position: absolute;
+  right: 7px;
+  bottom: 3px;
+  font-style: italic;
+  font-weight: 900;
+  font-size: 16px;
+  line-height: 1;
+  color: #1d3563;
+  text-shadow:
+    -1.5px 0 0 #fff,
+    1.5px 0 0 #fff,
+    0 -1.5px 0 #fff,
+    0 1.5px 0 #fff;
+}
+/* tombol miring: Claim (kecil) dan Claim All (besar) */
+.pgbot .bclaim,
+.pgbot .bbig {
+  position: relative;
+  flex: none;
+  isolation: isolate;
+  font-weight: 800;
+  color: #5e4600;
+  transition: transform 0.1s;
+}
+.pgbot .bclaim {
+  width: 92px;
+  height: 56px;
+  font-size: 16px;
+}
+.pgbot .bbig {
+  width: 178px;
+  height: 67px;
+  align-self: center;
+  font-size: 23px;
+}
+.pgbot .bclaim::before,
+.pgbot .bbig::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 9px;
+  transform: skewX(-12deg);
+  background: linear-gradient(#fff6a0, #ffd913 60%, #ffc800);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 3px 0 #d6a000,
+    0 5px 7px rgba(110, 80, 0, 0.25);
+}
+.pgbot .bclaim:active:not(:disabled),
+.pgbot .bbig:active:not(:disabled) {
+  transform: translateY(2px);
+}
+.pgbot .bclaim:disabled,
+.pgbot .bbig:disabled {
+  cursor: default;
+}
+/* belum bisa diklaim (task belum semua selesai) */
+.pgbot .bclaim:disabled:not(.got)::before {
+  background: linear-gradient(#e8eef6, #d3deea);
+  box-shadow: inset 0 0 0 1.5px #c3d1e1;
+}
+.pgbot .bclaim:disabled:not(.got) {
+  color: #94a7bd;
+}
+/* ===== keadaan selesai: semua diklaim -> abu-abu seperti referensi ===== */
+.pgbot.done .bpanel {
+  background: linear-gradient(rgba(146, 155, 169, 0.93), rgba(138, 147, 161, 0.93));
+  box-shadow: none;
+}
+.pgbot.done .bl {
+  color: #26364f;
+}
+.pgbot.done .bl > span {
+  color: #3d4b63;
+}
+.pgbot.done .bl > span b {
+  color: #26364f;
+}
+.pgbot.done .btile::before {
+  background: linear-gradient(#a3aebd, #929eae);
+  box-shadow: inset 0 0 0 2px #808c9d;
+}
+.pgbot.done .btile svg {
+  opacity: 0.85;
+}
+.pgbot.done .btile em {
+  color: #2a3a55;
+  text-shadow: none;
+}
+.pgbot.done .bclaim::before {
+  background: #8c9199;
+  box-shadow: inset 0 0 0 1.5px #7f858e;
+}
+.pgbot.done .bclaim {
+  color: #6c727c;
+}
+.pgbot.done .bbig::before {
+  background: linear-gradient(#d3d7dc, #bdc1c7);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 2px 0 #a2a6ad;
+}
+.pgbot.done .bbig {
+  color: #6c727c;
+}
+.toast {
+  position: absolute;
+  left: 50%;
+  padding: 10px 24px;
+  border-radius: 6px;
+  background: rgba(20, 45, 90, 0.94);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  opacity: 0;
+  transition:
+    opacity 0.25s,
+    transform 0.25s;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.toast.show {
+  opacity: 1;
+}

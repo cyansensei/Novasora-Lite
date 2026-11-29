@@ -1,0 +1,433 @@
+/* =====================================================================
+   4. TASK + DAILY REWARD (kiri)
+   ===================================================================== */
+.side {
+  position: absolute;
+  left: 36px;
+  width: 112px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.15s;
+}
+.side.task {
+  left: 160px;
+  top: 134px;
+}
+.side.notice {
+  left: 36px;
+  top: 134px;
+}
+.side.social {
+  left: 36px;
+  top: 218px;
+}
+.side.daily {
+  left: 160px;
+  top: 218px;
+}
+.side.shop {
+  left: 36px;
+  width: 112px;
+  top: auto;
+  bottom: 22px;
+  z-index: 5;
+}
+.side.shop .iconw {
+  width: 107.25px;
+  height: 107.25px;
+}
+.side:active {
+  transform: scale(0.93);
+}
+/* banner kosong (kiri bawah) */
+.banner {
+  position: absolute;
+  left: 36px;
+  bottom: 142px;
+  width: 233px;
+  height: 81px;
+  z-index: 3;
+  border-radius: 6px;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(206, 228, 250, 0.72));
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.9),
+    0 4px 10px rgba(40, 90, 160, 0.22);
+  transition: transform 0.15s;
+}
+.banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 0 58%, rgba(255, 255, 255, 0.45) 58% 72%, transparent 72%);
+}
+.banner:hover {
+  transform: translateY(-2px);
+}
+.banner:active {
+  transform: scale(0.97);
+}
+/* banner kanan atas: di bawah tab menu, batas kanan setara tombol event */
+.banner.r {
+  left: auto;
+  right: 22px;
+  bottom: auto;
+  top: 62px;
+}
+/* tombol event (kanan atas, di bawah tombol layar penuh) */
+.evbtn {
+  position: absolute;
+  right: 24px;
+  top: 151px;
+  width: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 3;
+  transition: transform 0.15s;
+}
+.evbtn:active {
+  transform: scale(0.93);
+}
+#bRecruit {
+  right: 88px;
+}
+.evbtn .iconw {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  transition: transform 0.2s;
+}
+.evbtn:hover .iconw {
+  transform: translateY(-3px) scale(1.05);
+}
+.evbtn .iconw svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 5px 4px rgba(20, 60, 130, 0.4));
+}
+.evbtn .lbl {
+  margin-top: 2px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.evbtn .evdots {
+  margin-top: 3px;
+  width: 34px;
+  height: 12px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 1px 3px rgba(40, 90, 160, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+.evbtn .evdots i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #5b86c4;
+}
+.side .iconw {
+  position: relative;
+  width: 39px;
+  height: 39px;
+  transition: transform 0.2s;
+}
+.side:hover .iconw {
+  transform: translateY(-3px) scale(1.05);
+}
+.side svg.big,
+.side img.big {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 5px 4px rgba(20, 60, 130, 0.4));
+}
+.side img.big {
+  filter: drop-shadow(0 4px 3px rgba(20, 60, 130, 0.22));
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+.side .lbl {
+  margin-top: 2px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.badge {
+  position: absolute;
+  left: 46px;
+  top: -14px;
+  z-index: 2;
+  min-width: 44px;
+  height: 24px;
+  padding: 0 6px;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-family: 'Noto Sans', 'Segoe UI', system-ui, Arial, sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.3px;
+  white-space: nowrap;
+}
+.badge::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 3px;
+  transform: skewX(-8deg);
+  background: #3f9be7;
+}
+.rdot {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ff4a16;
+  pointer-events: none;
+}
+.rdot.amber {
+  background: #ffb80a;
+}
+.rdot.plus {
+  width: 17px;
+  height: 17px;
+  background: #2994d8;
+}
+.rdot.plus::before,
+.rdot.plus::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: #9ef3ee;
+  border-radius: 1px;
+  transform: translate(-50%, -50%);
+}
+.rdot.plus::before {
+  width: 9px;
+  height: 2.6px;
+}
+.rdot.plus::after {
+  width: 2.6px;
+  height: 9px;
+}
+.lbl {
+  position: relative;
+}
+.lbl .rdot {
+  right: -14px;
+  top: 0;
+}
+@keyframes wiggle {
+  0%,
+  84%,
+  100% {
+    transform: rotate(0);
+  }
+  88% {
+    transform: rotate(-9deg);
+  }
+  92% {
+    transform: rotate(8deg);
+  }
+  96% {
+    transform: rotate(-5deg);
+  }
+}
+.side.daily svg.big,
+.side.daily img.big {
+  transform-origin: 50% 90%;
+  animation: wiggle 3.4s ease-in-out infinite;
+}
+
+/* =====================================================================
+   7. TOMBOL PLAY
+   ===================================================================== */
+.play {
+  position: absolute;
+  z-index: 5;
+  width: 194px;
+  height: 171px;
+  transition: transform 0.15s;
+  filter: drop-shadow(0 7px 8px rgba(30, 70, 140, 0.28));
+}
+.play:hover {
+  transform: translateY(-3px) scale(1.02);
+}
+.play:active {
+  transform: scale(0.96);
+}
+.play-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+/* =====================================================================
+   8. DOCK BAWAH (5 tombol)
+   ===================================================================== */
+.dock {
+  position: absolute;
+  left: 77px;
+  bottom: 14px;
+  width: calc(1130px + var(--ex, 0px));
+  height: 44px;
+  z-index: 4;
+  border-radius: 4px;
+  background: linear-gradient(
+    rgba(247, 249, 252, 0.9) 0%,
+    rgba(244, 247, 251, 0.88) 76%,
+    rgba(231, 237, 245, 0.94) 76%,
+    rgba(233, 239, 246, 0.94) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 2px 6px rgba(70, 90, 140, 0.18);
+}
+/* segitiga transparan di sisi kiri papan, seperti referensi */
+.dock::before,
+.dock::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  height: 100%;
+  pointer-events: none;
+}
+.dock::before {
+  left: 28px;
+  width: 100px;
+  background: rgba(255, 255, 255, 0.4);
+  clip-path: polygon(0 100%, 50% 0, 100% 100%);
+}
+.dock::after {
+  left: 120px;
+  width: 170px;
+  background: rgba(225, 238, 250, 0.4);
+  clip-path: polygon(0 100%, 48% 0, 100% 100%);
+}
+.dock-row {
+  position: absolute;
+  z-index: 1;
+  left: 68.6px;
+  bottom: 0;
+  width: calc(884.4px + var(--ex, 0px));
+  height: 96px;
+  display: flex;
+  justify-content: space-evenly;
+  padding: 0;
+}
+.nav {
+  position: relative;
+  width: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+.orb {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  flex: none;
+  margin-bottom: -6px;
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.orb img {
+  width: 60px;
+  height: 52px;
+  margin-left: -4px;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 4px 3px rgba(20, 60, 130, 0.35));
+}
+.orb img.tall {
+  width: 44px;
+  height: 52px;
+  margin-left: 4px;
+}
+.orb svg {
+  width: 52px;
+  height: 52px;
+  filter: drop-shadow(0 4px 3px rgba(20, 60, 130, 0.4));
+}
+.name .rdot {
+  right: -15px;
+  top: 8px;
+}
+.nd {
+  position: absolute;
+  left: 100%;
+  top: 8px;
+  margin-left: 4px;
+  display: flex;
+  gap: 3px;
+}
+.nd .rdot {
+  position: static;
+  flex: none;
+}
+.dock .nav {
+  width: 120px;
+}
+/* lebar tombol dock = lebar ikon, supaya jarak Shop - 6 tombol - Play benar-benar rata (label tetap di tengah, boleh melebar) */
+.dock-row .nav {
+  width: 39px;
+}
+.dock-row .nav:has(img:not(.tall)) {
+  width: 45px;
+}
+.dock-row .nav:has(img.tall) {
+  width: 33px;
+}
+.dock-row .nav .name {
+  white-space: nowrap;
+}
+.nav .name {
+  position: relative;
+  height: 36px;
+  line-height: 36px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+/* dock bawah: ikon 7 tombol diperkecil 25% */
+.dock .orb {
+  width: 39px;
+  height: 39px;
+  margin-bottom: -4px;
+}
+.dock .orb img {
+  width: 45px;
+  height: 39px;
+  margin-left: -3px;
+}
+.dock .orb img.tall {
+  width: 33px;
+  height: 39px;
+  margin-left: 3px;
+}
+.dock .orb svg {
+  width: 39px;
+  height: 39px;
+}
+.nav:hover .orb {
+  transform: translateY(-5px) scale(1.08);
+}
+.nav:active .orb {
+  transform: scale(0.93);
+}

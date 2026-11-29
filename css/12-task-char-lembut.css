@@ -1,0 +1,463 @@
+/* =====================================================================
+   TASK — lebih lembut, longgar, tenang (hanya #pg.istask)
+   ===================================================================== */
+#pg.istask {
+  background:
+    radial-gradient(520px 340px at 84% 6%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(460px 320px at 56% 100%, rgba(190, 228, 248, 0.55), rgba(190, 228, 248, 0) 70%),
+    linear-gradient(180deg, #d7eefa 0%, #e6f4fb 55%, #f4fafe 100%);
+}
+/* bar atas */
+#pg.istask .sbar {
+  height: 44px;
+  border-radius: 0 0 20px 20px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow:
+    0 4px 16px rgba(80, 130, 180, 0.16),
+    inset 0 -1.5px 0 rgba(255, 255, 255, 0.9);
+}
+#pg.istask .sbar > .sres,
+#pg.istask .stitle {
+  top: 3px;
+}
+#pg.istask .sback {
+  top: 5px;
+  left: 28px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+#pg.istask .sback svg {
+  width: 50px;
+  height: 50px;
+  filter: saturate(0.55) brightness(1.5) drop-shadow(0 3px 6px rgba(80, 130, 180, 0.28));
+}
+#pg.istask .sback:hover {
+  transform: translateY(-1px);
+}
+#pg.istask .sback:active {
+  transform: scale(0.94);
+}
+#pg.istask .stitle {
+  font-size: 25px;
+  letter-spacing: 0.3px;
+  color: #33557f;
+  left: 98px;
+}
+#pg.istask .sres {
+  color: #3a5b80;
+  font-weight: 700;
+}
+#pg.istask .sbar .sl {
+  background: rgba(150, 185, 215, 0.5);
+  top: 11px;
+}
+#pg.istask .sbar .sp,
+#pg.istask .sbar .si {
+  transition:
+    transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.2s;
+  opacity: 0.92;
+}
+#pg.istask .sbar .sp {
+  top: 9px;
+}
+#pg.istask .sbar .si {
+  top: 8px;
+}
+#pg.istask .sbar .sp:hover,
+#pg.istask .sbar .si:hover {
+  transform: translateY(-1px);
+  opacity: 1;
+}
+
+/* ===== HALAMAN CHAR (tab filter posisi + kartu karakter) ===== */
+#pg.ischar {
+  background:
+    radial-gradient(520px 340px at 84% 6%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(460px 320px at 56% 100%, rgba(190, 228, 248, 0.55), rgba(190, 228, 248, 0) 70%),
+    linear-gradient(180deg, #d7eefa 0%, #e6f4fb 55%, #f4fafe 100%);
+}
+/* bar atas */
+#pg.ischar .sbar {
+  height: 44px;
+  border-radius: 0 0 20px 20px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow:
+    0 4px 16px rgba(80, 130, 180, 0.16),
+    inset 0 -1.5px 0 rgba(255, 255, 255, 0.9);
+}
+#pg.ischar .sbar > .sres,
+#pg.ischar .stitle {
+  top: 3px;
+}
+#pg.ischar .sback {
+  top: 5px;
+  left: 28px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+#pg.ischar .sback svg {
+  width: 50px;
+  height: 50px;
+  filter: saturate(0.55) brightness(1.5) drop-shadow(0 3px 6px rgba(80, 130, 180, 0.28));
+}
+#pg.ischar .sback:hover {
+  transform: translateY(-1px);
+}
+#pg.ischar .sback:active {
+  transform: scale(0.94);
+}
+#pg.ischar .stitle {
+  font-size: 25px;
+  letter-spacing: 0.3px;
+  color: #33557f;
+  left: 98px;
+}
+#pg.ischar .sres {
+  color: #3a5b80;
+  font-weight: 700;
+}
+#pg.ischar .sbar .sl {
+  background: rgba(150, 185, 215, 0.5);
+  top: 11px;
+}
+#pg.ischar .sbar .sp,
+#pg.ischar .sbar .si {
+  transition:
+    transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.2s;
+  opacity: 0.92;
+}
+#pg.ischar .sbar .sp {
+  top: 9px;
+}
+#pg.ischar .sbar .si {
+  top: 8px;
+}
+#pg.ischar .sbar .sp:hover,
+#pg.ischar .sbar .si:hover {
+  transform: translateY(-1px);
+  opacity: 1;
+}
+#pg.ischar .pgsum {
+  display: none;
+}
+.chbar {
+  position: absolute;
+  display: none;
+  align-items: center;
+  top: 56px;
+  height: 50px;
+  left: calc(51px + var(--exh, 0px));
+  right: calc(51px + var(--exh, 0px));
+  border-radius: 14px 14px 0 0;
+  background: rgba(255, 255, 255, 0.62);
+  box-shadow: inset 0 -1.5px 0 #dbe9f4;
+}
+#pg.ischar .chbar {
+  display: flex;
+}
+.chsp {
+  flex: 1;
+}
+.chtabs {
+  display: flex;
+  height: 100%;
+}
+.chtabs button {
+  position: relative;
+  isolation: isolate;
+  height: 100%;
+  min-width: 170px;
+  padding: 0 26px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #8aa2bb;
+  transition: color 0.25s;
+}
+.chtabs button::before {
+  content: '';
+  position: absolute;
+  inset: 0 -4px;
+  z-index: -1;
+  transform: skewX(-14deg);
+  transition: background 0.25s;
+}
+.chtabs button.on {
+  color: #33557f;
+  font-weight: 800;
+}
+.chtabs button.on::before {
+  background: linear-gradient(#f4faff, #d9eaf7);
+  box-shadow: inset 0 -3px 0 #f7dc12;
+}
+.chtabs button + button::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 9px;
+  bottom: 9px;
+  width: 2px;
+  background: rgba(150, 170, 200, 0.45);
+  transform: skewX(-14deg);
+}
+.chtabs button:hover:not(.on) {
+  color: #5d86a6;
+}
+.chflt {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  margin: 0 16px 0 22px;
+  padding: 0 20px;
+  font-size: 16px;
+  font-weight: 800;
+  color: #33557f;
+}
+.chflt::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 6px;
+  transform: skewX(-12deg);
+  background: linear-gradient(#f3f6fb, #dbe4f1);
+  box-shadow:
+    inset 0 -3px 0 rgba(160, 178, 210, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 2px 4px rgba(55, 75, 130, 0.2);
+}
+.chflt svg {
+  width: 16px;
+  height: 16px;
+}
+.chflt:active {
+  transform: scale(0.94);
+}
+#pg.ischar .pglist {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 22px 34px;
+  top: 120px;
+  bottom: 18px;
+  left: calc(51px + var(--exh, 0px));
+  right: calc(51px + var(--exh, 0px));
+  padding: 6px;
+}
+.chcard {
+  position: relative;
+  flex: none;
+  width: 190px;
+  height: 236px;
+  border-radius: 16px;
+  background: linear-gradient(#fafdff, #e3f0fa);
+  box-shadow:
+    0 4px 12px rgba(80, 130, 180, 0.18),
+    inset 0 0 0 2px #fff,
+    inset 0 0 0 3.5px #d3e6f4;
+  transition:
+    transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.2s;
+}
+.chcard:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 18px rgba(80, 130, 180, 0.22),
+    inset 0 0 0 2px #fff,
+    inset 0 0 0 3.5px #d3e6f4;
+}
+.anim-in > .chcard {
+  animation: shDir 0.55s cubic-bezier(0.2, 0.8, 0.25, 1) backwards;
+}
+/* ringkasan & tab */
+#pg.istask .pgsum {
+  top: 56px;
+  height: 28px;
+  line-height: 28px;
+  padding: 0 16px;
+  border-radius: 14px;
+  font-size: 13.5px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.8);
+  color: #5d86a6;
+  box-shadow: inset 0 0 0 1.5px #d3e9f3;
+}
+#pg.istask .pgseg {
+  border-radius: 22px 22px 0 0;
+  background: rgba(255, 255, 255, 0.62);
+  box-shadow: inset 0 -1.5px 0 #dbe9f4;
+}
+#pg.istask .pgseg button {
+  transition: color 0.25s;
+  font-weight: 700;
+}
+#pg.istask .pgseg button.on::after {
+  height: 3px;
+  background: linear-gradient(90deg, #9fe0f6, #7ab8f0);
+  animation: tkLine 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes tkLine {
+  from {
+    transform: scaleX(0.3);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+/* panel daftar */
+#pg.istask .pglist {
+  border-radius: 0 0 24px 24px;
+  padding: 14px 16px;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.5);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.85),
+    0 12px 26px -12px rgba(90, 140, 185, 0.2);
+  scrollbar-width: thin;
+  scrollbar-color: #c3dbec transparent;
+}
+#pg.istask .pglist::-webkit-scrollbar-thumb {
+  background: #c3dbec;
+}
+/* kartu task */
+#pg.istask .tk {
+  border-radius: 20px;
+  padding: 12px 16px 12px 18px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0) 0 58%, rgba(214, 236, 252, 0.4) 58% 66%, rgba(255, 255, 255, 0) 66%),
+    linear-gradient(#ffffff, #eef6fc);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.95),
+    inset 0 0 0 2.5px #dcecf7,
+    0 4px 12px rgba(90, 140, 185, 0.13);
+  transition:
+    transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.28s;
+}
+#pg.istask .tk:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 0 0 1.5px #fff,
+    inset 0 0 0 2.5px #cfe4f4,
+    0 8px 18px rgba(90, 150, 200, 0.2);
+}
+#pg.istask .tk.ok {
+  background: linear-gradient(#f3f8fc, #e6eef6);
+}
+#pg.istask .tk.ok:hover {
+  transform: none;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.95),
+    inset 0 0 0 2.5px #dcecf7,
+    0 4px 12px rgba(90, 140, 185, 0.13);
+}
+#pg.istask .tkt {
+  border-bottom: 1.5px solid #dbe8f3;
+}
+#pg.istask .tkn {
+  font-weight: 700;
+  color: #2f4f73;
+}
+#pg.istask .tk.ok .tkn {
+  color: #8aa3bb;
+}
+#pg.istask .tkc {
+  font-weight: 500;
+  color: #6d89a6;
+}
+#pg.istask .tkc b {
+  font-weight: 700;
+  color: #2f4f73;
+}
+#pg.istask .tkbar {
+  height: 11px;
+  border-radius: 8px;
+  background: #dbe9f4;
+}
+#pg.istask .tkbar i {
+  border-radius: 8px;
+  background: linear-gradient(90deg, #9fe6f6, #58b7f0);
+}
+#pg.istask .ib {
+  border-radius: 15px;
+  background: linear-gradient(#ffffff, #e9f2fa);
+  box-shadow:
+    inset 0 0 0 1.5px #fff,
+    0 3px 8px rgba(90, 140, 185, 0.16);
+}
+#pg.istask .ibx {
+  font-weight: 800;
+  color: #3a5f86;
+}
+#pg.istask .tkbtn::before {
+  transform: none;
+  border-radius: 16px;
+}
+/* panel bawah */
+#pg.istask .pgbot .bpanel {
+  border-radius: 20px;
+  background: linear-gradient(#ffffff, #edf5fb);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.95),
+    inset 0 0 0 2.5px #dcecf7,
+    0 5px 14px rgba(90, 140, 185, 0.15);
+}
+#pg.istask .pgbot .bl {
+  color: #2f4f73;
+}
+#pg.istask .pgbot .bl > b {
+  font-weight: 700;
+}
+#pg.istask .pgbot .bbar {
+  transform: none;
+  border: 0;
+  border-radius: 8px;
+  background: #dbe9f4;
+  box-shadow: inset 0 1px 2px rgba(60, 100, 150, 0.14);
+}
+#pg.istask .pgbot .bbar i {
+  background: linear-gradient(90deg, #9fe6f6, #58b7f0);
+}
+#pg.istask .pgbot .btile::before {
+  transform: none;
+  border-radius: 14px;
+  background: linear-gradient(#ffffff, #e6f0f9);
+  box-shadow:
+    inset 0 0 0 1.5px #fff,
+    0 3px 8px rgba(90, 140, 185, 0.16);
+}
+#pg.istask .pgbot .bclaim::before,
+#pg.istask .pgbot .bbig::before {
+  transform: none;
+  border-radius: 16px;
+}
+#pg.istask .pgbot .bclaim,
+#pg.istask .pgbot .bbig {
+  font-weight: 700;
+}
+#pg.istask .pgbot .bclaim::before,
+#pg.istask .pgbot .bbig::before {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 5px 12px rgba(200, 160, 40, 0.2);
+}
+#pg.istask .pgbot .bclaim:disabled:not(.got)::before {
+  box-shadow:
+    inset 0 0 0 1px #d3dfec,
+    0 3px 8px rgba(80, 110, 150, 0.1);
+}
+#pg.istask .pgbot .bclaim:active:not(:disabled),
+#pg.istask .pgbot .bbig:active:not(:disabled) {
+  transform: translateY(1px);
+}

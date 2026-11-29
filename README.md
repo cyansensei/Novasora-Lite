@@ -1,29 +1,33 @@
 # Novasora Lite
 
-UI lobi game RPG berbasis web (HTML, CSS, JavaScript murni, tanpa framework). Bisa dimainkan di browser HP dan dipasang sebagai aplikasi (PWA)..
+UI lobi game RPG berbasis web (HTML, CSS, JavaScript murni, tanpa framework dan tanpa proses build). Bisa dimainkan di browser HP dan dipasang sebagai aplikasi (PWA).
 
 **Main sekarang:** https://cyansensei.github.io/Novasora-Lite/
 
 ## Isi game
 
-Lobi dengan menu Inventory, Craft, Equipment, Skill, Char, Shop, Task, Daily Reward, Notice, dan Social. Tampilan dirancang landscape (1280×576) dan menyesuaikan layar otomatis.
+Lobi dengan menu Inventory, Craft, Equipment, Skill, Char, Formation, Shop, Task, Daily Reward, Notice, dan Social. Tampilan dirancang landscape (1280×576) dan menyesuaikan layar otomatis.
 
 Progres tersimpan di `localStorage` browser (kunci `rpg_game`), jadi terikat pada alamat tempat game dibuka.
 
 ## Struktur folder
 
 ```
-index.html            halaman utama
+index.html            halaman utama (susunan semua layar)
 manifest.json         data instal aplikasi (PWA)
 sw.js                 service worker (cadangan offline)
-css/
-  base.css            gaya dasar
-  style.css           gaya tampilan game
+alat/
+  perbarui-sw.py      memperbarui daftar file & versi cache di sw.js
+css/                  gaya tampilan, dimuat berurutan menurut nomor
 js/
-  game.js             logika game utama
-  efek.js             efek ketuk (sprite) dan zoom
-  geser.js            geser daftar dengan jari
-  layar-penuh.js      tombol layar penuh dan penyegaran ukuran
+  main.js             titik masuk: memasang semua modul
+  data/               isi game: item, equipment, karakter, toko, surat, biaya upgrade
+  sistem/             aturan game: inventory, equipment, EXP, level, skill, weapon
+  fitur/              satu file per layar atau popup
+    karakter/         tab-tab di detail karakter
+  ui/                 bagian tampilan yang dipakai bersama: popup, toast, konfirmasi
+  inti/               fondasi: simpanan, ukuran layar, transisi, tanggal
+  efek/               efek ketuk, geser daftar, layar penuh
 assets/
   icons/              ikon aplikasi
   img/
@@ -33,21 +37,46 @@ assets/
     fx/               sprite efek
 ```
 
-## Arsitektur data (di `js/game.js`)
+## Aturan penempatan kode
 
-Data game diakses lewat tiga objek "satu pintu", supaya fitur lain tidak menyentuh data mentah:
+| Folder | Boleh berisi | Jangan berisi |
+|--------|--------------|---------------|
+| `data/` | angka, teks, daftar | akses DOM, perubahan progres |
+| `sistem/` | perhitungan dan aturan | akses DOM, tampilan |
+| `fitur/` | tampilan layar dan reaksi tombol | tabel data yang panjang |
 
-| Objek | Mengurus |
-|-------|----------|
-| `Inv` | stok item (`DATA.inv`) |
-| `Eq`  | equipment dan slotnya (`DATA.eq`, `DATA.eqSlots`) |
-| `Char` | progres karakter, daftar karakter, form tim (`DATA.prog`, `DATA.chars`, `DATA.formSel`) |
+`data/` dan `sistem/` tidak mengimpor apa pun dari `fitur/` atau `ui/`. Dengan begitu aturan game bisa diubah dan diuji tanpa menyentuh tampilan.
 
-Blok migrasi data saat load adalah satu-satunya tempat yang langsung membaca `DATA.*`.
+## Cara kerja modul
+
+- Setiap file adalah modul ES: pakai `import` dan `export`, tidak ada variabel global baru.
+- Modul layar punya fungsi `pasangX()` untuk memasang tombol dan membuat elemen. Fungsi itu dipanggil sekali dari `main.js`; **urutannya berpengaruh**.
+- Variabel yang diimpor tidak bisa diisi ulang dari modul lain. Buat fungsi di modul pemiliknya (contoh: `animasikanHalaman()` di `fitur/halaman.js`).
+- Jangan menjalankan fungsi dari modul `fitur/` di luar fungsi (di tingkat atas file), karena beberapa modul layar saling mengimpor.
+
+## Arsitektur data
+
+Progres pemain ada di `DATA` (`js/inti/simpanan.js`). Tiga bagian di antaranya diakses lewat objek "satu pintu":
+
+| Objek | File | Mengurus |
+|-------|------|----------|
+| `Inv` | `js/sistem/inventory.js` | stok item (`DATA.inv`) |
+| `Eq`  | `js/sistem/equipment.js` | equipment dan slotnya (`DATA.eq`, `DATA.eqSlots`) |
+| `Char` | `js/sistem/karakter.js` | progres karakter, daftar karakter, form tim (`DATA.prog`, `DATA.chars`, `DATA.formSel`) |
+
+Migrasi data lama dilakukan di `muatSimpanan()`. Kalau menambah kunci baru ke simpanan, beri nilai awalnya di `js/data/awal.js`.
+
+## Menambah layar baru
+
+1. Tambahkan elemen layarnya di `index.html`.
+2. Buat `js/fitur/nama-layar.js` berisi fungsi `pasangNamaLayar()`, lalu `export`.
+3. Impor dan panggil fungsi itu di `js/main.js`.
+4. Tambahkan gayanya di file CSS baru bernomor berikutnya, lalu daftarkan di `index.html`.
+5. Jalankan `python3 alat/perbarui-sw.py`.
 
 ## Menjalankan di komputer
 
-Buka lewat server lokal, jangan klik dua kali `index.html` (browser memblokir pemuatan file lain dari `file://`):
+Buka lewat server lokal. Klik dua kali `index.html` tidak bisa (browser memblokir modul dari `file://`):
 
 ```
 python3 -m http.server 8000
@@ -55,6 +84,20 @@ python3 -m http.server 8000
 
 lalu buka `http://localhost:8000`.
 
-## Mengubah game
+## Setelah mengubah game
 
-Setelah mengubah file, naikkan nomor versi cache di `sw.js` (`novasora-v2` menjadi `novasora-v3`) bila menambah atau memindah file, dan perbarui daftar `FILES` di dalamnya.
+```
+python3 alat/perbarui-sw.py    # wajib: daftar file offline & versi cache
+npx eslint js                  # cari salah ketik nama dan import
+npx prettier --write js css    # rapikan format
+```
+
+Dua perintah terakhir butuh Node.js.
+
+## Utang yang masih ada
+
+- Detail karakter masih khusus untuk Nia (`js/data/nia.js`, `CHDEF.nia`, ID `nd...`). Sebelum menambah karakter kedua, bagian ini perlu dibuat umum.
+- `index.html` masih memuat semua layar dalam satu file.
+- Beberapa file CSS menimpa gaya dari file sebelumnya (`...-lembut`, `...-lanjutan`, `16-layar-adaptif`), jadi urutannya tidak boleh diubah.
+- Nama variabel lama masih banyak yang singkat (`pg`, `nd`, `iv`).
+- Belum ada tes otomatis.

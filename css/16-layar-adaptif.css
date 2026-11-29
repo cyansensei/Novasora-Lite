@@ -1,0 +1,70 @@
+/* ===== ADAPTIF LAYAR: stage mengisi seluruh layar (tanpa celah). --ex/--ey = ruang ekstra, --exh/--eyh = setengahnya ===== */
+.play {
+  left: calc(1030px + var(--ex, 0px));
+  top: calc(393px + var(--ey, 0px));
+}
+.sbar {
+  left: calc(51px + var(--exh, 0px));
+}
+.stabs {
+  left: calc(52px + var(--exh, 0px));
+}
+#shop .stabs {
+  left: calc(48px + var(--exh, 0px));
+}
+.sframe {
+  left: calc(663px + var(--exh, 0px));
+}
+#shop .sframe {
+  left: calc(655px + var(--exh, 0px));
+}
+.pgsum,
+.pgseg {
+  left: calc(732px + var(--exh, 0px));
+}
+.pglist {
+  left: calc(732px + var(--exh, 0px));
+  right: calc(50px + var(--exh, 0px));
+}
+#pg.istask .pgsum {
+  left: calc(507px + var(--exh, 0px));
+}
+#pg.istask .pgseg {
+  left: calc(507px + var(--exh, 0px));
+  width: 708.26px;
+}
+#pg.istask .pglist {
+  left: calc(507px + var(--exh, 0px));
+  right: auto;
+  width: 708.26px;
+}
+.pgbot {
+  left: calc(507px + var(--exh, 0px));
+  right: calc(64.75px + var(--exh, 0px));
+}
+.spf {
+  left: calc(796px + var(--exh, 0px));
+}
+#rwFx {
+  inset: auto;
+  left: var(--exh, 0px);
+  top: var(--eyh, 0px);
+  width: 1280px;
+  height: 576px;
+}
+#rwOv .rb {
+  top: calc(218px + var(--eyh, 0px));
+}
+#rwOv .rtc {
+  top: calc(479px + var(--eyh, 0px));
+}
+/* area di luar stage (mis. di sisi notch / poni) memakai warna latar yang menyatu, bukan garis-garis */
+html,
+body {
+  background: linear-gradient(180deg, #c9e6ff 0%, #e8f4ff 50%, #f6fbff 100%) !important;
+}
+#stage {
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+}

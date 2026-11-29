@@ -1,0 +1,213 @@
+/* ===== Inventory: ikon Equipment berupa gambar ===== */
+.ivs img {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+.ivbig img {
+  width: 210px;
+  height: 210px;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 12px rgba(60, 100, 150, 0.3));
+  pointer-events: none;
+}
+/* ===== TAB SKILL (detail karakter): 4 belah ketupat di kiri + panel upgrade di kanan ===== */
+#ndOv.skl .ndped,
+#ndOv.skl .ndfig,
+#ndOv.skl .ndeq {
+  display: none !important;
+}
+.skd {
+  display: none;
+}
+#ndOv.skl .skd {
+  display: block;
+}
+.skd button {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(45deg);
+  border-radius: 18px;
+  background: linear-gradient(135deg, #fafdff, #dcecf8);
+  box-shadow:
+    inset 0 0 0 3px #fff,
+    inset 0 0 0 5px #c9def0,
+    0 5px 12px rgba(80, 130, 180, 0.22);
+  transition:
+    box-shadow 0.18s,
+    transform 0.18s;
+}
+.skd button span {
+  transform: rotate(-45deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  color: #8fa9c2;
+  font-weight: 900;
+}
+.skd button b {
+  font-size: 40px;
+}
+.skd button small {
+  margin-top: 5px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #5d86a6;
+}
+.skd button.u {
+  width: 140px;
+  height: 140px;
+}
+.skd button.u b {
+  font-size: 52px;
+}
+.skd button.s {
+  width: 120px;
+  height: 120px;
+}
+.skd button.on {
+  box-shadow:
+    inset 0 0 0 4px #f7dc12,
+    inset 0 0 0 7px #fff,
+    0 0 0 3px rgba(247, 220, 18, 0.35),
+    0 6px 16px rgba(120, 100, 0, 0.25);
+}
+.skd button.on span {
+  color: #33557f;
+}
+.skd button:active {
+  transform: rotate(45deg) scale(0.96);
+}
+.skh {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.skh b {
+  font-size: 30px;
+  font-weight: 900;
+  color: #33557f;
+}
+.skt {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 64px;
+  height: 124px;
+  overflow: auto;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: #eef6fc;
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: #4d6f94;
+}
+.skn {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 198px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 800;
+  color: #5d86a6;
+}
+.skg {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 224px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.skg .upk {
+  width: auto;
+  height: 72px;
+  cursor: pointer;
+}
+.skg .upk svg {
+  width: 34px;
+  height: 34px;
+  margin-bottom: 12px;
+}
+.skg .upk em {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 4px;
+  text-align: center;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 800;
+  color: #6d8fb0;
+}
+.skmax {
+  grid-column: 1/-1;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #f1f8fd;
+  font-weight: 800;
+  font-size: 16px;
+  color: #8aa2bb;
+}
+.skc {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 394px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border-radius: 15px;
+  background: #eef6fc;
+  font-weight: 900;
+  font-size: 15px;
+  color: #33557f;
+}
+.skc::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  transform: rotate(45deg);
+  background: #fff;
+  box-shadow: inset 0 0 0 3px #f2b705;
+  flex: none;
+}
+.skc span:last-child {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 800;
+  color: #6d8fb0;
+}
+.skc .no {
+  color: #d4382c;
+}
+#ndOv .skb {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 432px;
+  height: 36px;
+  border-radius: 18px;
+  font-size: 17px;
+}
+#ndOv .skb:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

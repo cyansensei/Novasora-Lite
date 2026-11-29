@@ -1,0 +1,219 @@
+/* =====================================================================
+   SETUP — lembut, lapang, tenang tapi tetap keren (#sp, popup form & konfirmasi)
+   ===================================================================== */
+#sp {
+  background:
+    radial-gradient(520px 340px at 86% 4%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(460px 320px at 30% 100%, rgba(190, 228, 248, 0.55), rgba(190, 228, 248, 0) 70%),
+    linear-gradient(180deg, #d7eefa 0%, #e6f4fb 55%, #f4fafe 100%);
+}
+#sp .sbar {
+  height: 44px;
+  border-radius: 0 0 20px 20px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow:
+    0 4px 16px rgba(80, 130, 180, 0.16),
+    inset 0 -1.5px 0 rgba(255, 255, 255, 0.9);
+}
+#sp .sback {
+  top: 5px;
+  left: 28px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+#sp .sback svg {
+  width: 50px;
+  height: 50px;
+  filter: saturate(0.55) brightness(1.5) drop-shadow(0 3px 6px rgba(80, 130, 180, 0.28));
+}
+#sp .sback:hover {
+  transform: translateY(-1px);
+}
+#sp .sback:active {
+  transform: scale(0.94);
+}
+#sp .stitle {
+  top: 3px;
+  left: 98px;
+  font-size: 25px;
+  letter-spacing: 0.3px;
+  color: #33557f;
+}
+/* tab kiri */
+#sp .stab {
+  width: 200px;
+  height: 54px;
+  margin-bottom: 11px;
+  padding-left: 22px;
+  gap: 12px;
+  border-radius: 18px;
+  font-size: 18px;
+  font-weight: 700;
+  font-style: normal;
+  color: #4d7396;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.9),
+    0 3px 10px rgba(90, 140, 185, 0.12);
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.25s,
+    color 0.25s;
+}
+#sp .stab:hover {
+  transform: translateX(4px);
+  box-shadow:
+    inset 0 0 0 1.5px #fff,
+    0 5px 14px rgba(90, 140, 185, 0.18);
+}
+#sp .stab svg {
+  width: 30px;
+  height: 27px;
+}
+#sp .stab.sel {
+  width: 200px;
+  height: 54px;
+  clip-path: none;
+  color: #2f5f8f;
+  font-style: normal;
+  font-weight: 800;
+  transform: translateX(8px);
+  background:
+    linear-gradient(118deg, rgba(255, 255, 255, 0) 0 60%, rgba(255, 255, 255, 0.4) 60% 80%, rgba(255, 255, 255, 0) 80%),
+    linear-gradient(135deg, #ffffff, #d9eefb);
+  box-shadow:
+    inset 0 0 0 1.5px #bfe0f3,
+    0 6px 16px rgba(90, 150, 200, 0.22);
+}
+#sp .stab.sel::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 14px;
+  bottom: 14px;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(#9fe0f6, #7ab8f0);
+}
+#sp .stab:active {
+  filter: none;
+  transform: scale(0.98);
+}
+/* panel */
+#sp .splist {
+  padding: 14px 14px 8px;
+  gap: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: #c3dbec transparent;
+}
+#sp .splist::-webkit-scrollbar-thumb,
+#sp .spf::-webkit-scrollbar-thumb {
+  background: #c3dbec;
+}
+/* tombol (Setup, form, konfirmasi) */
+#sp .spbtn,
+#cfOv .spbtn {
+  height: 54px;
+  border-radius: 18px;
+  font-weight: 700;
+  font-size: 18px;
+  color: #25577f;
+  text-shadow: none;
+  background:
+    linear-gradient(118deg, rgba(255, 255, 255, 0) 0 58%, rgba(255, 255, 255, 0.2) 58% 80%, rgba(255, 255, 255, 0) 80%),
+    linear-gradient(180deg, #a6e6ff 0%, #8adcfb 55%, #78d0f6 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 5px 12px rgba(70, 130, 180, 0.22);
+  transition:
+    transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.22s,
+    box-shadow 0.22s;
+}
+#sp .spbtn:hover,
+#cfOv .spbtn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.03);
+}
+#sp .spbtn:active,
+#cfOv .spbtn:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.5),
+    0 2px 6px rgba(70, 130, 180, 0.2);
+}
+#sp .spbtn.alt,
+#cfOv .spbtn.alt {
+  color: #5a7fa3;
+  background: linear-gradient(#ffffff, #e9f2fa);
+  box-shadow:
+    inset 0 0 0 1.5px #fff,
+    0 4px 10px rgba(90, 140, 185, 0.16);
+}
+#sp .spbtn.danger,
+#cfOv .spbtn.danger {
+  color: #fff;
+  background: linear-gradient(#ffb3a7, #f0766a);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.4),
+    0 5px 12px rgba(220, 100, 90, 0.25);
+}
+#sp .spbtn:disabled,
+#cfOv .spbtn:disabled {
+  filter: grayscale(0.5);
+  opacity: 0.6;
+  transform: none;
+}
+/* popup form */
+#sp #fTL button {
+  border-radius: 16px;
+  background: #fbfdff;
+  box-shadow: inset 0 0 0 1.5px #d6e7f4;
+  font-weight: 700;
+  color: #5b83a6;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    box-shadow 0.25s,
+    transform 0.2s;
+}
+#sp #fTL button:hover {
+  transform: translateY(-1px);
+}
+#sp #fTL button.on {
+  background: linear-gradient(#ffffff, #d9eefb);
+  color: #2f5f8f;
+  font-weight: 800;
+  box-shadow:
+    inset 0 0 0 2px #a9d6f0,
+    0 4px 10px rgba(90, 150, 200, 0.2);
+}
+/* popup konfirmasi */
+#cfOv {
+  background: rgba(190, 215, 235, 0.5);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  transition: opacity 0.25s ease-out;
+}
+.cfpop {
+  border-radius: 26px;
+  background: linear-gradient(#ffffff, #f4f9fd);
+  box-shadow:
+    inset 0 0 0 1.5px #fff,
+    0 18px 44px rgba(60, 110, 160, 0.3);
+  transform: translateY(12px) scale(0.97);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+#cfOv.on .cfpop {
+  transform: none;
+}
+.cft {
+  color: #33557f;
+}
+.cfx {
+  color: #6d89a6;
+  font-weight: 500;
+}

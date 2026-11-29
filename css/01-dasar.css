@@ -1,0 +1,153 @@
+/* =====================================================================
+   UI GAME RPG - LOBBY (tema Blue Archive)
+   CATATAN: file ini BUKAN habit tracker. File ini adalah UI (antarmuka) untuk game RPG.
+   Stage tetap 1280 x 576, otomatis di-scale agar pas di layar apa pun.
+   Di layar portrait, stage diputar 90 derajat supaya tetap terbaca besar.
+   ===================================================================== */
+:root {
+  --ink: #1d3563;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  overscroll-behavior: none;
+}
+body {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+}
+#saProbe {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  visibility: hidden;
+  pointer-events: none;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px)
+    env(safe-area-inset-left, 0px);
+}
+body {
+  font-family:
+    'Noto Sans',
+    'Nunito',
+    'Segoe UI',
+    system-ui,
+    -apple-system,
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+  color: var(--ink);
+  -webkit-user-select: none;
+  user-select: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  outline-offset: 3px;
+}
+button:focus-visible {
+  outline: 3px solid #ffe600;
+}
+
+#fit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1280px;
+  height: 576px;
+  transform-origin: center center;
+}
+#stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #d6ebff;
+}
+
+/* ---------- layer kosong: background & karakter ---------- */
+.layer {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+#bg-layer {
+  background-image:
+    radial-gradient(60% 55% at 42% 38%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, #c9e6ff 0%, #e8f4ff 46%, #f6fbff 68%, #c8def4 100%);
+}
+
+/* ---------- util teks ber-outline ---------- */
+.out-white {
+  color: var(--ink);
+  font-weight: 800;
+  text-shadow:
+    -2px -2px 0 #fff,
+    2px -2px 0 #fff,
+    -2px 2px 0 #fff,
+    2px 2px 0 #fff,
+    0 -2.5px 0 #fff,
+    0 2.5px 0 #fff,
+    -2.5px 0 0 #fff,
+    2.5px 0 0 #fff,
+    0 4px 6px rgba(40, 90, 160, 0.35);
+}
+
+/* ---------- animasi masuk (sekali saat load) ---------- */
+@keyframes inTop {
+  from {
+    opacity: 0;
+    transform: translateY(-46px);
+  }
+}
+@keyframes inLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-70px);
+  }
+}
+@keyframes inRight {
+  from {
+    opacity: 0;
+    transform: translateX(70px);
+  }
+}
+@keyframes inBottom {
+  from {
+    opacity: 0;
+    transform: translateY(90px);
+  }
+}
+.a-top {
+  animation: inTop 0.7s cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
+  animation-delay: var(--d, 0s);
+}
+.a-left {
+  animation: inLeft 0.7s cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
+  animation-delay: var(--d, 0s);
+}
+.a-right {
+  animation: inRight 0.7s cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
+  animation-delay: var(--d, 0s);
+}
+.a-bottom {
+  animation: inBottom 0.75s cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
+  animation-delay: var(--d, 0s);
+}

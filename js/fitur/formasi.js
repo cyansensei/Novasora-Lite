@@ -60,10 +60,12 @@ function lepasFokus() {
   cpSlot = null;
   renderFormasi();
 }
-function openChar() {
+function openChar(dariPlay) {
   closeAll();
   closeShop();
   closePage();
+  /* tombol Play di Formation hanya ada kalau dibuka lewat tombol Play di lobi */
+  cpEl.classList.toggle('dari-play', dariPlay === true);
   cpEl.classList.add('diam');
   lepasFokus();
   void cpEl.offsetWidth;
@@ -100,10 +102,19 @@ function pasangFormasi() {
   });
   $('#cGear').addEventListener('click', bukaMenu);
   pasangSegera(cpEl);
-  /* dibuka dari menu Formation maupun tombol Play di lobi */
-  Array.prototype.forEach.call(document.querySelectorAll('.nav[aria-label="Formation"], .play'), function (b) {
+  /* menu Formation: tanpa tombol Play; tombol Play di lobi: dengan tombol Play */
+  Array.prototype.forEach.call(document.querySelectorAll('.nav[aria-label="Formation"]'), function (b) {
     b.addEventListener('click', function () {
-      go(openChar);
+      go(function () {
+        openChar(false);
+      });
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.play'), function (b) {
+    b.addEventListener('click', function () {
+      go(function () {
+        openChar(true);
+      });
     });
   });
   window.addEventListener(

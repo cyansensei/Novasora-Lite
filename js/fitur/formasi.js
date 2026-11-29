@@ -27,7 +27,7 @@ function renderFormasi() {
   arahkanKamera();
   geserBelahKetupat();
 }
-/* belah ketupat piringan terpilih pindah ke letak slot di halaman Char (ukurannya tetap) */
+/* belah ketupat piringan terpilih pindah ke letak slot di halaman Char dan membesar ke ukuran aslinya (2x) */
 function geserBelahKetupat() {
   Array.prototype.forEach.call(cpEl.querySelectorAll('.cpslot'), function (g) {
     var pilih = cpSlot === Number(g.getAttribute('data-i'));
@@ -35,9 +35,9 @@ function geserBelahKetupat() {
     g.style.transform = pilih
       ? 'translate(calc(' +
         (KAMERA.slotX - g.offsetLeft) +
-        'px - var(--exh, 0px)), calc(' +
+        'px - var(--exh, 0px)), ' +
         (KAMERA.slotY - g.offsetTop) +
-        'px - var(--eyh, 0px)))'
+        'px) scale(2)'
       : '';
   });
 }

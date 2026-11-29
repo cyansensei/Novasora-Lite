@@ -45,19 +45,6 @@
 .spf {
   left: calc(796px + var(--exh, 0px));
 }
-#rwFx {
-  inset: auto;
-  left: var(--exh, 0px);
-  top: var(--eyh, 0px);
-  width: 1280px;
-  height: 576px;
-}
-#rwOv .rb {
-  top: calc(218px + var(--eyh, 0px));
-}
-#rwOv .rtc {
-  top: calc(479px + var(--eyh, 0px));
-}
 /* area di luar stage (mis. di sisi notch / poni) memakai warna latar yang menyatu, bukan garis-garis */
 html,
 body {

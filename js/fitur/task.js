@@ -1,5 +1,5 @@
 /** Task harian & mingguan: kartu, klaim, bonus, dan streak. */
-import { give, queueReward } from './hadiah.js';
+import { give } from './hadiah.js';
 import { afterChange, pgSub } from './halaman.js';
 import { $, esc, fmt } from '../inti/dom.js';
 import { DATA } from '../inti/simpanan.js';
@@ -87,7 +87,6 @@ function claimBonus() {
   var sum = Math.max(0, Math.floor(Number(DATA.taskDia[pgSub])) || 0);
   DATA[S.key] = S.stamp;
   DATA.diamond += sum;
-  queueReward({ c: 0, d: sum, x: 0 }, 0);
   afterChange();
 }
 function claimAll() {

@@ -1,6 +1,5 @@
 /** Halaman Surat. */
 import { SURAT_AWAL } from '../data/surat.js';
-import { queueReward } from './hadiah.js';
 import { $, fmt } from '../inti/dom.js';
 import { DATA } from '../inti/simpanan.js';
 import { closeAll, pMail } from '../ui/popup.js';
@@ -102,7 +101,6 @@ function renderMail() {
         DATA.credit += cur.reward.credit;
         $('#vCredit').textContent = fmt(DATA.credit);
       }
-      queueReward({ c: cur.reward.credit, d: cur.reward.diamond, x: 0 }, 0);
       renderMail();
     });
 }

@@ -11,6 +11,8 @@ import { updRes } from '../ui/profil.js';
 
 /* ---- Char: halaman formasi (tampilan karakter & daftar karakter dihapus dulu) ---- */
 
+/* titik tujuan kamera (koordinat sama dengan halaman Char) */
+var KAMERA = { x: 360, y: 483, lebar: 340 };
 var cpEl = $('#cp'),
   cpSlot = null;
 function renderFormasi() {
@@ -21,29 +23,40 @@ function renderFormasi() {
   Array.prototype.forEach.call(cpEl.querySelectorAll('.cps'), function (b) {
     b.classList.toggle('sel', cpSlot === Number(b.getAttribute('data-i')));
   });
+  cpEl.classList.toggle('focus', cpSlot !== null);
+  arahkanKamera();
+}
+/* geser & perbesar panggung sampai piringan terpilih menempati posisi dudukan di halaman Char */
+function arahkanKamera() {
+  var panggung = cpEl.querySelector('.cpstage'),
+    b = panggung.querySelector('.cps.sel');
+  if (!b) {
+    panggung.style.transform = '';
+    return;
+  }
+  /* ukuran mengikuti SVG piringan (260x110): lebar cakram 240, pusat permukaan atas di (130, 48) */
+  var k = KAMERA.lebar / ((b.offsetWidth * 240) / 260),
+    x = KAMERA.x - (b.offsetLeft + b.offsetWidth / 2) * k,
+    y = KAMERA.y - (b.offsetTop + (b.offsetHeight * 48) / 110) * k;
+  panggung.style.transform =
+    'translate(calc(' + x + 'px - var(--exh, 0px)), calc(' + y + 'px - var(--eyh, 0px))) scale(' + k + ')';
+}
+function lepasFokus() {
+  cpSlot = null;
+  renderFormasi();
 }
 function openChar() {
   closeAll();
   closeShop();
   closePage();
-  cpSlot = null;
-  closeCpPop();
-  renderFormasi();
+  cpEl.classList.add('diam');
+  lepasFokus();
+  void cpEl.offsetWidth;
+  cpEl.classList.remove('diam');
   cpEl.classList.add('on');
 }
 function closeChar() {
   cpEl.classList.remove('on');
-  closeCpPop();
-}
-function openCpPop(t) {
-  $('#cpPopT').textContent = t;
-  $('#cpPopB').textContent = 'Halaman ' + t + ' masih kosong.';
-  $('#cpPop').classList.add('on');
-  $('#cpOv').classList.add('on');
-}
-function closeCpPop() {
-  $('#cpPop').classList.remove('on');
-  $('#cpOv').classList.remove('on');
 }
 function pasangFormasi() {
   Array.prototype.forEach.call(cpEl.querySelectorAll('.cpfb'), function (b) {
@@ -64,22 +77,14 @@ function pasangFormasi() {
     });
   });
   $('#cBack').addEventListener('click', function () {
-    go(closeChar);
+    if (cpSlot !== null) lepasFokus();
+    else go(closeChar);
   });
   $('#cHome').addEventListener('click', function () {
     go(closeChar);
   });
   $('#cGear').addEventListener('click', bukaMenu);
   pasangSegera(cpEl);
-  $('#cpSkill .orb').innerHTML = $('#bSkill .orb').innerHTML; /* ikon Skill sama seperti di lobi */
-  $('#cpChar').addEventListener('click', function () {
-    openCpPop('Char');
-  });
-  $('#cpSkill').addEventListener('click', function () {
-    openCpPop('Skill');
-  });
-  $('#cpPopX').addEventListener('click', closeCpPop);
-  $('#cpOv').addEventListener('click', closeCpPop);
   document.querySelector('.nav[aria-label="Formation"]').addEventListener('click', function () {
     go(openChar);
   });
@@ -87,11 +92,9 @@ function pasangFormasi() {
     'keydown',
     function (e) {
       if (e.key !== 'Escape' || !cpEl.classList.contains('on')) return;
-      if ($('#cpPop').classList.contains('on')) {
-        closeCpPop();
-        return;
-      }
-      if (!(dMenu.classList.contains('open') || pMail.classList.contains('open'))) go(closeChar);
+      if (dMenu.classList.contains('open') || pMail.classList.contains('open')) return;
+      if (cpSlot !== null) lepasFokus();
+      else go(closeChar);
     },
     true,
   );

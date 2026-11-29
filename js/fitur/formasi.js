@@ -85,8 +85,11 @@ function pasangFormasi() {
   });
   $('#cGear').addEventListener('click', bukaMenu);
   pasangSegera(cpEl);
-  document.querySelector('.nav[aria-label="Formation"]').addEventListener('click', function () {
-    go(openChar);
+  /* dibuka dari menu Formation maupun tombol Play di lobi */
+  Array.prototype.forEach.call(document.querySelectorAll('.nav[aria-label="Formation"], .play'), function (b) {
+    b.addEventListener('click', function () {
+      go(openChar);
+    });
   });
   window.addEventListener(
     'keydown',

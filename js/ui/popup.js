@@ -1,4 +1,4 @@
-/** Popup lobi (surat, menu, pilih mode) dan tombol "segera hadir". */
+/** Popup lobi (surat, menu) dan tombol "segera hadir". */
 import { $ } from '../inti/dom.js';
 import { toast } from './toast.js';
 
@@ -9,12 +9,10 @@ import { toast } from './toast.js';
 var ov = $('#ov'),
   scrim = $('#scrim');
 var pMail = $('#pMail'),
-  dMenu = $('#dMenu'),
-  dMode = $('#dMode');
+  dMenu = $('#dMenu');
 function closeAll() {
   pMail.classList.remove('open');
   dMenu.classList.remove('open');
-  dMode.classList.remove('open');
   scrim.classList.remove('on');
   scrim.classList.remove('lite');
 }
@@ -28,6 +26,9 @@ function pasangSegera(root) {
 }
 function pasangPopup() {
   scrim.addEventListener('click', closeAll);
+  Array.prototype.forEach.call(ov.querySelectorAll('[data-close]'), function (b) {
+    b.addEventListener('click', closeAll);
+  });
 }
 
-export { closeAll, dMenu, dMode, ov, pMail, pasangPopup, pasangSegera, scrim };
+export { closeAll, dMenu, ov, pMail, pasangPopup, pasangSegera, scrim };

@@ -234,10 +234,70 @@
   background: linear-gradient(#fff4ae, #ffd94a);
   box-shadow: inset 0 0 0 1.5px #fff2a8;
 }
+/* 3 tombol belah ketupat di kiri tiap piringan: bentuk & ukurannya sama dengan halaman Char */
+.cpslots {
+  position: absolute;
+  left: var(--exh, 0px);
+  top: var(--eyh, 0px);
+  width: 1280px;
+  height: 576px;
+  pointer-events: none;
+}
+.cpslot {
+  position: absolute;
+  width: 70px;
+  height: 306px;
+  transition:
+    transform 0.55s cubic-bezier(0.3, 0.8, 0.2, 1),
+    opacity 0.3s,
+    visibility 0s;
+}
+#cp.on .cpslot {
+  animation: cpIn 0.6s cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
+  animation-delay: var(--d, 0s);
+}
+.cpdm {
+  position: absolute;
+  left: 0;
+  width: 70px;
+  height: 70px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  transform: rotate(45deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  background: linear-gradient(135deg, #fafdff, #dcecf8);
+  box-shadow:
+    inset 0 0 0 3px #fff,
+    inset 0 0 0 5px #c9def0,
+    0 4px 10px rgba(80, 130, 180, 0.2);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.15s;
+}
+.cpdm:active {
+  transform: rotate(45deg) scale(0.94);
+}
+.cpdm span {
+  transform: rotate(-45deg);
+  font-size: 30px;
+  font-weight: 800;
+  color: #a9c3d9;
+}
+#cp.focus .cpslot:not(.sel) {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s,
+    visibility 0s 0.3s;
+}
 /* tombol Play di bawah piringan tengah */
 .cpplay {
   position: absolute;
-  left: 550px;
+  left: 612px;
   top: 506px;
   width: 180px;
   height: 50px;
@@ -359,6 +419,7 @@
 #cp.diam .cpstage,
 #cp.diam .cps,
 #cp.diam .cpplay,
+#cp.diam .cpslot,
 #cp.diam .cpsum {
   transition: none;
 }

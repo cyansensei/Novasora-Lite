@@ -12,7 +12,7 @@ import { updRes } from '../ui/profil.js';
 /* ---- Char: halaman formasi (tampilan karakter & daftar karakter dihapus dulu) ---- */
 
 /* titik tujuan kamera (koordinat sama dengan halaman Char) */
-var KAMERA = { x: 360, y: 483, lebar: 340 };
+var KAMERA = { x: 360, y: 483, lebar: 340, slotX: 96, slotY: 130 };
 var cpEl = $('#cp'),
   cpSlot = null;
 function renderFormasi() {
@@ -25,6 +25,21 @@ function renderFormasi() {
   });
   cpEl.classList.toggle('focus', cpSlot !== null);
   arahkanKamera();
+  geserBelahKetupat();
+}
+/* belah ketupat piringan terpilih pindah ke letak slot di halaman Char (ukurannya tetap) */
+function geserBelahKetupat() {
+  Array.prototype.forEach.call(cpEl.querySelectorAll('.cpslot'), function (g) {
+    var pilih = cpSlot === Number(g.getAttribute('data-i'));
+    g.classList.toggle('sel', pilih);
+    g.style.transform = pilih
+      ? 'translate(calc(' +
+        (KAMERA.slotX - g.offsetLeft) +
+        'px - var(--exh, 0px)), calc(' +
+        (KAMERA.slotY - g.offsetTop) +
+        'px - var(--eyh, 0px)))'
+      : '';
+  });
 }
 /* geser & perbesar panggung sampai piringan terpilih menempati posisi dudukan di halaman Char */
 function arahkanKamera() {

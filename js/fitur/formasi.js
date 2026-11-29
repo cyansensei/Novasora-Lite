@@ -117,6 +117,11 @@ function pasangFormasi() {
       });
     });
   });
+  /* tombol Play di Formation membuka game Cyan (halaman terpisah) */
+  $('#cpPlay').addEventListener('click', function () {
+    saveGame();
+    window.location.href = 'game/cyan.html';
+  });
   window.addEventListener(
     'keydown',
     function (e) {

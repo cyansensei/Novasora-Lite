@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SW = ROOT / "sw.js"
 
 paths = [ROOT / "index.html", ROOT / "manifest.json"]
-for folder in ("assets", "css", "js"):
+for folder in ("assets", "css", "js", "game"):
     paths += [p for p in (ROOT / folder).rglob("*") if p.is_file() and not p.name.startswith(".")]
 paths = sorted(paths, key=lambda p: p.relative_to(ROOT).as_posix())
 

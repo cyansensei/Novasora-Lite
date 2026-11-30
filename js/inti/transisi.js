@@ -1,5 +1,6 @@
 /** Layar loading antar-halaman. */
-/* ---- loading antar halaman: layar hitam hanya selama halaman tujuan disiapkan (lama menyesuaikan performa perangkat) ---- */
+/* ---- loading antar halaman: layar hitam hanya selama halaman tujuan disiapkan (lama menyesuaikan performa perangkat).
+        go(fn): kalau fn mengembalikan Promise, loading menunggu sampai Promise itu selesai. Balasan false = masih sibuk. ---- */
 
 var ldBusy = false;
 function ldReady() {
@@ -28,26 +29,29 @@ function ldReady() {
 }
 function go(fn) {
   var ldEl = document.getElementById('ldr');
-  if (ldBusy) return;
+  if (ldBusy) return false;
   if (!ldEl) {
     fn();
-    return;
+    return true;
   }
   ldBusy = true;
   ldEl.classList.add('on');
   setTimeout(function () {
-    try {
-      fn();
-    } catch (e) {
-      if (window.console) console.error(e);
-    }
-    ldReady().then(function () {
-      ldEl.classList.remove('on');
-      setTimeout(function () {
-        ldBusy = false;
-      }, 120);
-    });
+    new Promise(function (r) {
+      r(fn());
+    })
+      .catch(function (e) {
+        if (window.console) console.error(e);
+      })
+      .then(ldReady)
+      .then(function () {
+        ldEl.classList.remove('on');
+        setTimeout(function () {
+          ldBusy = false;
+        }, 120);
+      });
   }, 170);
+  return true;
 }
 
 export { go };

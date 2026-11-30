@@ -1,5 +1,6 @@
 /** Halaman Formation. */
 import { cpeClose, cpeSlots, pasangEquipmentFormasi } from './formasi/equipment.js';
+import { mainkan } from './gameplay.js';
 import { closePage } from './halaman.js';
 import { bukaMenu } from './menu.js';
 import { closeShop } from './shop.js';
@@ -264,14 +265,14 @@ function pasangFormasi() {
       });
     });
   });
-  /* tombol Play di Formation membuka game Cyan (halaman terpisah); piringan 2 adalah karakter awal */
+  /* tombol Play di Formation membuka game Cyan (lihat gameplay.js); piringan 2 adalah karakter awal */
   $('#cpPlay').addEventListener('click', function () {
     if (!Char.piringan(1)) {
       toast('Pasang karakter di piringan 2 dulu');
       return;
     }
     saveGame();
-    window.location.href = 'game/cyan.html';
+    mainkan();
   });
   window.addEventListener(
     'keydown',

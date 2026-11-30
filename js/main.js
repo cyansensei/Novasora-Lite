@@ -4,6 +4,7 @@ import { pasangLayarPenuh } from './efek/layar-penuh.js';
 import { pasangDaftarKarakter } from './fitur/daftar-karakter.js';
 import { pasangEquipment } from './fitur/equipment.js';
 import { openChar, pasangFormasi } from './fitur/formasi.js';
+import { pasangGameplay } from './fitur/gameplay.js';
 import { afterChange, pasangHalaman } from './fitur/halaman.js';
 import { pasangInventory } from './fitur/inventory.js';
 import { pasangDetail } from './fitur/karakter/detail.js';
@@ -34,6 +35,7 @@ pasangPopup();
 pasangSurat();
 pasangMenu();
 pasangFormasi();
+pasangGameplay();
 pasangShop();
 pasangHalaman();
 pasangProgres();
@@ -60,7 +62,7 @@ setInterval(function () {
 }, 60000);
 updRes();
 syncLobby();
-/* kembali dari gameplay lewat tombol Lobby: langsung buka Formation beserta tombol Play */
+/* gameplay yang dibuka sebagai halaman sendiri kembali lewat #formation: langsung buka Formation beserta tombol Play */
 if (location.hash === '#formation') {
   openChar(true);
   window.history.replaceState(null, '', location.pathname + location.search);

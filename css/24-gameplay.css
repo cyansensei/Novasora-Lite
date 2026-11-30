@@ -1,0 +1,34 @@
+/* ===== GAMEPLAY di dalam halaman lobi: di atas semua layar, di bawah layar loading (#ldr) ===== */
+#gp {
+  position: fixed;
+  inset: 0;
+  z-index: 99000;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #000;
+}
+/* selama bermain, lobi tidak digambar (lebih ringan) dan tombol layar penuh tidak menimpa tombol game */
+body.main-game #fit,
+body.main-game #fsFloat {
+  display: none;
+}
+/* layar loading: tombol layar penuh tidak ikut tampil; saat HP tegak tulisannya diputar searah tampilan game */
+#ldr.on ~ #fsFloat {
+  visibility: hidden;
+}
+@media (orientation: portrait) {
+  #ldr span {
+    right: auto;
+    left: max(18px, 3vw);
+    bottom: max(24px, 3vh);
+    writing-mode: vertical-rl;
+  }
+}
+@media (orientation: portrait) {
+  #ldr span::after {
+    width: auto;
+    height: 1.4em;
+    animation: none;
+  }
+}

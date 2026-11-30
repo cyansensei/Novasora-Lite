@@ -324,10 +324,14 @@ html.pendek .pause .btn { padding: 7px 13px; }
 (function () {
   var errBox = document.getElementById('err');
   var renderer, canvas = document.getElementById('c');
+  /* induk = halaman lobi, kalau game dibuka di dalam bingkainya (js/fitur/gameplay.js) */
+  var induk = null;
+  try { if (window.parent !== window && window.parent.location.origin === window.location.origin) induk = window.parent; } catch (e) {}
+  function keInduk(pesan, tujuan) { induk.postMessage({ novasora: pesan, tujuan: tujuan }, window.location.origin); }
   try {
     if (typeof THREE === 'undefined') throw new Error('no three');
     renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
-  } catch (e) { errBox.hidden = false; return; }
+  } catch (e) { errBox.hidden = false; if (induk) keInduk('gagal'); return; }
 
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.shadowMap.enabled = true;
@@ -881,13 +885,15 @@ html.pendek .pause .btn { padding: 7px 13px; }
   /* Mulai, layar penuh, dan hanya landscape */
   var rotEl = document.getElementById('rotate');
   var started = true, paused = true, userPaused = false;
-  var docEl = document.documentElement;
-  var fsSupported = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+  /* Di dalam lobi, layar penuh dipasang pada halaman lobi supaya tetap bertahan saat game ditutup */
+  var fsWin = induk || window, fsDoc = fsWin.document, docEl = fsDoc.documentElement;
+  var fsSupported = !!(fsDoc.fullscreenEnabled || fsDoc.webkitFullscreenEnabled);
   function enterFs() {
     var p = null;
     try { p = docEl.requestFullscreen ? docEl.requestFullscreen() : (docEl.webkitRequestFullscreen ? docEl.webkitRequestFullscreen() : null); } catch (e) {}
     Promise.resolve(p).then(function () {
-      if (screen.orientation && screen.orientation.lock) return screen.orientation.lock('landscape');
+      var so = fsWin.screen.orientation;
+      if (so && so.lock) return so.lock('landscape');
     }).catch(function () {});
   }
   /* Wajib landscape hanya di HP atau tablet sentuh yang membuka halaman ini langsung. Di komputer, atau di dalam pratinjau (iframe), game tetap jalan. */
@@ -915,14 +921,16 @@ html.pendek .pause .btn { padding: 7px 13px; }
   onTap(document.getElementById('resumeBtn'), function () { setPause(false); });
   onTap(pauseMenu, function (e) { if (e.target === pauseMenu) setPause(false); });
   window.addEventListener('keydown', function (e) { if (e.code === 'Escape' && !e.repeat) setPause(!userPaused); });
-  /* Lobby kembali ke Formation, Keluar kembali ke lobi. replace() supaya tombol kembali tidak membuka game lagi. Setting belum diisi. */
-  onTap(document.getElementById('lobbyBtn'), function () { window.location.replace('../index.html#formation'); });
-  onTap(document.getElementById('exitBtn'), function () { window.location.replace('../index.html'); });
+  /* Lobby kembali ke Formation, Keluar kembali ke lobi. Setting belum diisi.
+     Kalau game dibuka sebagai halaman sendiri, replace() supaya tombol kembali tidak membuka game lagi. */
+  function pergi(tujuan, alamat) { if (induk) keInduk('keluar', tujuan); else window.location.replace(alamat); }
+  onTap(document.getElementById('lobbyBtn'), function () { pergi('formation', '../index.html#formation'); });
+  onTap(document.getElementById('exitBtn'), function () { pergi('lobi', '../index.html'); });
   function syncSoon() { syncState(); setTimeout(syncState, 250); setTimeout(syncState, 800); }
   /* Tanpa tombol mulai: sentuhan atau klik pertama di mana saja langsung masuk layar penuh landscape.
      Jika pemain keluar dari layar penuh, sentuhan berikutnya memasukkannya lagi. */
   function gestureFs() {
-    if (!fsSupported || document.fullscreenElement || document.webkitFullscreenElement) return;
+    if (!fsSupported || fsDoc.fullscreenElement || fsDoc.webkitFullscreenElement) return;
     enterFs();
     syncSoon();
   }
@@ -1215,6 +1223,28 @@ html.pendek .pause .btn { padding: 7px 13px; }
     requestAnimationFrame(tick);
   }
   tick();
+
+  /* Kabari lobi saat game siap tampil: halaman dan font termuat, shader sudah disusun, dan jarak antar frame sudah rata.
+     Lamanya mengikuti perangkat; paling lama 8 detik menunggu frame rata. */
+  if (induk) {
+    window.addEventListener('load', function () {
+      var font = document.fonts ? document.fonts.ready : Promise.resolve();
+      Promise.race([font, new Promise(function (r) { setTimeout(r, 4000); })]).then(function () {
+        renderer.compile(scene, camera);
+        var mulai = performance.now(), lalu = 0, jarak = [];
+        requestAnimationFrame(function cek(t) {
+          if (lalu) jarak.push(t - lalu);
+          lalu = t;
+          if (jarak.length > 12) jarak.shift();
+          var rata = jarak.length === 12 && Math.max.apply(null, jarak) <= Math.min.apply(null, jarak) * 1.6 + 8;
+          if (rata || t - mulai > 8000) keInduk('siap');
+          else requestAnimationFrame(cek);
+        });
+      });
+    });
+    /* lepaskan memori grafis saat bingkai game dibuang, supaya main berulang kali tetap ringan */
+    window.addEventListener('pagehide', function () { renderer.forceContextLoss(); });
+  }
 })();
 </script>
 </body>

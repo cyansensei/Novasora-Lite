@@ -20,15 +20,21 @@ import { updRes } from '../ui/profil.js';
 var KAMERA = { x: 360, y: 483, lebar: 340, slotX: 96, slotY: 130 };
 var cpEl = $('#cp'),
   cpSlot = null,
-  cpSkill = -1;
+  cpSkill = -1,
+  cpLihat = null;
 /* ---- Ringkasan: daftar char (kanan), data char (kiri), 4 ikon skill (bawah, klik buka popup) ---- */
 function renderRingkasan() {
-  var id = cpSlot === null ? null : Char.piringan(cpSlot),
+  var id = cpSlot === null ? null : cpLihat,
     sb = $('#cpSb'),
     niaBtn = $('#cpNia');
   if (!niaBtn.innerHTML) niaBtn.innerHTML = DROP_SVG + '<span>Nia</span>';
   niaBtn.classList.toggle('sel', id === 'nia');
   cpEl.querySelector('.cpsum').classList.toggle('has', id === 'nia');
+  cpEl.classList.toggle('lihat', id !== null);
+  var pakai = $('#cpUse'),
+    dipakai = id !== null && Char.piringan(cpSlot) === id;
+  pakai.disabled = dipakai;
+  pakai.textContent = dipakai ? 'Used' : 'Use';
   tutupPopSkill();
   if (id !== 'nia') {
     sb.innerHTML = '<p class="cpsh">Pilih karakter di kanan untuk dipasang ke piringan ini.</p>';
@@ -126,6 +132,7 @@ function arahkanKamera() {
 }
 function lepasFokus() {
   cpSlot = null;
+  cpLihat = null;
   renderFormasi();
 }
 function openChar(dariPlay) {
@@ -151,6 +158,7 @@ function pasangFormasi() {
       Char.setForm(n);
       saveGame();
       cpSlot = null;
+      cpLihat = null;
       renderFormasi();
     });
   });
@@ -158,12 +166,18 @@ function pasangFormasi() {
     b.addEventListener('click', function () {
       var i = Number(b.getAttribute('data-i'));
       cpSlot = cpSlot === i ? null : i;
+      cpLihat = cpSlot === null ? null : Char.piringan(cpSlot);
       renderFormasi();
     });
   });
   $('#cpNia').addEventListener('click', function () {
     if (cpSlot === null) return;
-    Char.pasangKe(cpSlot, 'nia');
+    cpLihat = 'nia';
+    renderFormasi();
+  });
+  $('#cpUse').addEventListener('click', function () {
+    if (cpSlot === null || cpLihat === null) return;
+    Char.pasangKe(cpSlot, cpLihat);
     saveGame();
     renderFormasi();
   });

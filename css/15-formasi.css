@@ -676,3 +676,29 @@
 .cpsp {
   bottom: 130px;
 }
+
+/* tombol Use di bawah piringan terpilih (posisi sama dengan dudukan piringan di halaman Char) */
+.cpuse {
+  display: none;
+  position: absolute;
+  left: calc(280px - var(--exh, 0px));
+  top: calc(534px - var(--eyh, 0px));
+  width: 160px;
+  height: 34px;
+  z-index: 4;
+  border: 0;
+  border-radius: 14px;
+  font-size: 17px;
+  font-weight: 900;
+  color: #5b4a00;
+  background: linear-gradient(#fff08a, #f7dc12);
+  box-shadow: 0 3px 8px rgba(120, 100, 0, 0.25);
+}
+#cp.focus.lihat .cpuse {
+  display: block;
+}
+.cpuse:disabled {
+  color: #8a9bad;
+  background: #d5dde5;
+  box-shadow: none;
+}

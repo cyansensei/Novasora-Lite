@@ -22,7 +22,8 @@ var KAMERA = { x: 360, y: 483, lebar: 340, slotX: 96, slotY: 130 };
 var cpEl = $('#cp'),
   cpSlot = null,
   cpSkill = -1,
-  cpLihat = null;
+  cpLihat = null,
+  cpTab = 0; /* tab panel: 0 = Ringkasan, 1 = Skill */
 /* ---- Ringkasan: daftar char (kanan), data char (kiri), 4 ikon skill (bawah, klik buka popup) ---- */
 function renderRingkasan() {
   var id = cpSlot === null ? null : cpLihat,
@@ -85,6 +86,15 @@ function bukaPopSkill(k, btn) {
   pop.style.left = Math.max(10, Math.min(cx - 150, sum.offsetWidth - 310)) + 'px';
   pop.style.setProperty('--ax', cx - parseFloat(pop.style.left) - 8 + 'px');
 }
+/* tab bertumpuk di sisi kiri panel; halaman Skill masih kosong */
+function renderTab() {
+  cpEl.querySelector('.cpsum').classList.toggle('tskill', cpTab === 1);
+  Array.prototype.forEach.call(cpEl.querySelectorAll('.cpt'), function (b) {
+    var on = Number(b.getAttribute('data-t')) === cpTab;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on);
+  });
+}
 function renderFormasi() {
   updRes();
   Array.prototype.forEach.call(cpEl.querySelectorAll('.cpfb'), function (b) {
@@ -98,6 +108,7 @@ function renderFormasi() {
     b.querySelector('.cpn').textContent = nia ? 'Nia' : i + 1;
   });
   renderRingkasan();
+  renderTab();
   cpEl.classList.toggle('focus', cpSlot !== null);
   arahkanKamera();
   geserBelahKetupat();
@@ -136,6 +147,7 @@ function arahkanKamera() {
 function lepasFokus() {
   cpSlot = null;
   cpLihat = null;
+  cpTab = 0;
   renderFormasi();
 }
 function openChar(dariPlay) {
@@ -169,7 +181,17 @@ function pasangFormasi() {
     b.addEventListener('click', function () {
       var i = Number(b.getAttribute('data-i'));
       cpSlot = cpSlot === i ? null : i;
+      cpTab = 0;
       cpLihat = cpSlot === null ? null : Char.piringan(cpSlot);
+      renderFormasi();
+    });
+  });
+  /* ganti tab: panel equipment ikut ditutup, sama seperti tab di halaman Char */
+  Array.prototype.forEach.call(cpEl.querySelectorAll('.cpt'), function (b) {
+    b.addEventListener('click', function () {
+      if (cpSlot === null) return;
+      cpTab = Number(b.getAttribute('data-t'));
+      cpeClose();
       renderFormasi();
     });
   });

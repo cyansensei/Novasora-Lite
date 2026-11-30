@@ -76,10 +76,11 @@ var Eq = {
     inst.xp = xp;
   },
 };
-function eqcBonus(i) {
+/* jumlah stat ke-i dari equipment yang dipakai karakter (bawaan: Nia) */
+function eqcBonus(i, c) {
   var k = EQC_KEYS[i],
     v = 0;
-  Eq.slot(EQC_ID).forEach(function (u) {
+  Eq.slot(c || EQC_ID).forEach(function (u) {
     var it = u && Eq.cari(u);
     if (it) v += eqStat(it, k);
   });

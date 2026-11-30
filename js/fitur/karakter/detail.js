@@ -9,11 +9,10 @@ import { kosongkanPrism, ndStarBtn, ndTalent, ndWBonusUI, ndWItems, ndWPrev } fr
 import { bukaMenu } from '../menu.js';
 import { $, fmt } from '../../inti/dom.js';
 import { go } from '../../inti/transisi.js';
-import { eqcBonus } from '../../sistem/equipment.js';
 import { Char } from '../../sistem/karakter.js';
-import { ndSkLv, skTxt, talMatk } from '../../sistem/skill.js';
-import { ndStatLv } from '../../sistem/statistik.js';
-import { wBonus, wCap, wCoin, wExp, wNeed } from '../../sistem/weapon.js';
+import { ndSkLv, skTxt } from '../../sistem/skill.js';
+import { statKarakter } from '../../sistem/statistik.js';
+import { wCap, wCoin, wExp, wNeed } from '../../sistem/weapon.js';
 import { pasangSegera } from '../../ui/popup.js';
 import { updRes } from '../../ui/profil.js';
 
@@ -58,11 +57,10 @@ function ndRefresh() {
   ndItems();
   var pl = ndSimLv();
   $('#ndSt').innerHTML = NIA_ST.map(function (x, i) {
-    var v0 = ndStatLv(d, i, p.level),
-      b = Math.round((wBonus(i) + eqcBonus(i) + (i === 3 ? talMatk(v0) : 0)) * 100) / 100,
-      tot = Math.round((v0 + b) * 100) / 100,
-      v1 = ndStatLv(d, i, pl),
-      nx = Math.round((v1 + wBonus(i) + eqcBonus(i) + (i === 3 ? talMatk(v1) : 0)) * 100) / 100;
+    var st = statKarakter('nia', i, p.level),
+      b = st.bonus,
+      tot = st.total,
+      nx = statKarakter('nia', i, pl).total;
     return (
       '<div><small>' +
       x[0] +

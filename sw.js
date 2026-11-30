@@ -1,5 +1,5 @@
 /* Service worker: jaringan dulu (selalu dapat versi terbaru), cache sebagai cadangan offline. */
-var CACHE = 'novasora-00df585430';
+var CACHE = 'novasora-d2c7145588';
 var FILES = [
   './',
   './index.html',
@@ -71,6 +71,7 @@ var FILES = [
   './js/data/equipment.js',
   './js/data/halaman.js',
   './js/data/item.js',
+  './js/data/karakter.js',
   './js/data/nia.js',
   './js/data/shop.js',
   './js/data/surat.js',
@@ -84,6 +85,7 @@ var FILES = [
   './js/fitur/formasi/equipment.js',
   './js/fitur/hadiah.js',
   './js/fitur/halaman.js',
+  './js/fitur/hud-gameplay.js',
   './js/fitur/inventory.js',
   './js/fitur/karakter/detail.js',
   './js/fitur/karakter/equipment.js',

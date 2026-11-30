@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Prototype Cyan</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
@@ -23,7 +23,8 @@
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html, body { height: 100%; }
+html, body { height: 100%; touch-action: none; overscroll-behavior: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+button { touch-action: none; }
 body {
   margin: 0;
   background: var(--bg);
@@ -61,10 +62,22 @@ button { font: inherit; color: inherit; }
   padding: 7px 11px;
 }
 .chip .k { font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
-.pips { display: flex; gap: 4px; margin-top: 4px; }
-.pip { width: 22px; height: 8px; border-radius: 99px; background: #16303c; overflow: hidden; }
-.pip i { display: block; height: 100%; width: 0; background: var(--accent); }
-.pips.lock .pip i { background: var(--warn); }
+.rcol { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.side { display: flex; flex-direction: column; gap: 8px; }
+.btn.sbtn { width: 30px; height: 30px; padding: 0; border-radius: 50%; flex: none; }
+.plate { display: flex; align-items: stretch; gap: 10px; padding: 8px; }
+.portrait { width: 56px; height: 56px; flex: none; border-radius: 12px; border: 1px solid var(--line); background: #0d2230 center / cover no-repeat; overflow: hidden; }
+.info { display: flex; flex-direction: column; justify-content: space-between; min-width: 126px; }
+.cname { font-family: var(--font-display); font-weight: 700; font-size: 0.86rem; line-height: 1.1; color: var(--fg); }
+.bars { display: flex; flex-direction: column; }
+.hp, .mp { position: relative; height: 13px; border-radius: 99px; overflow: hidden; }
+.hp { background: #3a1418; }
+.hp i { display: block; height: 100%; width: 0; background: #c9363b; }
+.mp { margin-top: 4px; background: #0b1630; }
+.mp i { display: block; height: 100%; width: 0; background: #1f4fd8; }
+.hp b, .mp b { position: absolute; inset: 0; text-align: center; font-family: var(--font-mono); font-size: 10px; font-weight: 500; line-height: 13px; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7); }
+.portrait, .btn.sbtn { display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; color: #fff; }
+.portrait { font-size: 1.7rem; }
 
 .btn {
   background: var(--glass);
@@ -120,12 +133,14 @@ button { font: inherit; color: inherit; }
 /* Tombol aksi kanan bawah: Dash dan Lompat di baris atas, Ulti di tengah, Skill 1 dan 2 di bawah Ulti, Serang paling besar di pojok. */
 .acts {
   --sm: 62px;
-  --big: 92px;
+  --big: 112px;
   --gap: 10px;
+  --ax: calc(var(--big) * 0.12);
+  --ay: calc(var(--big) * 0.12);
   position: relative;
   flex: none;
-  width: calc(var(--sm) * 2 + var(--gap) * 2 + var(--big));
-  height: calc(var(--sm) * 3 + var(--gap) * 2);
+  width: calc(var(--sm) * 2.18 + var(--gap) * 3 + var(--big));
+  height: calc(var(--big) + var(--sm) + var(--gap) + var(--ay));
   pointer-events: none;
 }
 .acts > * { pointer-events: auto; }
@@ -148,18 +163,23 @@ button { font: inherit; color: inherit; }
 .abtn span { position: relative; z-index: 1; }
 .abtn:active { filter: brightness(1.35); }
 .abtn svg { display: block; width: calc(var(--sm) * 0.46); height: calc(var(--sm) * 0.46); fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.abtn.atk { width: var(--big); height: var(--big); right: 0; bottom: 0; border-color: #ff6b78; color: #ff8c96; }
+.abtn.atk { width: var(--big); height: var(--big); right: var(--ax); bottom: var(--ay); border-color: #ff6b78; color: #ff8c96; }
 .abtn.atk svg { width: calc(var(--big) * 0.52); height: calc(var(--big) * 0.52); }
-.abtn.jmp { right: 0; top: 0; border-color: var(--herb); color: var(--herb); }
-.abtn.blk { right: calc(var(--sm) + var(--gap)); top: 0; border-color: var(--accent); color: var(--accent); }
+.abtn.jmp { right: var(--ax); bottom: calc(var(--ay) + var(--big) + var(--gap)); border-color: var(--herb); color: var(--herb); }
+.abtn.blk { right: calc(var(--ax) + var(--sm) + var(--gap)); bottom: calc(var(--ay) + var(--big) + var(--gap)); border-color: var(--accent); color: var(--accent); }
 .abtn.blk::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--cd, 0) * 100%); background: rgba(0, 0, 0, 0.6); }
-.abtn.ult { left: calc((var(--sm) + var(--gap)) / 2); bottom: calc(var(--sm) + var(--gap)); border-color: var(--warn); color: var(--warn); font-size: 0.82rem; letter-spacing: 0.04em; }
-.abtn.sk { bottom: 0; border-color: #b49cff; color: #b49cff; font-size: 1.25rem; }
+.abtn.ult { width: calc(var(--sm) * 1.18); height: calc(var(--sm) * 1.18); left: calc(var(--sm) + var(--gap)); bottom: var(--ay); border-color: var(--warn); color: var(--warn); font-size: 0.82rem; letter-spacing: 0.04em; }
+.abtn.sk { bottom: var(--ay); border-color: #b49cff; color: #b49cff; font-size: 1.25rem; }
 .abtn.sk1 { left: 0; }
-.abtn.sk2 { left: calc(var(--sm) + var(--gap)); }
+.abtn.sk2 { left: calc((var(--sm) + var(--gap)) / 2 + var(--sm) * 0.14); bottom: calc(var(--ay) + var(--sm) * 1.18 + var(--gap) * 0.6); }
 .abtn .key { display: none; position: absolute; left: 0; right: 0; bottom: 4px; z-index: 1; text-align: center; font-family: var(--font-mono); font-size: 0.56rem; font-weight: 500; letter-spacing: 0.04em; opacity: 0.75; pointer-events: none; }
 @media (hover: hover) and (pointer: fine) { .abtn .key { display: block; } }
 .abtn.kbd { filter: brightness(1.5); transform: scale(0.93); }
+.abtn.blk::before { content: ""; position: absolute; inset: 0; border-radius: 50%; z-index: 0; --rc: var(--accent);
+  background: conic-gradient(var(--rc) calc(var(--e, 1) * 360deg), rgba(79, 216, 240, 0.16) 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px)); }
+.abtn.blk.empty::before { --rc: var(--warn); }
 .abtn.blk.empty { opacity: 0.5; border-color: var(--warn); color: var(--warn); }
 
 .map { position: relative; width: 96px; height: 96px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--glass); overflow: hidden; cursor: pointer; flex: none; }
@@ -189,7 +209,7 @@ button { font: inherit; color: inherit; }
 
 @media (orientation: landscape) and (max-height: 520px) {
   .stick { width: 112px; height: 112px; }
-  .acts { --sm: 52px; --big: 78px; --gap: 8px; }
+  .acts { --sm: 52px; --big: 96px; --gap: 8px; }
   .hud { padding-top: 8px; padding-bottom: 10px; }
   .gate .in { gap: 8px; }
   .gate h1 { font-size: 1.25rem; }
@@ -197,9 +217,44 @@ button { font: inherit; color: inherit; }
   .map.big { width: 160px; height: 160px; }
 }
 @media (orientation: portrait) {
-  .acts { --sm: 46px; --big: 64px; --gap: 6px; }
+  .acts { --sm: 46px; --big: 80px; --gap: 6px; }
   .stick { width: 96px; height: 96px; }
 }
+
+/* Paksa landscape: saat HP berdiri (portrait), seluruh tampilan diputar 90 derajat */
+.pbtn { width: 38px; height: 38px; padding: 0; display: grid; place-items: center; flex: none; }
+.pbtn svg { width: 18px; height: 18px; fill: currentColor; }
+.pause { position: absolute; inset: 0; z-index: 25; display: grid; place-items: center; background: rgba(4, 12, 18, 0.62); }
+.pause .panel { width: min(260px, 80%); display: flex; flex-direction: column; gap: 10px; padding: 18px; background: var(--glass); border: 1px solid var(--line); border-radius: 16px; text-align: center; }
+.pause h2 { margin: 0 0 4px; font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; }
+.pause .btn { width: 100%; padding: 11px 13px; }
+html.force #c, html.force .hud, html.force .err {
+  position: fixed; inset: auto; left: 0; top: 0;
+  width: var(--fh); height: var(--fw);
+  transform-origin: 0 0;
+  transform: translateX(var(--fw)) rotate(90deg);
+}
+html.force .hud {
+  padding-top: max(8px, env(safe-area-inset-right, 0px));
+  padding-left: max(16px, env(safe-area-inset-top, 0px));
+  padding-bottom: max(10px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-bottom, 0px));
+}
+html.force .stick { width: 112px; height: 112px; }
+html.force .acts { --sm: 52px; --big: 96px; --gap: 8px; }
+html.force .map { width: 84px; height: 84px; }
+html.force .map.big { width: 160px; height: 160px; }
+/* Layar pendek (tinggi tampilan di bawah 350px): kecilkan HUD supaya tidak ada yang terdorong keluar layar */
+html.pendek .plate { padding: 6px; }
+html.pendek .portrait { width: 48px; height: 48px; font-size: 1.4rem; }
+html.pendek .rcol { gap: 6px; }
+html.pendek .side { flex-direction: row; }
+html.pendek .stick { width: 100px; height: 100px; }
+html.pendek .acts { --sm: 44px; --big: 80px; --gap: 6px; }
+html.pendek .map { width: 72px; height: 72px; }
+html.pendek .map.big { width: 140px; height: 140px; }
+html.pendek .pause .panel { gap: 6px; padding: 12px; }
+html.pendek .pause .btn { padding: 7px 13px; }
 @media (prefers-reduced-motion: reduce) { .phone svg { animation: none; } }
 </style>
 </head>
@@ -210,7 +265,24 @@ button { font: inherit; color: inherit; }
 <div class="hud">
   <div class="top">
     <button class="map" type="button" id="map" aria-label="Peta (M)"><canvas id="mapC"></canvas></button>
-    <div class="chip"><div class="k">Energi dash</div><div class="pips" id="pips"></div></div>
+    <button class="btn pbtn" type="button" id="pauseBtn" aria-label="Jeda (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+    <div class="rcol">
+      <div class="chip plate">
+        <div class="info">
+          <div class="cname" id="cname"></div>
+          <div class="bars">
+            <div class="hp" id="hpBar" aria-label="HP"><i></i><b>-</b></div>
+            <div class="mp" id="mpBar" aria-label="MP"><i></i><b>-</b></div>
+          </div>
+        </div>
+        <div class="portrait" id="portrait" aria-label="Foto karakter"></div>
+      </div>
+
+      <div class="side">
+        <button class="btn sbtn" type="button" id="side1" hidden></button>
+        <button class="btn sbtn" type="button" id="side2" hidden></button>
+      </div>
+    </div>
   </div>
 
 
@@ -225,6 +297,16 @@ button { font: inherit; color: inherit; }
       <button class="abtn atk" type="button" id="atkBtn" aria-label="Serang (J)"><span><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(45 12 12)"><path d="M12 2l2.5 3v10h-5V5z"/><path d="M7 15h10"/><path d="M12 15v5"/><circle cx="12" cy="21.3" r="1"/></g></svg></span><small class="key">J</small></button>
     </div>
   </div>
+
+  <div class="pause" id="pauseMenu" hidden>
+    <div class="panel" role="dialog" aria-label="Game dijeda">
+      <h2>Dijeda</h2>
+      <button class="btn main" type="button" id="resumeBtn">Lanjutkan</button>
+      <button class="btn" type="button" id="setBtn">Setting</button>
+      <button class="btn" type="button" id="lobbyBtn">Lobby</button>
+      <button class="btn" type="button" id="exitBtn">Keluar</button>
+    </div>
+  </div>
 </div>
 
 <div class="gate rot" id="rotate" hidden>
@@ -236,6 +318,7 @@ button { font: inherit; color: inherit; }
 </div>
 <div class="err" id="err" hidden><div><strong>Dunia 3D tidak bisa ditampilkan.</strong><br>Browser ini tidak mendukung WebGL, atau pustaka 3D gagal dimuat. Coba buka di Chrome terbaru.</div></div>
 
+<script type="module" src="../js/fitur/hud-gameplay.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script>
 (function () {
@@ -651,7 +734,8 @@ button { font: inherit; color: inherit; }
   var stickId = null, SR = 50, DEAD = 0.12;
   function setStick(e) {
     var r = stick.getBoundingClientRect();
-    var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+    var pc = pt(r.left + r.width / 2, r.top + r.height / 2), pp = pt(e.clientX, e.clientY);
+    var dx = pp.x - pc.x, dy = pp.y - pc.y;
     var d = Math.sqrt(dx * dx + dy * dy);
     if (d > SR) { dx = dx / d * SR; dy = dy / d * SR; d = SR; }
     knob.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
@@ -660,6 +744,7 @@ button { font: inherit; color: inherit; }
     joy.x = dx / SR; joy.y = -dy / SR;
   }
   stick.addEventListener('pointerdown', function (e) {
+    if (stickId !== null) return; /* jari kedua di joystick diabaikan, jari lain tetap bebas menekan tombol */
     stickId = e.pointerId;
     try { stick.setPointerCapture(e.pointerId); } catch (x) {}
     setStick(e);
@@ -680,14 +765,15 @@ button { font: inherit; color: inherit; }
   var camPtr = null, camLX = 0, camLY = 0;
   canvas.addEventListener('pointerdown', function (e) {
     if (paused || !started || camPtr !== null) return;
-    camPtr = e.pointerId; camLX = e.clientX; camLY = e.clientY;
+    camPtr = e.pointerId; var q0 = pt(e.clientX, e.clientY); camLX = q0.x; camLY = q0.y;
     try { canvas.setPointerCapture(e.pointerId); } catch (x) {}
     hideHint();
   });
   canvas.addEventListener('pointermove', function (e) {
     if (e.pointerId !== camPtr) return;
-    var dx = e.clientX - camLX, dy = e.clientY - camLY;
-    camLX = e.clientX; camLY = e.clientY;
+    var q1 = pt(e.clientX, e.clientY);
+    var dx = q1.x - camLX, dy = q1.y - camLY;
+    camLX = q1.x; camLY = q1.y;
     camYawT -= dx * 0.008;
     camPitchT = Math.max(CAM_PMIN, Math.min(CAM_PMAX, camPitchT + dy * 0.005));
   });
@@ -705,12 +791,12 @@ button { font: inherit; color: inherit; }
     return Math.sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y)) || 1;
   }
   canvas.addEventListener('pointerdown', function (e) {
-    pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+    pts[e.pointerId] = pt(e.clientX, e.clientY);
     if (Object.keys(pts).length === 2) { pinchD = pinchDist(); camPtr = null; }
   });
   canvas.addEventListener('pointermove', function (e) {
     if (!pts[e.pointerId]) return;
-    pts[e.pointerId].x = e.clientX; pts[e.pointerId].y = e.clientY;
+    var q2 = pt(e.clientX, e.clientY); pts[e.pointerId].x = q2.x; pts[e.pointerId].y = q2.y;
     if (Object.keys(pts).length === 2) {
       var d = pinchDist();
       setZoom(zoomT * pinchD / d);
@@ -763,8 +849,22 @@ button { font: inherit; color: inherit; }
   }
 
   /* Ukuran layar */
+  /* Paksa landscape di HP: kalau layar portrait, tampilan diputar lewat CSS */
+  var forced = false;
+  function applyForce() {
+    var t = (navigator.maxTouchPoints || 0) > 0 && !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    var f = t && window.innerHeight > window.innerWidth;
+    var r = document.documentElement;
+    r.style.setProperty('--fw', window.innerWidth + 'px');
+    r.style.setProperty('--fh', window.innerHeight + 'px');
+    if (f !== forced) { forced = f; r.classList.toggle('force', f); }
+    r.classList.toggle('pendek', (f ? window.innerWidth : window.innerHeight) < 350);
+  }
+  /* Ubah koordinat layar ke koordinat tampilan landscape */
+  function pt(x, y) { return forced ? { x: y, y: window.innerWidth - x } : { x: x, y: y }; }
   function resize() {
-    var w = window.innerWidth, h = window.innerHeight;
+    applyForce();
+    var w = forced ? window.innerHeight : window.innerWidth, h = forced ? window.innerWidth : window.innerHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
@@ -780,7 +880,7 @@ button { font: inherit; color: inherit; }
 
   /* Mulai, layar penuh, dan hanya landscape */
   var rotEl = document.getElementById('rotate');
-  var started = true, paused = true;
+  var started = true, paused = true, userPaused = false;
   var docEl = document.documentElement;
   var fsSupported = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
   function enterFs() {
@@ -795,13 +895,29 @@ button { font: inherit; color: inherit; }
   var embedded = false;
   try { embedded = window.self !== window.top; } catch (e) { embedded = true; }
   var ignoreRot = false;
-  function isPortrait() { return !ignoreRot && isTouch && !embedded && window.innerHeight > window.innerWidth; }
+  function isPortrait() { return false; } /* tidak pernah dijeda: portrait diputar ke landscape */
   function syncState() {
+    resize();
     var portrait = isPortrait();
     rotEl.hidden = !portrait;
-    paused = !started || portrait;
+    paused = !started || portrait || userPaused;
     if (paused) { joy.x = 0; joy.y = 0; keys = {}; knob.style.transform = 'translate(0,0)'; stickId = null; }
   }
+  /* Tombol jeda: pause game dan tampilkan menu di tengah layar. Ketuk area gelap atau tekan Esc untuk lanjut. */
+  var pauseMenu = document.getElementById('pauseMenu'), pauseBtn = document.getElementById('pauseBtn');
+  function setPause(v) { userPaused = v; pauseMenu.hidden = !v; syncState(); }
+  /* Ketukan lewat pointerup, bukan click, supaya tetap terbaca saat jari lain menahan joystick. Click dengan detail 0 (keyboard) tetap jalan. */
+  function onTap(el, fn) {
+    el.addEventListener('pointerup', function (e) { if (e.pointerType === 'mouse' && e.button !== 0) return; fn(e); });
+    el.addEventListener('click', function (e) { if (e.detail === 0) fn(e); });
+  }
+  onTap(pauseBtn, function () { setPause(true); pauseBtn.blur(); });
+  onTap(document.getElementById('resumeBtn'), function () { setPause(false); });
+  onTap(pauseMenu, function (e) { if (e.target === pauseMenu) setPause(false); });
+  window.addEventListener('keydown', function (e) { if (e.code === 'Escape' && !e.repeat) setPause(!userPaused); });
+  /* Lobby kembali ke Formation, Keluar kembali ke lobi. replace() supaya tombol kembali tidak membuka game lagi. Setting belum diisi. */
+  onTap(document.getElementById('lobbyBtn'), function () { window.location.replace('../index.html#formation'); });
+  onTap(document.getElementById('exitBtn'), function () { window.location.replace('../index.html'); });
   function syncSoon() { syncState(); setTimeout(syncState, 250); setTimeout(syncState, 800); }
   /* Tanpa tombol mulai: sentuhan atau klik pertama di mana saja langsung masuk layar penuh landscape.
      Jika pemain keluar dari layar penuh, sentuhan berikutnya memasukkannya lagi. */
@@ -817,6 +933,10 @@ button { font: inherit; color: inherit; }
   document.addEventListener('webkitfullscreenchange', syncSoon);
   syncState();
 
+  /* Data tim dari lobi (dikirim js/fitur/hud-gameplay.js). pemain.stat dipakai nanti untuk damage dan pertahanan. */
+  var pemain = null;
+  document.addEventListener('tim-siap', function (e) { pemain = e.detail.tim[e.detail.aktif]; });
+
   /* Aksi Cyan: serang, dash, lompat */
   var camBase = new THREE.Vector3(0, 0, START_Z), shake = 0; /* titik pusat kamera, mengikuti pemain */
   var atkBtn = document.getElementById('atkBtn'), blkBtn = document.getElementById('blkBtn');
@@ -825,12 +945,6 @@ button { font: inherit; color: inherit; }
   var DASH_SPEED = 22, DASH_DUR = 0.16, DASH_CD = 0.5;
   var EMAX = 5, EREGEN = 0.5, energy = EMAX, elocked = false;
   var airborne = false, vy = 0, JUMP_V = 8.5, GRAV = 22;
-  var pipsBox = document.getElementById('pips'), pips = [];
-  for (var pi = 0; pi < EMAX; pi++) {
-    var pipEl = document.createElement('div'); pipEl.className = 'pip';
-    var pipFill = document.createElement('i'); pipEl.appendChild(pipFill);
-    pipsBox.appendChild(pipEl); pips.push(pipFill);
-  }
   var effects = [];
 
   var swordPivot = new THREE.Group();
@@ -865,8 +979,7 @@ button { font: inherit; color: inherit; }
     effects.push({ mesh: m, life: 0.45, max: 0.45, op: 0.6, kind: 'ghost' });
   }
   function setEnergy() {
-    for (var i = 0; i < EMAX; i++) pips[i].style.width = (Math.max(0, Math.min(1, energy - i)) * 100) + '%';
-    pipsBox.classList.toggle('lock', elocked);
+    blkBtn.style.setProperty('--e', Math.max(0, Math.min(1, energy / EMAX)));
     blkBtn.classList.toggle('empty', elocked);
   }
   function doDash() {
@@ -940,13 +1053,14 @@ button { font: inherit; color: inherit; }
     }
   }
 
+  window.addEventListener('contextmenu', function (e) { e.preventDefault(); });
   function bindBtn(btn, down, up) {
     btn.addEventListener('pointerdown', function (e) {
       e.preventDefault();
       try { btn.setPointerCapture(e.pointerId); } catch (x) {}
       hideHint(); down();
     });
-    ['pointerup', 'pointercancel'].forEach(function (t) { btn.addEventListener(t, function () { if (up) up(); }); });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (t) { btn.addEventListener(t, function () { if (up) up(); }); });
   }
   bindBtn(atkBtn, function () { atk.held = true; tryAttack(); }, function () { atk.held = false; });
   bindBtn(blkBtn, doDash);
@@ -987,7 +1101,7 @@ button { font: inherit; color: inherit; }
     mapC.width = mapC.height = Math.max(1, Math.round(w * mapDpr));
   }
   function toggleMap() { mapBox.classList.toggle('big'); sizeMap(); }
-  mapBox.addEventListener('click', function () { toggleMap(); mapBox.blur(); });
+  onTap(mapBox, function () { toggleMap(); mapBox.blur(); });
   window.addEventListener('resize', sizeMap);
   window.addEventListener('keydown', function (e) {
     if (e.code === 'KeyM' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) toggleMap();

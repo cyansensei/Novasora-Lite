@@ -5,15 +5,15 @@ import { bukaMenu } from './menu.js';
 import { closeShop } from './shop.js';
 import { $ } from '../inti/dom.js';
 import { saveGame } from '../inti/simpanan.js';
+import { KARAKTER } from '../data/karakter.js';
 import { CHDEF, DROP_SVG, NIA_PAS, NIA_SK, NIA_ST } from '../data/nia.js';
-import { eqcBonus } from '../sistem/equipment.js';
-import { ndSkLv, paTxt, skTxt, talMatk } from '../sistem/skill.js';
-import { ndStatLv } from '../sistem/statistik.js';
-import { wBonus } from '../sistem/weapon.js';
+import { ndSkLv, paTxt, skTxt } from '../sistem/skill.js';
+import { statKarakter } from '../sistem/statistik.js';
 import { go } from '../inti/transisi.js';
 import { Char } from '../sistem/karakter.js';
 import { closeAll, dMenu, pMail, pasangSegera } from '../ui/popup.js';
 import { updRes } from '../ui/profil.js';
+import { toast } from '../ui/toast.js';
 
 /* ---- Char: halaman formasi (tampilan karakter & daftar karakter dihapus dulu) ---- */
 
@@ -28,37 +28,65 @@ var cpEl = $('#cp'),
 function renderRingkasan() {
   var id = cpSlot === null ? null : cpLihat,
     sb = $('#cpSb'),
-    niaBtn = $('#cpNia');
-  if (!niaBtn.innerHTML) niaBtn.innerHTML = DROP_SVG + '<span>Nia</span>';
-  niaBtn.classList.toggle('sel', id === 'nia');
-  cpEl.querySelector('.cpsum').classList.toggle('has', id === 'nia');
+    panel = cpEl.querySelector('.cpsum');
+  Array.prototype.forEach.call(cpEl.querySelectorAll('.cpsc'), function (b) {
+    b.classList.toggle('sel', b.getAttribute('data-id') === id);
+  });
+  panel.classList.toggle('has', id !== null);
+  panel.classList.toggle('tanpa-skill', id !== 'nia');
   cpEl.classList.toggle('lihat', id !== null);
-  var pakai = $('#cpUse'),
-    dipakai = id !== null && Char.piringan(cpSlot) === id;
-  pakai.disabled = dipakai;
-  pakai.textContent = dipakai ? 'Used' : 'Use';
+  /* tombol di bawah piringan: Use memasang, Lepas mengosongkan piringan */
+  $('#cpUse').textContent = id !== null && Char.piringan(cpSlot) === id ? 'Lepas' : 'Use';
   tutupPopSkill();
-  if (id !== 'nia') {
+  if (id === null) {
     sb.innerHTML = '<p class="cpsh">Pilih karakter di kanan untuk dipasang ke piringan ini.</p>';
     return;
   }
-  var p = Char.prog(),
-    d = CHDEF.nia;
+  var unit = CHDEF.nia.unit,
+    kepala =
+      id === 'nia'
+        ? '<div class="ndh"><b>Nia</b><i>&#9670;&#9670;&#9670;&#9670;</i><div class="ndlv"><b>Lv. ' +
+          Char.prog().level +
+          '</b></div></div><div class="ndtl">Water Magician - &#128167; Water</div><div class="ndr"><div>&#9876; DPS</div><div>Middle</div></div>'
+        : '<div class="ndh"><b>' + Char.nama(id) + '</b></div><div class="ndtl">Karakter sementara</div>';
   sb.innerHTML =
-    '<div class="ndh"><b>Nia</b><i>&#9670;&#9670;&#9670;&#9670;</i><div class="ndlv"><b>Lv. ' +
-    p.level +
-    '</b></div></div><div class="ndtl">Water Magician - &#128167; Water</div><div class="ndr"><div>&#9876; DPS</div><div>Middle</div></div><div class="ndst">' +
+    kepala +
+    '<div class="ndst">' +
     [0, 1, 3, 4, 6, 7, 2, 8]
       .map(function (i) {
-        var v0 = ndStatLv(d, i, p.level),
-          bn = Math.round((wBonus(i) + eqcBonus(i) + (i === 3 ? talMatk(v0) : 0)) * 100) / 100,
-          tot = Math.round((v0 + bn) * 100) / 100;
+        var s = statKarakter(id, i);
         return (
-          '<div><small>' + NIA_ST[i][0] + '</small><b>' + tot + d.unit[i] + (bn ? '<em>+' + bn + d.unit[i] + '</em>' : '') + '</b></div>'
+          '<div><small>' +
+          NIA_ST[i][0] +
+          '</small><b>' +
+          s.total +
+          unit[i] +
+          (s.bonus ? '<em>+' + s.bonus + unit[i] + '</em>' : '') +
+          '</b></div>'
         );
       })
       .join('') +
     '</div>';
+}
+/* daftar karakter di sisi kanan panel */
+function buatDaftar() {
+  KARAKTER.forEach(function (k) {
+    var b = document.createElement('button');
+    b.className = 'cpsc';
+    b.setAttribute('data-id', k.id);
+    b.setAttribute('aria-label', k.nama);
+    b.innerHTML =
+      (k.id === 'nia' ? DROP_SVG : '<i class="cpsh1" style="background:' + k.warna + '">' + k.nama.charAt(0) + '</i>') +
+      '<span>' +
+      k.nama +
+      '</span>';
+    b.addEventListener('click', function () {
+      if (cpSlot === null) return;
+      cpLihat = k.id;
+      renderFormasi();
+    });
+    $('#cpSl').appendChild(b);
+  });
 }
 function tutupPopSkill() {
   cpSkill = -1;
@@ -102,10 +130,10 @@ function renderFormasi() {
   });
   Array.prototype.forEach.call(cpEl.querySelectorAll('.cps'), function (b) {
     var i = Number(b.getAttribute('data-i')),
-      nia = Char.piringan(i) === 'nia';
+      id = Char.piringan(i);
     b.classList.toggle('sel', cpSlot === i);
-    b.classList.toggle('isi', nia);
-    b.querySelector('.cpn').textContent = nia ? 'Nia' : i + 1;
+    b.classList.toggle('isi', id !== null);
+    b.querySelector('.cpn').textContent = id ? Char.nama(id) : i + 1;
   });
   renderRingkasan();
   renderTab();
@@ -195,14 +223,12 @@ function pasangFormasi() {
       renderFormasi();
     });
   });
-  $('#cpNia').addEventListener('click', function () {
-    if (cpSlot === null) return;
-    cpLihat = 'nia';
-    renderFormasi();
-  });
+  buatDaftar();
   $('#cpUse').addEventListener('click', function () {
     if (cpSlot === null || cpLihat === null) return;
-    Char.pasangKe(cpSlot, cpLihat);
+    if (Char.piringan(cpSlot) === cpLihat) Char.lepasDari(cpSlot);
+    else Char.pasangKe(cpSlot, cpLihat);
+    cpeClose(); /* panel equipment milik karakter sebelumnya tidak berlaku lagi */
     saveGame();
     renderFormasi();
   });
@@ -238,8 +264,12 @@ function pasangFormasi() {
       });
     });
   });
-  /* tombol Play di Formation membuka game Cyan (halaman terpisah) */
+  /* tombol Play di Formation membuka game Cyan (halaman terpisah); piringan 2 adalah karakter awal */
   $('#cpPlay').addEventListener('click', function () {
+    if (!Char.piringan(1)) {
+      toast('Pasang karakter di piringan 2 dulu');
+      return;
+    }
     saveGame();
     window.location.href = 'game/cyan.html';
   });
@@ -256,4 +286,4 @@ function pasangFormasi() {
   );
 }
 
-export { closeChar, pasangFormasi };
+export { closeChar, openChar, pasangFormasi };

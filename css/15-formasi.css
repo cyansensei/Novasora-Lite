@@ -594,8 +594,24 @@
     inset 0 0 0 4px #f7dc12,
     0 3px 6px rgba(80, 130, 180, 0.2);
 }
-.cpsum:not(.has) .cpsk {
+.cpsum:not(.has) .cpsk,
+.cpsum.tanpa-skill .cpsk {
   display: none;
+}
+/* huruf awal untuk karakter yang belum punya gambar */
+.cpsc .cpsh1 {
+  position: absolute;
+  left: 26px;
+  top: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-size: 22px;
+  font-weight: 900;
+  color: #fff;
 }
 .cpsp {
   position: absolute;
@@ -697,11 +713,6 @@
 }
 #cp.focus.lihat .cpuse {
   display: block;
-}
-.cpuse:disabled {
-  color: #8a9bad;
-  background: #d5dde5;
-  box-shadow: none;
 }
 
 /* tab bertumpuk di sisi kiri panel (Ringkasan, Skill); geraknya mengikuti panel */

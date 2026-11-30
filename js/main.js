@@ -3,7 +3,7 @@ import { pasangEfekKetuk } from './efek/ketuk.js';
 import { pasangLayarPenuh } from './efek/layar-penuh.js';
 import { pasangDaftarKarakter } from './fitur/daftar-karakter.js';
 import { pasangEquipment } from './fitur/equipment.js';
-import { pasangFormasi } from './fitur/formasi.js';
+import { openChar, pasangFormasi } from './fitur/formasi.js';
 import { afterChange, pasangHalaman } from './fitur/halaman.js';
 import { pasangInventory } from './fitur/inventory.js';
 import { pasangDetail } from './fitur/karakter/detail.js';
@@ -60,3 +60,8 @@ setInterval(function () {
 }, 60000);
 updRes();
 syncLobby();
+/* kembali dari gameplay lewat tombol Lobby: langsung buka Formation beserta tombol Play */
+if (location.hash === '#formation') {
+  openChar(true);
+  window.history.replaceState(null, '', location.pathname + location.search);
+}

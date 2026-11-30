@@ -10,6 +10,8 @@ Lobi dengan menu Inventory, Craft, Equipment, Skill, Char, Formation, Shop, Task
 
 Progres tersimpan di `localStorage` browser (kunci `rpg_game`), jadi terikat pada alamat tempat game dibuka.
 
+Tombol Play di Formation membuka `game/cyan.html`. Halaman itu membaca simpanan yang sama lewat `js/fitur/hud-gameplay.js`: karakter di piringan 2 menjadi karakter awal, piringan 1 dan 3 tampil sebagai tombol tim. Stat total dihitung di satu tempat (`statKarakter` di `js/sistem/statistik.js`). Daftar karakter yang bisa dipasang ada di `js/data/karakter.js`.
+
 ## Struktur folder
 
 ```

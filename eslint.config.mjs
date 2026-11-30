@@ -1,6 +1,6 @@
 // Pemeriksa kesalahan: npx eslint js
 const browser =
-  'addEventListener cancelAnimationFrame clearTimeout console document getComputedStyle innerHeight innerWidth localStorage location matchMedia performance requestAnimationFrame screen setInterval setTimeout window Event Image';
+  'addEventListener cancelAnimationFrame clearTimeout console document getComputedStyle innerHeight innerWidth localStorage location matchMedia performance requestAnimationFrame screen setInterval setTimeout window Event CustomEvent Image';
 
 export default [
   {

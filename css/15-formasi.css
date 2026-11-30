@@ -635,3 +635,44 @@
 .cps.isi .cpn {
   font-size: 18px;
 }
+
+/* tampilan Ringkasan disamakan dengan halaman Char (ukuran & posisi sama) */
+.cpsb {
+  left: 0;
+  top: 0;
+  width: 502px;
+  height: 476px;
+}
+.cpsum.has .cpsumh {
+  display: none;
+}
+.cpsb .ndr {
+  top: 92px;
+  height: 36px;
+}
+.cpsb .ndr div {
+  line-height: 36px;
+}
+.cpsb .ndst {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 140px;
+  margin: 0;
+  grid-template-columns: repeat(2, 1fr);
+}
+.cpsb .ndst div {
+  padding: 7px 12px;
+}
+.cpsk {
+  gap: 18px;
+  bottom: 20px;
+}
+.cpk {
+  width: 100px;
+  height: 100px;
+  font-size: 32px;
+}
+.cpsp {
+  bottom: 130px;
+}

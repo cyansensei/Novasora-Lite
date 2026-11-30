@@ -37,14 +37,19 @@ function renderRingkasan() {
   var p = Char.prog(),
     d = CHDEF.nia;
   sb.innerHTML =
-    '<div class="cpsn"><b>Nia</b><i>&#9670;&#9670;&#9670;&#9670;</i><span class="cpslv">Lv. ' +
+    '<div class="ndh"><b>Nia</b><i>&#9670;&#9670;&#9670;&#9670;</i><div class="ndlv"><b>Lv. ' +
     p.level +
-    '</span></div><div class="cpse">Water &middot; DPS &middot; Middle</div><div class="cpst">' +
-    NIA_ST.map(function (x, i) {
-      var v0 = ndStatLv(d, i, p.level),
-        tot = Math.round((v0 + wBonus(i) + eqcBonus(i) + (i === 3 ? talMatk(v0) : 0)) * 100) / 100;
-      return '<div><small>' + x[0] + '</small><b>' + tot + d.unit[i] + '</b></div>';
-    }).join('') +
+    '</b></div></div><div class="ndtl">Water Magician - &#128167; Water</div><div class="ndr"><div>&#9876; DPS</div><div>Middle</div></div><div class="ndst">' +
+    [0, 1, 3, 4, 6, 7, 2, 8]
+      .map(function (i) {
+        var v0 = ndStatLv(d, i, p.level),
+          bn = Math.round((wBonus(i) + eqcBonus(i) + (i === 3 ? talMatk(v0) : 0)) * 100) / 100,
+          tot = Math.round((v0 + bn) * 100) / 100;
+        return (
+          '<div><small>' + NIA_ST[i][0] + '</small><b>' + tot + d.unit[i] + (bn ? '<em>+' + bn + d.unit[i] + '</em>' : '') + '</b></div>'
+        );
+      })
+      .join('') +
     '</div>';
 }
 function tutupPopSkill() {

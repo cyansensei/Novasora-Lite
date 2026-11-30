@@ -4,6 +4,11 @@ import { bukaMenu } from './menu.js';
 import { closeShop } from './shop.js';
 import { $ } from '../inti/dom.js';
 import { saveGame } from '../inti/simpanan.js';
+import { CHDEF, DROP_SVG, NIA_PAS, NIA_SK, NIA_ST } from '../data/nia.js';
+import { eqcBonus } from '../sistem/equipment.js';
+import { ndSkLv, paTxt, skTxt, talMatk } from '../sistem/skill.js';
+import { ndStatLv } from '../sistem/statistik.js';
+import { wBonus } from '../sistem/weapon.js';
 import { go } from '../inti/transisi.js';
 import { Char } from '../sistem/karakter.js';
 import { closeAll, dMenu, pMail, pasangSegera } from '../ui/popup.js';
@@ -14,15 +19,73 @@ import { updRes } from '../ui/profil.js';
 /* titik tujuan kamera (koordinat sama dengan halaman Char) */
 var KAMERA = { x: 360, y: 483, lebar: 340, slotX: 96, slotY: 130 };
 var cpEl = $('#cp'),
-  cpSlot = null;
+  cpSlot = null,
+  cpSkill = -1;
+/* ---- Ringkasan: daftar char (kanan), data char (kiri), 4 ikon skill (bawah, klik buka popup) ---- */
+function renderRingkasan() {
+  var id = cpSlot === null ? null : Char.piringan(cpSlot),
+    sb = $('#cpSb'),
+    niaBtn = $('#cpNia');
+  if (!niaBtn.innerHTML) niaBtn.innerHTML = DROP_SVG + '<span>Nia</span>';
+  niaBtn.classList.toggle('sel', id === 'nia');
+  cpEl.querySelector('.cpsum').classList.toggle('has', id === 'nia');
+  tutupPopSkill();
+  if (id !== 'nia') {
+    sb.innerHTML = '<p class="cpsh">Pilih karakter di kanan untuk dipasang ke piringan ini.</p>';
+    return;
+  }
+  var p = Char.prog(),
+    d = CHDEF.nia;
+  sb.innerHTML =
+    '<div class="cpsn"><b>Nia</b><i>&#9670;&#9670;&#9670;&#9670;</i><span class="cpslv">Lv. ' +
+    p.level +
+    '</span></div><div class="cpse">Water &middot; DPS &middot; Middle</div><div class="cpst">' +
+    NIA_ST.map(function (x, i) {
+      var v0 = ndStatLv(d, i, p.level),
+        tot = Math.round((v0 + wBonus(i) + eqcBonus(i) + (i === 3 ? talMatk(v0) : 0)) * 100) / 100;
+      return '<div><small>' + x[0] + '</small><b>' + tot + d.unit[i] + '</b></div>';
+    }).join('') +
+    '</div>';
+}
+function tutupPopSkill() {
+  cpSkill = -1;
+  $('#cpSp').classList.remove('on');
+  Array.prototype.forEach.call(cpEl.querySelectorAll('.cpk'), function (b) {
+    b.classList.remove('on');
+  });
+}
+function bukaPopSkill(k, btn) {
+  if (k === cpSkill) {
+    tutupPopSkill();
+    return;
+  }
+  tutupPopSkill();
+  cpSkill = k;
+  btn.classList.add('on');
+  var pop = $('#cpSp'),
+    lv = k === 3 ? Char.prog().passiveLevel : ndSkLv(k),
+    nm = k === 3 ? NIA_PAS.n : NIA_SK[k].n;
+  pop.innerHTML =
+    '<b>' + nm + '</b><span class="ndlvl">Lv ' + lv + '</span><p>' + (k === 3 ? paTxt(lv) : skTxt(k, lv)) + '</p>';
+  pop.classList.add('on');
+  var sum = cpEl.querySelector('.cpsum'),
+    cx = btn.offsetLeft + btn.offsetWidth / 2 + $('#cpSk').offsetLeft;
+  pop.style.left = Math.max(10, Math.min(cx - 150, sum.offsetWidth - 310)) + 'px';
+  pop.style.setProperty('--ax', cx - parseFloat(pop.style.left) - 8 + 'px');
+}
 function renderFormasi() {
   updRes();
   Array.prototype.forEach.call(cpEl.querySelectorAll('.cpfb'), function (b) {
     b.classList.toggle('sel', Number(b.getAttribute('data-f')) === Char.formAktif());
   });
   Array.prototype.forEach.call(cpEl.querySelectorAll('.cps'), function (b) {
-    b.classList.toggle('sel', cpSlot === Number(b.getAttribute('data-i')));
+    var i = Number(b.getAttribute('data-i')),
+      nia = Char.piringan(i) === 'nia';
+    b.classList.toggle('sel', cpSlot === i);
+    b.classList.toggle('isi', nia);
+    b.querySelector('.cpn').textContent = nia ? 'Nia' : i + 1;
   });
+  renderRingkasan();
   cpEl.classList.toggle('focus', cpSlot !== null);
   arahkanKamera();
   geserBelahKetupat();
@@ -93,6 +156,19 @@ function pasangFormasi() {
       renderFormasi();
     });
   });
+  $('#cpNia').addEventListener('click', function () {
+    if (cpSlot === null) return;
+    Char.pasangKe(cpSlot, 'nia');
+    saveGame();
+    renderFormasi();
+  });
+  Array.prototype.forEach.call(cpEl.querySelectorAll('.cpk'), function (b) {
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      bukaPopSkill(Number(b.getAttribute('data-k')), b);
+    });
+  });
+  cpEl.querySelector('.cpsum').addEventListener('click', tutupPopSkill);
   $('#cBack').addEventListener('click', function () {
     if (cpSlot !== null) lepasFokus();
     else go(closeChar);

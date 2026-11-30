@@ -9,6 +9,8 @@ import { DATA } from '../inti/simpanan.js';
        Char.nama(id)      nama karakter dari id ('nia' = Nia; id tak dikenal dikembalikan apa adanya)
        Char.formAktif()   nomor form tim yang dipilih (0-3)
        Char.setForm(n)    pilih form tim
+       Char.piringan(i)   karakter di piringan i pada form aktif (null = kosong)
+       Char.pasangKe(i,id) pasang karakter ke piringan i (satu karakter satu piringan per form)
      Penyimpanan progres tetap lewat saveGame() di pemanggil. */
 
 var Char = {
@@ -54,6 +56,18 @@ var Char = {
   },
   setForm: function (n) {
     DATA.formSel = n;
+  },
+  /* karakter yang dipasang di piringan i (0-2) pada form aktif; null = kosong */
+  piringan: function (i) {
+    var a = DATA.pir && DATA.pir[DATA.formSel];
+    return (a && a[i]) || null;
+  },
+  /* pasang karakter ke piringan i; satu karakter hanya boleh di satu piringan per form */
+  pasangKe: function (i, id) {
+    if (!DATA.pir) DATA.pir = {};
+    var a = DATA.pir[DATA.formSel] || (DATA.pir[DATA.formSel] = [null, null, null]);
+    for (var j = 0; j < 3; j++) if (a[j] === id) a[j] = null;
+    a[i] = id;
   },
 };
 

@@ -1,4 +1,5 @@
 /** Halaman Formation. */
+import { cpeClose, cpeSlots, pasangEquipmentFormasi } from './formasi/equipment.js';
 import { closePage } from './halaman.js';
 import { bukaMenu } from './menu.js';
 import { closeShop } from './shop.js';
@@ -100,6 +101,8 @@ function renderFormasi() {
   cpEl.classList.toggle('focus', cpSlot !== null);
   arahkanKamera();
   geserBelahKetupat();
+  if (cpSlot === null) cpeClose();
+  cpeSlots();
 }
 /* belah ketupat piringan terpilih pindah ke letak slot di halaman Char dan membesar ke ukuran aslinya (2x) */
 function geserBelahKetupat() {
@@ -197,6 +200,7 @@ function pasangFormasi() {
   });
   $('#cGear').addEventListener('click', bukaMenu);
   pasangSegera(cpEl);
+  pasangEquipmentFormasi(renderFormasi);
   /* menu Formation: tanpa tombol Play; tombol Play di lobi: dengan tombol Play */
   Array.prototype.forEach.call(document.querySelectorAll('.nav[aria-label="Formation"]'), function (b) {
     b.addEventListener('click', function () {
@@ -222,6 +226,7 @@ function pasangFormasi() {
     function (e) {
       if (e.key !== 'Escape' || !cpEl.classList.contains('on')) return;
       if (dMenu.classList.contains('open') || pMail.classList.contains('open')) return;
+      if ($('#eqOv').classList.contains('on')) return; /* halaman Equipment sedang terbuka di atas Formation */
       if (cpSlot !== null) lepasFokus();
       else go(closeChar);
     },

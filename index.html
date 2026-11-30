@@ -32,6 +32,7 @@
 <link rel="stylesheet" href="css/20-dialog-inventory.css">
 <link rel="stylesheet" href="css/21-talent.css">
 <link rel="stylesheet" href="css/22-skill-karakter.css">
+<link rel="stylesheet" href="css/23-formasi-equipment.css">
 </head>
 <body>
 
@@ -372,19 +373,19 @@
     </div>
     <div class="cpslots">
       <div class="cpslot" data-i="0" style="left:235px;top:161.25px;--d:0.05s">
-        <button class="cpdm" style="top:0px" data-soon="Slot" aria-label="Piringan 1, slot 1"><span>+</span></button>
-        <button class="cpdm" style="top:59px" data-soon="Slot" aria-label="Piringan 1, slot 2"><span>+</span></button>
-        <button class="cpdm" style="top:118px" data-soon="Slot" aria-label="Piringan 1, slot 3"><span>+</span></button>
+        <button class="cpdm" style="top:0px" aria-label="Piringan 1, slot 1"><span>+</span></button>
+        <button class="cpdm" style="top:59px" aria-label="Piringan 1, slot 2"><span>+</span></button>
+        <button class="cpdm" style="top:118px" aria-label="Piringan 1, slot 3"><span>+</span></button>
       </div>
       <div class="cpslot" data-i="1" style="left:526px;top:161.25px;--d:0.25s">
-        <button class="cpdm" style="top:0px" data-soon="Slot" aria-label="Piringan 2, slot 1"><span>+</span></button>
-        <button class="cpdm" style="top:59px" data-soon="Slot" aria-label="Piringan 2, slot 2"><span>+</span></button>
-        <button class="cpdm" style="top:118px" data-soon="Slot" aria-label="Piringan 2, slot 3"><span>+</span></button>
+        <button class="cpdm" style="top:0px" aria-label="Piringan 2, slot 1"><span>+</span></button>
+        <button class="cpdm" style="top:59px" aria-label="Piringan 2, slot 2"><span>+</span></button>
+        <button class="cpdm" style="top:118px" aria-label="Piringan 2, slot 3"><span>+</span></button>
       </div>
       <div class="cpslot" data-i="2" style="left:827px;top:161.25px;--d:0.15s">
-        <button class="cpdm" style="top:0px" data-soon="Slot" aria-label="Piringan 3, slot 1"><span>+</span></button>
-        <button class="cpdm" style="top:59px" data-soon="Slot" aria-label="Piringan 3, slot 2"><span>+</span></button>
-        <button class="cpdm" style="top:118px" data-soon="Slot" aria-label="Piringan 3, slot 3"><span>+</span></button>
+        <button class="cpdm" style="top:0px" aria-label="Piringan 3, slot 1"><span>+</span></button>
+        <button class="cpdm" style="top:59px" aria-label="Piringan 3, slot 2"><span>+</span></button>
+        <button class="cpdm" style="top:118px" aria-label="Piringan 3, slot 3"><span>+</span></button>
       </div>
     </div>
     <aside class="cpsum" id="cpSum" aria-label="Ringkasan">
@@ -399,8 +400,10 @@
         <button class="cpk" data-k="3" aria-label="Pasif">P</button>
       </div>
       <div class="cpsp" id="cpSp"></div>
+      <div class="cpeq" id="cpeP"><button class="eqcx" id="cpeX" aria-label="Tutup">&times;</button><div class="eqcd" id="cpeDet"></div><button class="ndbtn eqcuse" id="cpeUse">Use</button><div class="ivlist eqcl" id="cpeList"></div></div>
     </aside>
     <button class="cpuse" id="cpUse">Use</button>
+    <div id="cpeDlg"><div class="ivcard"><h4 id="cpeDT"></h4><p id="cpeDX"></p><div class="ivbtns"><button class="ivb alt" id="cpeNo">Batal</button><button class="ivb" id="cpeYes">Pindahkan</button></div></div></div>
   </section>
 
   <!-- ===== SHOP ===== -->

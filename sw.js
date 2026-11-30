@@ -1,5 +1,5 @@
 /* Service worker: jaringan dulu (selalu dapat versi terbaru), cache sebagai cadangan offline. */
-var CACHE = 'novasora-21236b051e';
+var CACHE = 'novasora-cfbbf9d5b3';
 var FILES = [
   './',
   './index.html',
@@ -65,6 +65,7 @@ var FILES = [
   './css/20-dialog-inventory.css',
   './css/21-talent.css',
   './css/22-skill-karakter.css',
+  './css/23-formasi-equipment.css',
   './game/cyan.html',
   './js/data/awal.js',
   './js/data/equipment.js',
@@ -80,6 +81,7 @@ var FILES = [
   './js/fitur/daftar-karakter.js',
   './js/fitur/equipment.js',
   './js/fitur/formasi.js',
+  './js/fitur/formasi/equipment.js',
   './js/fitur/hadiah.js',
   './js/fitur/halaman.js',
   './js/fitur/inventory.js',

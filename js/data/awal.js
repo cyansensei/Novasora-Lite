@@ -63,6 +63,7 @@ function defGame() {
       [2, 4, 6, 8],
     ],
     formSel: 0,
+    pir: {} /* karakter di tiap piringan, per form */,
     chals: [],
     achs: [],
     inv: ivDefault(),

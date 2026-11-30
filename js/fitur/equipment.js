@@ -157,9 +157,11 @@ function eqRender() {
   up.disabled = !d || !sm.add;
   up.textContent = d && it.lv >= d.max_level ? 'MAX' : 'Upgrade';
 }
-var eqFromNia = false; /* true = halaman Equipment dibuka lewat shortcut dari panel equipment Nia; tombol kembali balik ke sana */
+/* terisi = halaman Equipment dibuka lewat pintasan dari panel equipment (halaman Char atau Formation); tombol kembali balik ke sana.
+   segar() menyegarkan panel asal, pulang() menutup halaman asal saat tombol beranda ditekan */
+var eqPintas = null;
 function openEq() {
-  eqFromNia = false;
+  eqPintas = null;
   closeAll();
   closeShop();
   closeChar();
@@ -174,13 +176,12 @@ function openEq() {
 function closeEq() {
   eqOv.classList.remove('on');
 }
-/* shortcut: ikon equipment di panel Nia -> halaman Equipment, equipment itu otomatis terpilih (Nia tetap terbuka di bawahnya) */
-
-function openEqFromNia() {
-  var it = Eq.cari(eqcSel),
+/* pintasan: ikon equipment di panel -> halaman Equipment, equipment itu otomatis terpilih (halaman asal tetap terbuka di bawahnya) */
+function openEqPintas(uid, segar, pulang) {
+  var it = Eq.cari(uid),
     d = it && EQ_DEF[it.id];
   if (!d) return;
-  eqFromNia = true;
+  eqPintas = { segar: segar, pulang: pulang };
   eqUse = [0, 0, 0, 0];
   eqCat = d.category;
   eqSel = it.uid;
@@ -191,14 +192,23 @@ function openEqFromNia() {
     b = l.querySelector('.eqs.sel');
   l.scrollTop = b ? Math.max(0, b.offsetTop - (l.clientHeight - b.offsetHeight) / 2) : 0;
 }
-/* kembali dari shortcut: tutup halaman Equipment saja, panel equipment Nia masih terbuka di slot & pilihan yang sama */
-
-function eqBackToNia() {
-  eqFromNia = false;
+function openEqFromNia() {
+  openEqPintas(
+    eqcSel,
+    function () {
+      ndRefresh();
+      eqcSlots();
+      if (eqcSlot >= 0) eqcRender();
+    },
+    closeNia,
+  );
+}
+/* kembali dari pintasan: tutup halaman Equipment saja, panel asal masih terbuka di slot & pilihan yang sama */
+function eqKembali() {
+  var asal = eqPintas;
+  eqPintas = null;
   closeEq();
-  ndRefresh();
-  eqcSlots();
-  if (eqcSlot >= 0) eqcRender();
+  asal.segar();
 }
 function pasangEquipment() {
   $('#eqcDet').addEventListener('click', function (e) {
@@ -250,13 +260,13 @@ function pasangEquipment() {
     eqRender();
   });
   $('#qBack').addEventListener('click', function () {
-    go(eqFromNia ? eqBackToNia : closeEq);
+    go(eqPintas ? eqKembali : closeEq);
   });
   $('#qHome').addEventListener('click', function () {
     go(function () {
-      if (eqFromNia) {
-        eqFromNia = false;
-        closeNia();
+      if (eqPintas) {
+        eqPintas.pulang();
+        eqPintas = null;
       }
       closeEq();
       closePage();
@@ -265,4 +275,4 @@ function pasangEquipment() {
   $('#qGear').addEventListener('click', bukaMenu);
 }
 
-export { openEq, pasangEquipment };
+export { openEq, openEqPintas, pasangEquipment };

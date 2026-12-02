@@ -9,6 +9,9 @@ import { DATA } from '../inti/simpanan.js';
        Char.data(id)      data karakter id {def, sk, skBase, tl, pas, st} (format sama dengan nia.js); id kosong = 'nia'
        Char.semua()       daftar karakter koleksi {id, name, lv, color, weapon}
        Char.info(id)      karakter yang bisa dipasang di Formation {id, nama, warna, stat?}, atau null
+       Char.aktif()       id karakter yang sedang dibuka di halaman detail (awal 'nia'); Char.setAktif(id) mengubahnya
+       Char.dataAktif()   Char.data(Char.aktif())
+       Char.senjata(id)   nama Unique Weapon ('Tidal Heart' untuk Nia; lainnya belum bernama)
        Char.nama(id)      nama karakter dari id (id tak dikenal dikembalikan apa adanya)
        Char.formAktif()   nomor form tim yang dipilih (0-3)
        Char.setForm(n)    pilih form tim
@@ -16,6 +19,8 @@ import { DATA } from '../inti/simpanan.js';
        Char.pasangKe(i,id) pasang karakter ke piringan i (satu karakter satu piringan per form)
        Char.lepasDari(i)  kosongkan piringan i pada form aktif
      Penyimpanan progres tetap lewat saveGame() di pemanggil. */
+
+var aktifId = 'nia';
 
 var Char = {
   prog: function (id) {
@@ -47,6 +52,18 @@ var Char = {
   data: function (id) {
     var k = Char.info(id || 'nia');
     return k && k.data;
+  },
+  aktif: function () {
+    return aktifId;
+  },
+  setAktif: function (id) {
+    if (Char.info(id)) aktifId = id;
+  },
+  dataAktif: function () {
+    return Char.data(aktifId);
+  },
+  senjata: function (id) {
+    return (id || aktifId) === 'nia' ? 'Tidal Heart' : 'Unique Weapon';
   },
   semua: function () {
     return DATA.chars || [];

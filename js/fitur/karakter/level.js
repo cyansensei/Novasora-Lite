@@ -27,8 +27,8 @@ function ndAscT() {
   return t;
 }
 function ndSimLv() {
-  var p = Char.prog(),
-    cap = upCap(),
+  var p = Char.prog(Char.aktif()),
+    cap = upCap(Char.aktif()),
     l = p.level,
     e = p.currentExp + ndPendT();
   while (l < cap && e >= upNeed(l)) {
@@ -38,20 +38,20 @@ function ndSimLv() {
   return l;
 }
 function ndPrev() {
-  var p = Char.prog(),
-    cap = upCap(),
+  var p = Char.prog(Char.aktif()),
+    cap = upCap(Char.aktif()),
     mx = p.level >= cap,
     t = ndPendT(),
     l = p.level,
     e = p.currentExp + t;
-  if (ascOn()) {
-    var an = ascNeed(),
+  if (ascOn(Char.aktif())) {
+    var an = ascNeed(Char.aktif()),
       at = ndAscT(),
       al = Math.max(0, at - an);
     $('#ndLv').textContent = 'Lv. ' + p.level;
     $('#ndLvG').textContent = '';
     $('#ndCap').textContent = 'Batas Lv. ' + cap + ' > ' + UPC.caps[p.ascensionStage + 1];
-    $('#ndXpT').textContent = 'Seal ' + fmt(Math.min(at, an)) + ' / ' + fmt(an) + ' \u00b7 ' + fmt(ascCoin()) + ' Coin';
+    $('#ndXpT').textContent = 'Seal ' + fmt(Math.min(at, an)) + ' / ' + fmt(an) + ' \u00b7 ' + fmt(ascCoin(Char.aktif())) + ' Coin';
     $('#ndXpB').style.width = '0%';
     $('#ndXpG').style.width = Math.min(100, (at / an) * 100) + '%';
     $('#ndLvBtn').textContent = 'Ascension';
@@ -65,7 +65,7 @@ function ndPrev() {
   }
   if (l >= cap) e = 0;
   var up = l > p.level,
-    lost = Math.max(0, t - upRem()),
+    lost = Math.max(0, t - upRem(Char.aktif())),
     real = 0,
     ghost = 0,
     txt;
@@ -98,7 +98,7 @@ function ndPrev() {
 }
 function ndItems() {
   var h = '',
-    A = ascOn(),
+    A = ascOn(Char.aktif()),
     arr = A ? ndAsc : ndPend;
   for (var g = 2; g <= 5; g++) {
     var id = (A ? 'UNI_ASC_0' : 'UNI_EXP_0') + g,
@@ -136,19 +136,19 @@ function pasangLevelKarakter() {
       b = e.target.closest && e.target.closest('button[data-g]');
     if (!b) return;
     var g = Number(b.getAttribute('data-g')),
-      p = Char.prog(),
-      A = ascOn(),
+      p = Char.prog(Char.aktif()),
+      A = ascOn(Char.aktif()),
       arr = A ? ndAsc : ndPend,
       own = Inv.jml((A ? 'UNI_ASC_0' : 'UNI_EXP_0') + g);
     if (m) {
       if (arr[g] > 0) arr[g]--;
-    } else if (!A && p.level >= upCap()) {
+    } else if (!A && p.level >= upCap(Char.aktif())) {
       toast('Level sudah maksimum');
       return;
     } else if (arr[g] >= own) {
       toast('Item habis');
       return;
-    } else if (A ? ndAscT() >= ascNeed() : ndPendT() >= upRem()) {
+    } else if (A ? ndAscT() >= ascNeed(Char.aktif()) : ndPendT() >= upRem(Char.aktif())) {
       toast(A ? 'Nilai Seal sudah cukup' : 'Sudah cukup untuk mencapai batas level');
       return;
     } else arr[g]++;
@@ -160,12 +160,12 @@ function pasangLevelKarakter() {
     ndRefresh();
   });
   $('#ndLvBtn').addEventListener('click', function () {
-    var p = Char.prog(),
+    var p = Char.prog(Char.aktif()),
       t = ndPendT();
-    if (ascOn()) {
-      var an = ascNeed(),
+    if (ascOn(Char.aktif())) {
+      var an = ascNeed(Char.aktif()),
         at = ndAscT(),
-        ac = ascCoin(),
+        ac = ascCoin(Char.aktif()),
         al = at - an;
       if (!at) {
         toast('Pilih Seal dulu');
@@ -187,7 +187,7 @@ function pasangLevelKarakter() {
         saveGame();
         updRes();
         ndRefresh();
-        toast('Ascension berhasil! Batas level naik ke Lv. ' + upCap());
+        toast('Ascension berhasil! Batas level naik ke Lv. ' + upCap(Char.aktif()));
       };
       if (al)
         askConfirm(
@@ -201,7 +201,7 @@ function pasangLevelKarakter() {
       else doAsc();
       return;
     }
-    if (p.level >= upCap()) {
+    if (p.level >= upCap(Char.aktif())) {
       toast('Level sudah maksimum');
       return;
     }
@@ -209,11 +209,11 @@ function pasangLevelKarakter() {
       toast('Pilih item dulu');
       return;
     }
-    var lost = Math.max(0, t - upRem());
+    var lost = Math.max(0, t - upRem(Char.aktif()));
     function apply() {
       for (var g = 2; g <= 5; g++) Inv.kurangi('UNI_EXP_0' + g, ndPend[g]);
       ndPend = [0, 0, 0, 0, 0, 0];
-      chExp(t);
+      chExp(t, Char.aktif());
       saveGame();
       updRes();
       ndRefresh();

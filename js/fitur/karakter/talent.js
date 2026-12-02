@@ -1,6 +1,5 @@
 /** Tab Talent: Unique Weapon dan Star. */
 import { IV_MAP, IV_V } from '../../data/item.js';
-import { CHDEF, NIA_ST, NIA_TL } from '../../data/nia.js';
 import { STAR_CAP, STAR_COST, WP_BONUS, W_MAX } from '../../data/upgrade.js';
 import { ndRefresh } from './detail.js';
 import { openUp } from './jendela-upgrade.js';
@@ -19,8 +18,8 @@ var ndTalCur = 0;
 function ndTalent(i) {
   ndTalCur = i;
   $('#ndTc').innerHTML = '&#10022;';
-  $('#ndTn').textContent = 'Star ' + (i + 1) + ' - ' + NIA_TL[i].n;
-  $('#ndTd').textContent = talTxt(i);
+  $('#ndTn').textContent = 'Star ' + (i + 1) + ' - ' + Char.dataAktif().tl[i].n;
+  $('#ndTd').textContent = talTxt(i, Char.aktif());
   Array.prototype.forEach.call($('#ndNodes').children, function (b, j) {
     b.classList.toggle('on', j === i);
   });
@@ -33,16 +32,16 @@ function ndWPendT() {
   return t;
 }
 function ndWPrev() {
-  var p = Char.prog(),
+  var p = Char.prog(Char.aktif()),
     un = p.uniqueWeaponUnlocked,
     w = p.uniqueWeaponLevel,
-    cap = wCap(),
+    cap = wCap(Char.aktif()),
     mx = un && w >= cap,
     t = un ? ndWPendT() : 0,
-    ex = wExp();
-  var s = un ? wSim(t) : { l: 0, e: 0, coin: 0 },
+    ex = wExp(Char.aktif());
+  var s = un ? wSim(t, Char.aktif()) : { l: 0, e: 0, coin: 0 },
     up = un && s.l > w,
-    lost = un ? Math.max(0, t - wRem()) : 0,
+    lost = un ? Math.max(0, t - wRem(Char.aktif())) : 0,
     real = 0,
     ghost = 0,
     txt;
@@ -78,20 +77,20 @@ function ndWPrev() {
     (lost ? ' (kelebihan ' + fmt(lost) + ' hilang)' : '');
 }
 function ndWBonusUI() {
-  var un = Char.prog().uniqueWeaponUnlocked,
-    u = CHDEF.nia.unit,
-    sl = un ? wSim(ndWPendT()).l : 0,
-    wl = Char.prog().uniqueWeaponLevel;
+  var un = Char.prog(Char.aktif()).uniqueWeaponUnlocked,
+    u = Char.dataAktif().def.unit,
+    sl = un ? wSim(ndWPendT(), Char.aktif()).l : 0,
+    wl = Char.prog(Char.aktif()).uniqueWeaponLevel;
   $('#ndWst').innerHTML =
     '<div class="wsh">Bonus Stat</div>' +
     WP_BONUS.map(function (r) {
       return (
         '<div class="wsr"><span>' +
-        NIA_ST[r.i][0] +
+        Char.dataAktif().st[r.i][0] +
         '</span><b>' +
         (un
           ? '+' +
-            wBonusOf(r) +
+            wBonusOf(r, Char.aktif()) +
             u[r.i] +
             (sl > wl
               ? '<span class="pvg"> &gt; +' + Math.round((r.base + (sl - 1) * r.g) * 100) / 100 + u[r.i] + '</span>'
@@ -105,13 +104,13 @@ function ndWBonusUI() {
     }).join('');
 }
 function ndStarBtn() {
-  var p = Char.prog(),
+  var p = Char.prog(Char.aktif()),
     b = $('#ndStarBtn'),
     i = ndTalCur,
     n = p.uniqueWeaponStars,
     ts = $('#ndTs');
   ts.textContent = !p.uniqueWeaponUnlocked
-    ? 'Terkunci \u00b7 buka Tidal Heart dulu'
+    ? 'Terkunci \u00b7 buka ' + Char.senjata() + ' dulu'
     : i < n
       ? 'Terbuka \u00b7 batas Lv. ' + STAR_CAP[i]
       : 'Terkunci \u00b7 membuka batas Lv. ' + STAR_CAP[i];
@@ -162,7 +161,7 @@ function kosongkanPrism() {
   ndWPend = [0, 0, 0, 0, 0, 0];
 }
 function pasangTalent() {
-  $('#ndNodes').innerHTML = NIA_TL.map(function (x, i) {
+  $('#ndNodes').innerHTML = Char.dataAktif().tl.map(function (x, i) {
     return (
       '<button class="nd2n' +
       (i < 2 ? ' l' : '') +
@@ -192,11 +191,11 @@ function pasangTalent() {
     if (e.target === this) this.classList.remove('on');
   });
   $('#ndStarBtn').addEventListener('click', function () {
-    var p = Char.prog(),
+    var p = Char.prog(Char.aktif()),
       i = ndTalCur;
     if (i !== p.uniqueWeaponStars) return;
     openUp({
-      title: 'Buka Star ' + (i + 1) + ': ' + NIA_TL[i].n,
+      title: 'Buka Star ' + (i + 1) + ': ' + Char.dataAktif().tl[i].n,
       rows: [{ t: 'x', label: 'Talent Insignia', items: [['UNI_TALENT_UNLOCK', STAR_COST[i]]] }],
       coin: 0,
       ok: 'Buka',
@@ -211,20 +210,20 @@ function pasangTalent() {
       b = e.target.closest && e.target.closest('button[data-g]');
     if (!b) return;
     var g = Number(b.getAttribute('data-g')),
-      p = Char.prog(),
+      p = Char.prog(Char.aktif()),
       own = Inv.jml('UNI_TALENT_0' + g);
     if (m) {
       if (ndWPend[g] > 0) ndWPend[g]--;
     } else if (!p.uniqueWeaponUnlocked) {
-      toast('Buka Tidal Heart dulu (butuh Talent Insignia)');
+      toast('Buka ' + Char.senjata() + ' dulu (butuh Talent Insignia)');
       return;
-    } else if (p.uniqueWeaponLevel >= wCap()) {
-      toast(wCapMsg());
+    } else if (p.uniqueWeaponLevel >= wCap(Char.aktif())) {
+      toast(wCapMsg(Char.aktif()));
       return;
     } else if (ndWPend[g] >= own) {
       toast('Item habis');
       return;
-    } else if (ndWPendT() >= wRem()) {
+    } else if (ndWPendT() >= wRem(Char.aktif())) {
       toast('Sudah cukup untuk mencapai batas level');
       return;
     } else ndWPend[g]++;
@@ -235,15 +234,15 @@ function pasangTalent() {
     ndRefresh();
   });
   $('#ndWpUp').addEventListener('click', function () {
-    var p = Char.prog(),
+    var p = Char.prog(Char.aktif()),
       w = p.uniqueWeaponLevel;
     if (!p.uniqueWeaponUnlocked) {
       openUp({
-        title: 'Buka Unique Weapon: Tidal Heart',
+        title: 'Buka Unique Weapon: ' + Char.senjata(),
         rows: [{ t: 'x', label: 'Talent Insignia', items: [['UNI_TALENT_UNLOCK', 1]] }],
         coin: 0,
         ok: 'Buka',
-        msg: 'Tidal Heart terbuka (Star 1)',
+        msg: Char.senjata() + ' terbuka (Star 1)',
         done: function () {
           p.uniqueWeaponUnlocked = true;
           p.uniqueWeaponLevel = 1;
@@ -254,8 +253,8 @@ function pasangTalent() {
       });
       return;
     }
-    if (w >= wCap()) {
-      toast(wCapMsg());
+    if (w >= wCap(Char.aktif())) {
+      toast(wCapMsg(Char.aktif()));
       return;
     }
     ndWPend = [0, 0, 0, 0, 0, 0];
@@ -267,10 +266,10 @@ function pasangTalent() {
     if (e.target === this) wpClose();
   });
   $('#wpOk').addEventListener('click', function () {
-    var p = Char.prog(),
+    var p = Char.prog(Char.aktif()),
       w = p.uniqueWeaponLevel;
-    if (w >= wCap()) {
-      toast(wCapMsg());
+    if (w >= wCap(Char.aktif())) {
+      toast(wCapMsg(Char.aktif()));
       return;
     }
     var t = ndWPendT();
@@ -278,8 +277,8 @@ function pasangTalent() {
       toast('Pilih item dulu');
       return;
     }
-    var s = wSim(t),
-      lost = Math.max(0, t - wRem());
+    var s = wSim(t, Char.aktif()),
+      lost = Math.max(0, t - wRem(Char.aktif()));
     if (s.coin > DATA.credit) {
       toast('Coin tidak cukup (butuh ' + fmt(s.coin) + ')');
       return;
@@ -296,9 +295,9 @@ function pasangTalent() {
       ndRefresh();
       toast(
         s.l > w
-          ? 'Tidal Heart naik ke Lv ' +
+          ? Char.senjata() + ' naik ke Lv ' +
               s.l +
-              (s.l >= wCap() && wCap() < W_MAX ? ' (batas level, buka Star berikutnya)' : '')
+              (s.l >= wCap(Char.aktif()) && wCap(Char.aktif()) < W_MAX ? ' (batas level, buka Star berikutnya)' : '')
           : 'Nilai Prism tersimpan',
       );
     }

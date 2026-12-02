@@ -1,6 +1,5 @@
 /** Tab Skill dan popup skill. */
 import { IV_MAP, IV_V } from '../../data/item.js';
-import { CHDEF, NIA_PAS, NIA_SK } from '../../data/nia.js';
 import { UPC } from '../../data/upgrade.js';
 import { ndOv } from './detail.js';
 import { openUp, vrow, xrow } from './jendela-upgrade.js';
@@ -22,8 +21,8 @@ function ndSkill(i, btn) {
     b.classList.toggle('on', j === ndSkCur);
   });
   if (!on || !btn) return;
-  $('#ndSkN').innerHTML = NIA_SK[ndSkCur].n + ' <span class="ndlvl">Lv ' + ndSkLv(ndSkCur) + '</span>';
-  $('#ndSkT').textContent = skTxt(ndSkCur, ndSkLv(ndSkCur));
+  $('#ndSkN').innerHTML = Char.dataAktif().sk[ndSkCur].n + ' <span class="ndlvl">Lv ' + ndSkLv(ndSkCur, Char.aktif()) + '</span>';
+  $('#ndSkT').textContent = skTxt(ndSkCur, ndSkLv(ndSkCur, Char.aktif()), false, Char.aktif());
   var o = ndOv.getBoundingClientRect(),
     r = btn.getBoundingClientRect(),
     k = o.width / ndOv.offsetWidth;
@@ -36,26 +35,33 @@ function ndSkill(i, btn) {
   pop.style.top = top + 'px';
   pop.style.setProperty('--ax', cx - left - 8 + 'px');
 }
+/* bahan upgrade Skill/Pasif dibedakan per elemen (awalan item); baru elemen Water yang punya item */
+function bahanAda() {
+  if (IV_MAP[Char.dataAktif().def.aff + '_SKART_01']) return true;
+  toast('Bahan upgrade elemen ' + Char.info(Char.aktif()).elemen + ' belum tersedia');
+  return false;
+}
 function upSkill(i) {
-  var p = Char.prog(),
+  var p = Char.prog(Char.aktif()),
     k = SK_KEY[i],
     C = i ? UPC.skill : UPC.ult,
     lv = p[k],
-    pre = CHDEF.nia.aff;
+    pre = Char.dataAktif().def.aff;
   if (lv >= C.max) {
     toast('Level sudah maksimum');
     return;
   }
+  if (!bahanAda()) return;
   var r = C.rec[lv - 1];
   openUp({
-    title: NIA_SK[i].n + ': Lv ' + lv + ' > Lv ' + (lv + 1),
+    title: Char.dataAktif().sk[i].n + ': Lv ' + lv + ' > Lv ' + (lv + 1),
     rows: [
       xrow(i ? 'Skill Artifact' : 'Ultimate Artifact', pre, i ? 'SKART' : 'ULTART', r),
       xrow(i ? 'Skill Manual' : 'Ultimate Manual', pre, i ? 'SKMAN' : 'ULTMAN', r),
     ],
     coin: C.coin[lv - 1],
     ok: 'Upgrade',
-    msg: NIA_SK[i].n + ' naik ke Lv ' + (lv + 1),
+    msg: Char.dataAktif().sk[i].n + ' naik ke Lv ' + (lv + 1),
     done: function () {
       p[k] = lv + 1;
     },
@@ -66,15 +72,15 @@ function upSkill(i) {
 var ndSkSel = 0,
   SK_TYPE = ['Ultimate', 'Skill 1', 'Skill 2', 'Pasif'];
 function skData(i) {
-  var p = Char.prog(),
-    pre = CHDEF.nia.aff,
+  var p = Char.prog(Char.aktif()),
+    pre = Char.dataAktif().def.aff,
     lv,
     C,
     r,
     items = [],
     core = 0;
   if (i < 3) {
-    lv = ndSkLv(i);
+    lv = ndSkLv(i, Char.aktif());
     C = i ? UPC.skill : UPC.ult;
     r = C.rec[lv - 1];
     if (r)
@@ -119,16 +125,16 @@ function skRender() {
   var i = ndSkSel | 0,
     d = skData(i),
     mx = d.lv >= d.C.max,
-    pre = CHDEF.nia.aff,
+    pre = Char.dataAktif().def.aff,
     h = '';
   Array.prototype.forEach.call(document.querySelectorAll('#ndOv .skd button'), function (b, j) {
     b.classList.toggle('on', j === i);
     b.querySelector('small').textContent = 'Lv ' + skData(j).lv;
   });
-  $('#skName').textContent = i < 3 ? NIA_SK[i].n : NIA_PAS.n;
+  $('#skName').textContent = i < 3 ? Char.dataAktif().sk[i].n : Char.dataAktif().pas.n;
   $('#skLv').textContent = 'Lv ' + d.lv + (mx ? ' (maks)' : '');
   $('#skType').textContent = SK_TYPE[i];
-  $('#skDesc').innerHTML = i < 3 ? skTxt(i, d.lv, true) : paTxt(d.lv, true);
+  $('#skDesc').innerHTML = i < 3 ? skTxt(i, d.lv, true, Char.aktif()) : paTxt(d.lv, true, Char.aktif());
   $('#skStep').textContent = mx ? '' : 'Lv ' + d.lv + ' > Lv ' + (d.lv + 1);
   if (mx) h = '<div class="skmax">Level sudah maksimum</div>';
   else {
@@ -165,7 +171,7 @@ function tutupPopSkill() {
   ndSkill(0);
 }
 function pasangSkill() {
-  $('#ndRcl').innerHTML = NIA_SK.map(function (x, i) {
+  $('#ndRcl').innerHTML = Char.dataAktif().sk.map(function (x, i) {
     return '<div><button class="ndc" data-i="' + i + '">' + x.k + '</button><small>' + 'Lv 1' + '</small></div>';
   }).join('');
   Array.prototype.forEach.call($('#ndRcl').querySelectorAll('.ndc'), function (b) {
@@ -198,16 +204,17 @@ function pasangSkill() {
     else $('#ndPasUp').click();
   });
   $('#ndPasUp').addEventListener('click', function () {
-    var p = Char.prog(),
+    var p = Char.prog(Char.aktif()),
       lv = p.passiveLevel,
       C = UPC.pas,
-      pre = CHDEF.nia.aff;
+      pre = Char.dataAktif().def.aff;
     if (lv >= C.max) {
       toast('Level sudah maksimum');
       return;
     }
+    if (!bahanAda()) return;
     openUp({
-      title: 'Aqua Mark: Lv ' + lv + ' > Lv ' + (lv + 1),
+      title: Char.dataAktif().pas.n + ': Lv ' + lv + ' > Lv ' + (lv + 1),
       rows: [
         xrow('Passive Artifact', pre, 'PASART', C.rec[lv - 1]),
         vrow('Passive Core', pre, 'PASCORE', C.core[lv - 1]),

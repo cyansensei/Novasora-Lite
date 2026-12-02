@@ -4,9 +4,8 @@ import { DROP_SVG } from '../data/nia.js';
 import { openNia } from './karakter/detail.js';
 import { esc } from '../inti/dom.js';
 import { go } from '../inti/transisi.js';
-import { toast } from '../ui/toast.js';
 
-/* ---- halaman Char: satu kartu untuk tiap karakter; hanya Nia yang punya halaman detail ---- */
+/* ---- halaman Char: satu kartu untuk tiap karakter; klik membuka halaman detail karakter itu ---- */
 
 function renderDaftarKarakter(L, anim) {
   L.innerHTML = '';
@@ -21,7 +20,9 @@ function renderDaftarKarakter(L, anim) {
         DROP_SVG +
         '<div class="ncn">Nia</div><div class="nce">Water &middot; DPS &middot; Middle</div>';
       d.addEventListener('click', function () {
-        go(openNia);
+        go(function () {
+          openNia('nia');
+        });
       });
       return;
     }
@@ -37,7 +38,9 @@ function renderDaftarKarakter(L, anim) {
       (k.elemen ? esc(k.elemen) + ' &middot; ' + esc(k.peran) : 'Karakter sementara') +
       '</div>';
     d.addEventListener('click', function () {
-      toast('Detail ' + k.nama + ' segera hadir');
+      go(function () {
+        openNia(k.id);
+      });
     });
   });
   if (anim) L.classList.add('anim-in');

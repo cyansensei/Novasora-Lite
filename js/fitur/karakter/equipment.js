@@ -1,6 +1,5 @@
 /** Tiga slot equipment karakter. */
 import { EQ_DEF, EQ_ORDER } from '../../data/equipment.js';
-import { EQC_ID } from '../../data/nia.js';
 import { ndOv, ndRefresh } from './detail.js';
 import { $, esc } from '../../inti/dom.js';
 import { saveGame } from '../../inti/simpanan.js';
@@ -13,7 +12,7 @@ var eqcSlot = -1,
   eqcSel = null;
 function eqcSlots() {
   Array.prototype.forEach.call(ndOv.querySelectorAll('.ndeq .dm'), function (d, i) {
-    var u = Eq.slot(EQC_ID)[i],
+    var u = Eq.slot(Char.aktif())[i],
       it = u && Eq.cari(u),
       df = it && EQ_DEF[it.id];
     d.setAttribute('data-s', i);
@@ -24,14 +23,14 @@ function eqcSlots() {
   });
 }
 function eqcRender() {
-  var cur = Eq.slot(EQC_ID)[eqcSlot],
+  var cur = Eq.slot(Char.aktif())[eqcSlot],
     L = Eq.semua()
       .slice()
       .sort(function (a, b) {
         var ma = Eq.pemilik(a.uid),
           mb = Eq.pemilik(b.uid),
-          fa = ma && ma.c === EQC_ID ? 0 : 1,
-          fb = mb && mb.c === EQC_ID ? 0 : 1,
+          fa = ma && ma.c === Char.aktif() ? 0 : 1,
+          fb = mb && mb.c === Char.aktif() ? 0 : 1,
           da = EQ_DEF[a.id],
           db = EQ_DEF[b.id];
         return fa - fb || db.grade - da.grade || EQ_ORDER.indexOf(a.id) - EQ_ORDER.indexOf(b.id) || b.lv - a.lv;
@@ -56,7 +55,7 @@ function eqcRender() {
       '</b><b class="eqv">Lv ' +
       e.lv +
       '</b>' +
-      (o ? '<b class="eqo' + (o.c === EQC_ID ? ' me' : '') + '">' + esc(Char.nama(o.c)) + '</b>' : '') +
+      (o ? '<b class="eqo' + (o.c === Char.aktif() ? ' me' : '') + '">' + esc(Char.nama(o.c)) + '</b>' : '') +
       '</button>'
     );
   }).join('');
@@ -100,12 +99,12 @@ function eqcRender() {
     esc(d.description) +
     '</p><span class="eqcua">Unique Ability · segera hadir</span></div>';
   var o = Eq.pemilik(it.uid);
-  $('#eqcUse').textContent = o && o.c === EQC_ID && o.i === eqcSlot ? 'Lepas' : 'Use';
+  $('#eqcUse').textContent = o && o.c === Char.aktif() && o.i === eqcSlot ? 'Lepas' : 'Use';
 }
 function eqcOpen(i) {
   if (eqcSlot === i) return; /* tap slot yang sama: panel tetap terbuka, hanya tombol silang yang menutup */
   eqcSlot = i;
-  eqcSel = Eq.slot(EQC_ID)[i] || null;
+  eqcSel = Eq.slot(Char.aktif())[i] || null;
   ['ndP0', 'ndP1', 'ndP2', 'ndP3'].forEach(function (id) {
     $('#' + id).classList.remove('on');
   });
@@ -123,7 +122,7 @@ function eqcClose() {
   eqcSlots();
 }
 function eqcDo(u) {
-  Eq.pasang(EQC_ID, eqcSlot, u);
+  Eq.pasang(Char.aktif(), eqcSlot, u);
   saveGame();
   ndRefresh();
   eqcRender();
@@ -156,15 +155,15 @@ function pasangEquipmentKarakter() {
     if (!it) return;
     var o = Eq.pemilik(it.uid),
       d = EQ_DEF[it.id];
-    if (o && o.c === EQC_ID && o.i === eqcSlot) {
-      Eq.lepas(EQC_ID, eqcSlot);
+    if (o && o.c === Char.aktif() && o.i === eqcSlot) {
+      Eq.lepas(Char.aktif(), eqcSlot);
       saveGame();
       ndRefresh();
       eqcRender();
       toast('Equipment dilepas');
       return;
     }
-    if (o && o.c !== EQC_ID) {
+    if (o && o.c !== Char.aktif()) {
       $('#eqcDT').textContent = 'Pindahkan Equipment';
       $('#eqcDX').textContent =
         d.name +
@@ -173,7 +172,7 @@ function pasangEquipmentKarakter() {
         '. Lepas dari ' +
         Char.nama(o.c) +
         ' dan pakai di ' +
-        Char.nama(EQC_ID) +
+        Char.nama(Char.aktif()) +
         '?';
       $('#eqcDlg').classList.add('on');
       return;

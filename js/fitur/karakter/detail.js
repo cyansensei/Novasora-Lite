@@ -1,5 +1,4 @@
 /** Detail karakter: buka/tutup, ganti tab, dan penyegaran tampilan. */
-import { CHDEF, NIA_SK, NIA_ST } from '../../data/nia.js';
 import { W_MAX } from '../../data/upgrade.js';
 import { closePage } from '../halaman.js';
 import { eqcBatal, eqcSlots } from './equipment.js';
@@ -32,7 +31,58 @@ function ndPage(p) {
   if (p === 3 && !wasSk) pilihSkillPertama();
   skRender();
 }
-function openNia() {
+/* Teks dan warna di halaman detail yang tertulis untuk Nia di index.html; disimpan sekali, lalu diisi ulang tiap membuka karakter */
+var idAwal = null;
+function campurPutih(hex, t) {
+  var n = parseInt(hex.slice(1), 16);
+  return (
+    '#' +
+    [n >> 16, (n >> 8) & 255, n & 255]
+      .map(function (v) {
+        var h = Math.round(v + (255 - v) * t).toString(16);
+        return h.length < 2 ? '0' + h : h;
+      })
+      .join('')
+  );
+}
+function ndIdentitas() {
+  var k = Char.info(Char.aktif()),
+    q = function (s) {
+      return ndOv.querySelector(s);
+    },
+    tl = q('.ndtl'),
+    ro = q('.ndr').children,
+    st = q('#ndga').children;
+  if (!idAwal)
+    idAwal = {
+      label: ndOv.getAttribute('aria-label'),
+      nama: q('.ndh b').textContent,
+      tl: tl.firstChild.nodeValue,
+      peran: ro[0].innerHTML,
+      pos: ro[1].innerHTML,
+      sn: q('.ndwn').textContent,
+      sy: q('.ndwy span').innerHTML,
+      sp: q('.ndwp').textContent,
+      wh: q('#wpOv h4').textContent,
+      a: st[0].getAttribute('stop-color'),
+      b: st[1].getAttribute('stop-color'),
+    };
+  var nia = k.id === 'nia';
+  ndOv.setAttribute('aria-label', nia ? idAwal.label : 'Detail karakter ' + k.nama);
+  q('.ndh b').textContent = nia ? idAwal.nama : k.nama;
+  tl.firstChild.nodeValue = nia ? idAwal.tl : k.peran + ' - ' + k.elemen;
+  ro[0].innerHTML = nia ? idAwal.peran : '&#9876; ' + k.peran;
+  ro[1].innerHTML = nia ? idAwal.pos : k.elemen;
+  q('.ndwn').textContent = nia ? idAwal.sn : Char.senjata(k.id);
+  q('.ndwy span').innerHTML = nia ? idAwal.sy : 'Unique Weapon &middot; ' + k.elemen;
+  q('.ndwp').textContent = nia ? idAwal.sp : '';
+  q('#wpOv h4').textContent = nia ? idAwal.wh : Char.senjata(k.id) + ': Upgrade';
+  st[0].setAttribute('stop-color', nia ? idAwal.a : campurPutih(k.warna, 0.55));
+  st[1].setAttribute('stop-color', nia ? idAwal.b : k.warna);
+}
+function openNia(id) {
+  Char.setAktif(id || 'nia');
+  ndIdentitas();
   updRes();
   kosongkanExp();
   kosongkanPrism();
@@ -50,17 +100,17 @@ function closeNia() {
   ndOv.classList.remove('on');
 }
 function ndRefresh() {
-  var p = Char.prog(),
-    d = CHDEF.nia,
+  var p = Char.prog(Char.aktif()),
+    d = Char.dataAktif().def,
     w = p.uniqueWeaponLevel;
   ndPrev();
   ndItems();
   var pl = ndSimLv();
-  $('#ndSt').innerHTML = NIA_ST.map(function (x, i) {
-    var st = statKarakter('nia', i, p.level),
+  $('#ndSt').innerHTML = Char.dataAktif().st.map(function (x, i) {
+    var st = statKarakter(Char.aktif(), i, p.level),
       b = st.bonus,
       tot = st.total,
-      nx = statKarakter('nia', i, pl).total;
+      nx = statKarakter(Char.aktif(), i, pl).total;
     return (
       '<div><small>' +
       x[0] +
@@ -73,12 +123,12 @@ function ndRefresh() {
     );
   }).join('');
   Array.prototype.forEach.call($('#ndRcl').querySelectorAll('small'), function (e, i) {
-    e.textContent = 'Lv ' + ndSkLv(i);
+    e.textContent = 'Lv ' + ndSkLv(i, Char.aktif());
   });
   $('#ndPasLv').textContent = 'Lv ' + p.passiveLevel;
   if (ndSkCur >= 0) {
-    $('#ndSkN').innerHTML = NIA_SK[ndSkCur].n + ' <span class="ndlvl">Lv ' + ndSkLv(ndSkCur) + '</span>';
-    $('#ndSkT').textContent = skTxt(ndSkCur, ndSkLv(ndSkCur));
+    $('#ndSkN').innerHTML = Char.dataAktif().sk[ndSkCur].n + ' <span class="ndlvl">Lv ' + ndSkLv(ndSkCur, Char.aktif()) + '</span>';
+    $('#ndSkT').textContent = skTxt(ndSkCur, ndSkLv(ndSkCur, Char.aktif()), false, Char.aktif());
   }
   var un = p.uniqueWeaponUnlocked;
   $('#ndWl').innerHTML = un
@@ -89,13 +139,13 @@ function ndRefresh() {
       '<div class="nd2b"><i style="width:' +
       (w / W_MAX) * 100 +
       '%"></i></div><small>' +
-      (w >= wCap()
+      (w >= wCap(Char.aktif())
         ? w >= W_MAX
           ? 'Level maksimum'
-          : 'Batas Lv. ' + wCap() + ' - buka Star ' + (p.uniqueWeaponStars + 1)
-        : 'Progres: ' + wExp() + ' / ' + wNeed(w) + ' &middot; Coin ' + fmt(wCoin(w))) +
+          : 'Batas Lv. ' + wCap(Char.aktif()) + ' - buka Star ' + (p.uniqueWeaponStars + 1)
+        : 'Progres: ' + wExp(Char.aktif()) + ' / ' + wNeed(w) + ' &middot; Coin ' + fmt(wCoin(w))) +
       '</small><small>Batas Lv. ' +
-      wCap() +
+      wCap(Char.aktif()) +
       '</small>'
     : 'Belum terbuka<small>Butuh 1 Talent Insignia</small>';
   ndWPrev();
@@ -109,7 +159,7 @@ function ndRefresh() {
   });
 }
 function pasangDetail() {
-  $('#ndSt').innerHTML = NIA_ST.map(function (x) {
+  $('#ndSt').innerHTML = Char.dataAktif().st.map(function (x) {
     return '<div><small>' + x[0] + '</small><b>' + x[1] + '</b></div>';
   }).join('');
   Array.prototype.forEach.call(ndOv.querySelectorAll('.ndt'), function (b) {

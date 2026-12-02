@@ -40,15 +40,17 @@ var LYRA_SK_BASE = [
   { dmg: 15, cd: 9, max: 10 },
 ];
 /* Growth Rate per stat (urutan sama dengan LYRA_ST), pola sama seperti Nia */
-var LYRA_DEF = {
-  aff: 'WIN',
-  base: [750, 140, 40, 40, 50, 110, 12, 60, 100],
-  unit: ['', '', '', '', '', '', '%', '%', ''],
-  growth: [75, 14, 4, 4, 5, 0.5, 0.1, 0.3, 0],
+var CHDEF = {
+  lyra: {
+    aff: 'WIN',
+    base: [750, 140, 40, 40, 50, 110, 12, 60, 100],
+    unit: ['', '', '', '', '', '', '%', '%', ''],
+    growth: [75, 14, 4, 4, 5, 0.5, 0.1, 0.3, 0],
+  },
 };
 var LYRA_PAS = {
   n: 'Long Shot',
   t: 'Pasif: Damage Lyra +1% per meter jarak ke target, maksimal +20%.',
 };
 
-export { LYRA_DEF, LYRA_PAS, LYRA_SK, LYRA_SK_BASE, LYRA_ST, LYRA_TL };
+export { CHDEF, LYRA_PAS, LYRA_SK, LYRA_SK_BASE, LYRA_ST, LYRA_TL };

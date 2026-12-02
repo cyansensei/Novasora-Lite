@@ -40,15 +40,17 @@ var SELENE_SK_BASE = [
   { dmg: 150, cd: 11, max: 10 },
 ];
 /* Growth Rate per stat (urutan sama dengan SELENE_ST), pola sama seperti Nia */
-var SELENE_DEF = {
-  aff: 'LGT',
-  base: [900, 40, 55, 110, 90, 100, 5, 50, 100],
-  unit: ['', '', '', '', '', '', '%', '%', ''],
-  growth: [90, 4, 5.5, 11, 9, 0.5, 0.1, 0.3, 0],
+var CHDEF = {
+  selene: {
+    aff: 'LGT',
+    base: [900, 40, 55, 110, 90, 100, 5, 50, 100],
+    unit: ['', '', '', '', '', '', '%', '%', ''],
+    growth: [90, 4, 5.5, 11, 9, 0.5, 0.1, 0.3, 0],
+  },
 };
 var SELENE_PAS = {
   n: 'Overheal',
   t: 'Pasif: Kelebihan heal berubah menjadi perisai, maksimal 15% HP maksimum target.',
 };
 
-export { SELENE_DEF, SELENE_PAS, SELENE_SK, SELENE_SK_BASE, SELENE_ST, SELENE_TL };
+export { CHDEF, SELENE_PAS, SELENE_SK, SELENE_SK_BASE, SELENE_ST, SELENE_TL };

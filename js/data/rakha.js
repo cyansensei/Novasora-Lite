@@ -40,15 +40,17 @@ var RAKHA_SK_BASE = [
   { dmg: 60, cd: 10, max: 10 },
 ];
 /* Growth Rate per stat (urutan sama dengan RAKHA_ST), pola sama seperti Nia */
-var RAKHA_DEF = {
-  aff: 'FIR',
-  base: [1000, 120, 70, 40, 60, 100, 8, 55, 100],
-  unit: ['', '', '', '', '', '', '%', '%', ''],
-  growth: [100, 12, 7, 4, 6, 0.5, 0.1, 0.3, 0],
+var CHDEF = {
+  rakha: {
+    aff: 'FIR',
+    base: [1000, 120, 70, 40, 60, 100, 8, 55, 100],
+    unit: ['', '', '', '', '', '', '%', '%', ''],
+    growth: [100, 12, 7, 4, 6, 0.5, 0.1, 0.3, 0],
+  },
 };
 var RAKHA_PAS = {
   n: 'Berserker',
   t: 'Pasif: ATK +1% untuk setiap 2% HP yang hilang, maksimal +30%.',
 };
 
-export { RAKHA_DEF, RAKHA_PAS, RAKHA_SK, RAKHA_SK_BASE, RAKHA_ST, RAKHA_TL };
+export { CHDEF, RAKHA_PAS, RAKHA_SK, RAKHA_SK_BASE, RAKHA_ST, RAKHA_TL };

@@ -40,15 +40,17 @@ var BRAM_SK_BASE = [
   { dmg: 30, cd: 12, max: 10 },
 ];
 /* Growth Rate per stat (urutan sama dengan BRAM_ST), pola sama seperti Nia */
-var BRAM_DEF = {
-  aff: 'ERT',
-  base: [1300, 60, 100, 30, 90, 90, 5, 50, 100],
-  unit: ['', '', '', '', '', '', '%', '%', ''],
-  growth: [130, 6, 10, 3, 9, 0.5, 0.1, 0.3, 0],
+var CHDEF = {
+  bram: {
+    aff: 'ERT',
+    base: [1300, 60, 100, 30, 90, 90, 5, 50, 100],
+    unit: ['', '', '', '', '', '', '%', '%', ''],
+    growth: [130, 6, 10, 3, 9, 0.5, 0.1, 0.3, 0],
+  },
 };
 var BRAM_PAS = {
   n: 'Aegis Link',
   t: 'Pasif: 20% damage yang diterima sekutu dialihkan ke Bram.',
 };
 
-export { BRAM_DEF, BRAM_PAS, BRAM_SK, BRAM_SK_BASE, BRAM_ST, BRAM_TL };
+export { CHDEF, BRAM_PAS, BRAM_SK, BRAM_SK_BASE, BRAM_ST, BRAM_TL };

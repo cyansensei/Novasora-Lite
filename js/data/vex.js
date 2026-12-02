@@ -40,15 +40,17 @@ var VEX_SK_BASE = [
   { dmg: 70, cd: 8, max: 10 },
 ];
 /* Growth Rate per stat (urutan sama dengan VEX_ST), pola sama seperti Nia */
-var VEX_DEF = {
-  aff: 'DRK',
-  base: [700, 150, 35, 40, 50, 125, 15, 70, 100],
-  unit: ['', '', '', '', '', '', '%', '%', ''],
-  growth: [70, 15, 3.5, 4, 5, 0.5, 0.1, 0.3, 0],
+var CHDEF = {
+  vex: {
+    aff: 'DRK',
+    base: [700, 150, 35, 40, 50, 125, 15, 70, 100],
+    unit: ['', '', '', '', '', '', '%', '%', ''],
+    growth: [70, 15, 3.5, 4, 5, 0.5, 0.1, 0.3, 0],
+  },
 };
 var VEX_PAS = {
   n: 'Flank Strike',
   t: 'Pasif: Damage Vex +20% ke musuh yang sedang menargetkan sekutu lain.',
 };
 
-export { VEX_DEF, VEX_PAS, VEX_SK, VEX_SK_BASE, VEX_ST, VEX_TL };
+export { CHDEF, VEX_PAS, VEX_SK, VEX_SK_BASE, VEX_ST, VEX_TL };

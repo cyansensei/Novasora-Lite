@@ -146,107 +146,12 @@
 #pg.ischar .pgsum {
   display: none;
 }
-.chbar {
-  position: absolute;
-  display: none;
-  align-items: center;
-  top: 56px;
-  height: 50px;
-  left: calc(51px + var(--exh, 0px));
-  right: calc(51px + var(--exh, 0px));
-  border-radius: 14px 14px 0 0;
-  background: rgba(255, 255, 255, 0.62);
-  box-shadow: inset 0 -1.5px 0 #dbe9f4;
-}
-#pg.ischar .chbar {
-  display: flex;
-}
-.chsp {
-  flex: 1;
-}
-.chtabs {
-  display: flex;
-  height: 100%;
-}
-.chtabs button {
-  position: relative;
-  isolation: isolate;
-  height: 100%;
-  min-width: 170px;
-  padding: 0 26px;
-  font-size: 17px;
-  font-weight: 700;
-  color: #8aa2bb;
-  transition: color 0.25s;
-}
-.chtabs button::before {
-  content: '';
-  position: absolute;
-  inset: 0 -4px;
-  z-index: -1;
-  transform: skewX(-14deg);
-  transition: background 0.25s;
-}
-.chtabs button.on {
-  color: #33557f;
-  font-weight: 800;
-}
-.chtabs button.on::before {
-  background: linear-gradient(#f4faff, #d9eaf7);
-  box-shadow: inset 0 -3px 0 #f7dc12;
-}
-.chtabs button + button::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 9px;
-  bottom: 9px;
-  width: 2px;
-  background: rgba(150, 170, 200, 0.45);
-  transform: skewX(-14deg);
-}
-.chtabs button:hover:not(.on) {
-  color: #5d86a6;
-}
-.chflt {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  height: 34px;
-  margin: 0 16px 0 22px;
-  padding: 0 20px;
-  font-size: 16px;
-  font-weight: 800;
-  color: #33557f;
-}
-.chflt::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: 6px;
-  transform: skewX(-12deg);
-  background: linear-gradient(#f3f6fb, #dbe4f1);
-  box-shadow:
-    inset 0 -3px 0 rgba(160, 178, 210, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 2px 4px rgba(55, 75, 130, 0.2);
-}
-.chflt svg {
-  width: 16px;
-  height: 16px;
-}
-.chflt:active {
-  transform: scale(0.94);
-}
 #pg.ischar .pglist {
   display: flex;
   flex-wrap: wrap;
   align-content: flex-start;
   gap: 22px 34px;
-  top: 120px;
+  top: 70px;
   bottom: 18px;
   left: calc(51px + var(--exh, 0px));
   right: calc(51px + var(--exh, 0px));

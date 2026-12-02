@@ -37,8 +37,24 @@
   font-weight: 700;
   color: #5d86a6;
 }
-.chcard.nia {
+.chcard.nia,
+.chcard.baru {
   cursor: pointer;
+}
+.ncp {
+  position: absolute;
+  left: 55px;
+  top: 38px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-size: 38px;
+  font-weight: 900;
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(40, 70, 120, 0.25);
 }
 #ndOv {
   position: absolute;

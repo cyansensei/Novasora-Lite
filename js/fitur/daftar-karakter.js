@@ -1,24 +1,20 @@
-/** Halaman Char: kartu karakter dan filter posisi. */
+/** Halaman Char: kartu semua karakter. */
+import { KARAKTER } from '../data/karakter.js';
 import { DROP_SVG } from '../data/nia.js';
-import { animasikanHalaman, renderPage } from './halaman.js';
 import { openNia } from './karakter/detail.js';
-import { $ } from '../inti/dom.js';
+import { esc } from '../inti/dom.js';
 import { go } from '../inti/transisi.js';
 import { toast } from '../ui/toast.js';
 
-/* ---- halaman Char: kartu karakter (isi kartu menyusul) + tab filter posisi barisan ---- */
+/* ---- halaman Char: satu kartu untuk tiap karakter; hanya Nia yang punya halaman detail ---- */
 
-var CHARS = [{ pos: 'front' }, { pos: 'mid', nia: 1 }, { pos: 'back' }],
-  chFilter = 'all';
 function renderDaftarKarakter(L, anim) {
   L.innerHTML = '';
-  CHARS.forEach(function (c) {
-    if (chFilter !== 'all' && c.pos !== chFilter) return;
+  KARAKTER.forEach(function (k) {
     var d = document.createElement('div');
     d.className = 'chcard';
-    d.setAttribute('data-pos', c.pos);
     L.appendChild(d);
-    if (c.nia) {
+    if (k.id === 'nia') {
       d.classList.add('nia');
       d.innerHTML =
         '<div class="ncs">&#9670;&#9670;&#9670;&#9670;</div>' +
@@ -27,30 +23,25 @@ function renderDaftarKarakter(L, anim) {
       d.addEventListener('click', function () {
         go(openNia);
       });
+      return;
     }
+    d.classList.add('baru');
+    d.innerHTML =
+      '<i class="ncp" style="background:' +
+      esc(k.warna) +
+      '">' +
+      esc(k.nama.charAt(0)) +
+      '</i><div class="ncn">' +
+      esc(k.nama) +
+      '</div><div class="nce">' +
+      (k.elemen ? esc(k.elemen) + ' &middot; ' + esc(k.peran) : 'Karakter sementara') +
+      '</div>';
+    d.addEventListener('click', function () {
+      toast('Detail ' + k.nama + ' segera hadir');
+    });
   });
   if (anim) L.classList.add('anim-in');
 }
-function paintChTabs() {
-  Array.prototype.forEach.call($('#chTabs').querySelectorAll('button'), function (b) {
-    b.classList.toggle('on', b.getAttribute('data-f') === chFilter);
-  });
-}
-function pasangDaftarKarakter() {
-  Array.prototype.forEach.call($('#chTabs').querySelectorAll('button'), function (b) {
-    b.addEventListener('click', function () {
-      var f = b.getAttribute('data-f');
-      if (f === chFilter) return;
-      chFilter = f;
-      paintChTabs();
-      $('#pgList').scrollTop = 0;
-      animasikanHalaman('u');
-      renderPage();
-    });
-  });
-  $('#chFlt').addEventListener('click', function () {
-    toast('Filter segera hadir');
-  });
-}
+function pasangDaftarKarakter() {}
 
 export { pasangDaftarKarakter, renderDaftarKarakter };

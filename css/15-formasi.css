@@ -533,10 +533,19 @@
   position: absolute;
   left: 506px;
   top: 18px;
+  bottom: 18px;
   width: 112px;
   display: flex;
   flex-direction: column;
   gap: 10px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.cpsl::-webkit-scrollbar {
+  display: none;
+}
+.cpsc {
+  flex: none;
 }
 .cpsc {
   width: 96px;

@@ -49,7 +49,7 @@ function renderRingkasan() {
         ? '<div class="ndh"><b>Nia</b><i>&#9670;&#9670;&#9670;&#9670;</i><div class="ndlv"><b>Lv. ' +
           Char.prog().level +
           '</b></div></div><div class="ndtl">Water Magician - &#128167; Water</div><div class="ndr"><div>&#9876; DPS</div><div>Middle</div></div>'
-        : '<div class="ndh"><b>' + Char.nama(id) + '</b></div><div class="ndtl">Karakter sementara</div>';
+        : '<div class="ndh"><b>' + Char.nama(id) + '</b></div><div class="ndtl">' + (Char.info(id).elemen ? Char.info(id).elemen + ' - ' + Char.info(id).peran : 'Karakter sementara') + '</div>';
   sb.innerHTML =
     kepala +
     '<div class="ndst">' +

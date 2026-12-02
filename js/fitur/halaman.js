@@ -226,7 +226,7 @@ function pasangHalaman() {
   pg = document.createElement('section');
   pg.id = 'pg';
   pg.innerHTML =
-    '<div class="pgsum" id="pgSum"></div><div class="pgseg" id="pgSeg"><button data-s="daily">Harian</button><button data-s="weekly">Mingguan</button></div><div class="chbar" id="chBar"><span class="chsp"></span><div class="chtabs" id="chTabs"><button data-f="all" class="on">Semua</button><button data-f="front">Front</button><button data-f="mid">Middle</button><button data-f="back">Back</button></div><button class="chflt" id="chFlt" aria-label="Filter"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg>Filter</button></div><div class="pglist" id="pgList"></div><div class="pgbot" id="pgBot"></div>';
+    '<div class="pgsum" id="pgSum"></div><div class="pgseg" id="pgSeg"><button data-s="daily">Harian</button><button data-s="weekly">Mingguan</button></div><div class="pglist" id="pgList"></div><div class="pgbot" id="pgBot"></div>';
   pg.insertBefore(pgBar, pg.firstChild);
   shopEl.parentNode.insertBefore(pg, $('#ov'));
   pg.insertAdjacentHTML(

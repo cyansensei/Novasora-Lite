@@ -1,12 +1,14 @@
 /** HUD gameplay (game/cyan.html): menampilkan tim dari formasi aktif di lobi.
-    Hanya membaca simpanan, tidak mengubahnya. Data tim juga dikirim ke game lewat event 'tim-siap'. */
+    Hanya membaca simpanan, tidak mengubahnya. Data tim dikirim ke game lewat event 'tim-siap'.
+    Dua tombol bulat di kanan = anggota yang sedang tidak dipakai; mengetuknya menukar karakter aktif ('tim-ganti'). */
 import { EQC_KEYS } from '../data/nia.js';
 import { $ } from '../inti/dom.js';
 import { muatSimpanan } from '../inti/simpanan.js';
 import { Char } from '../sistem/karakter.js';
 import { statKarakter } from '../sistem/statistik.js';
 
-var AKTIF = 1; /* karakter awal = piringan 2 */
+var aktif = 1; /* karakter awal = piringan 2 */
+var sisi = [0, 2]; /* piringan yang tampil di tombol kanan (atas, bawah) */
 
 /* karakter di piringan i beserta seluruh stat totalnya (kunci stat = EQC_KEYS); null = kosong */
 function anggota(i) {
@@ -29,25 +31,37 @@ function isiBar(el, nama, nilai) {
   el.setAttribute('aria-label', nama + ' ' + teks);
 }
 function tampilkan(tim) {
-  var k = tim[AKTIF];
+  var k = tim[aktif];
   $('#cname').textContent = k ? k.nama : 'Belum ada karakter';
   isiFoto($('#portrait'), k);
   isiBar($('#hpBar'), 'HP', k ? k.stat.HP : null);
   isiBar($('#mpBar'), 'MP', k ? k.stat.MP : null);
-  /* dua tombol bulat: anggota tim lain (piringan 1 dan 3); disembunyikan kalau kosong */
-  [
-    ['#side1', tim[0]],
-    ['#side2', tim[2]],
-  ].forEach(function (s) {
-    var b = $(s[0]),
-      a = s[1];
+  /* dua tombol bulat: anggota tim yang tidak aktif; disembunyikan kalau kosong */
+  ['#side1', '#side2'].forEach(function (s, n) {
+    var b = $(s),
+      a = tim[sisi[n]];
     b.hidden = !a;
     isiFoto(b, a);
-    if (a) b.setAttribute('aria-label', a.nama);
+    if (a) b.setAttribute('aria-label', 'Ganti ke ' + a.nama);
   });
+}
+function kirim(nama, tim) {
+  document.dispatchEvent(new CustomEvent(nama, { detail: { tim: tim, aktif: aktif } }));
 }
 
 muatSimpanan();
 var tim = [0, 1, 2].map(anggota);
 tampilkan(tim);
-document.dispatchEvent(new CustomEvent('tim-siap', { detail: { tim: tim, aktif: AKTIF } }));
+/* ketuk tombol kanan: karakter itu menjadi aktif, karakter yang tadi aktif menempati tombolnya */
+['#side1', '#side2'].forEach(function (s, n) {
+  $(s).addEventListener('click', function () {
+    var j = sisi[n];
+    if (!tim[j]) return;
+    sisi[n] = aktif;
+    aktif = j;
+    tampilkan(tim);
+    kirim('tim-ganti', tim);
+    this.blur();
+  });
+});
+kirim('tim-siap', tim);

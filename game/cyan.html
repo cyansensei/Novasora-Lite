@@ -941,9 +941,70 @@ html.pendek .pause .btn { padding: 7px 13px; }
   document.addEventListener('webkitfullscreenchange', syncSoon);
   syncState();
 
-  /* Data tim dari lobi (dikirim js/fitur/hud-gameplay.js). pemain.stat dipakai nanti untuk damage dan pertahanan. */
-  var pemain = null;
-  document.addEventListener('tim-siap', function (e) { pemain = e.detail.tim[e.detail.aktif]; });
+  /* Data tim dari lobi (dikirim js/fitur/hud-gameplay.js, lagi tiap kali karakter bertukar). pemain.stat dipakai nanti untuk damage dan pertahanan.
+     Karakter aktif = kapsul pemain; dua anggota lain berupa kapsul rekan yang mengikuti dan ikut menebas (hanya tampilan, belum ada damage). */
+  var pemain = null, rekan = [null, null, null], labelPemain = null;
+  function labelNama(nama) {
+    var c = document.createElement('canvas'); c.width = 256; c.height = 64;
+    var g = c.getContext('2d');
+    g.font = '700 34px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.lineWidth = 6; g.strokeStyle = 'rgba(0,0,0,0.65)'; g.fillStyle = '#fff';
+    g.strokeText(nama, 128, 32); g.fillText(nama, 128, 32);
+    var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthTest: false }));
+    sp.scale.set(1.6, 0.4, 1); sp.position.y = 2.05; sp.renderOrder = 6;
+    return sp;
+  }
+  function buangLabel(sp) { if (!sp) return; sp.parent.remove(sp); sp.material.map.dispose(); sp.material.dispose(); }
+  function buatRekan(k) {
+    var g = new THREE.Group();
+    var cap = new THREE.Mesh(capsule.geometry, new THREE.MeshLambertMaterial({ color: k.warna }));
+    cap.position.y = 0.85; cap.castShadow = true;
+    var hidung = new THREE.Mesh(nose.geometry, nose.material);
+    hidung.position.copy(nose.position);
+    var pedang = new THREE.Mesh(sword.geometry, sword.material);
+    var pivot = new THREE.Group(); pivot.position.y = 1.0; pivot.visible = false;
+    pedang.position.copy(sword.position); pivot.add(pedang);
+    g.add(cap); g.add(hidung); g.add(pivot);
+    var lb = labelNama(k.nama); g.add(lb);
+    scene.add(g);
+    return { g: g, cap: cap, pivot: pivot, label: lb, nama: k.nama, baru: true };
+  }
+  function terapkanTim(d) {
+    var a = d.tim[d.aktif];
+    pemain = a;
+    capsule.material.color.set(a ? a.warna : 0x2fbfd9);
+    buangLabel(labelPemain);
+    labelPemain = a ? labelNama(a.nama) : null;
+    if (labelPemain) player.add(labelPemain);
+    d.tim.forEach(function (k, i) {
+      var r = rekan[i];
+      if (!k) { if (r) r.g.visible = false; return; }
+      if (!r) r = rekan[i] = buatRekan(k);
+      if (r.nama !== k.nama) { buangLabel(r.label); r.label = labelNama(k.nama); r.g.add(r.label); r.nama = k.nama; }
+      r.cap.material.color.set(k.warna);
+      r.g.visible = i !== d.aktif;
+    });
+  }
+  document.addEventListener('tim-siap', function (e) { terapkanTim(e.detail); });
+  document.addEventListener('tim-ganti', function (e) { terapkanTim(e.detail); });
+  /* rekan berjalan di belakang kiri dan kanan pemain, ikut menebas saat pemain menebas */
+  var OFS_REKAN = [[-1.5, -1.8], [1.5, -1.8]];
+  function rekanStep(dt) {
+    var p = player.position, sy = Math.sin(yaw), cy = Math.cos(yaw), n = 0;
+    rekan.forEach(function (r) {
+      if (!r || !r.g.visible) return;
+      var o = OFS_REKAN[n++ % 2];
+      var tx = p.x + cy * o[0] + sy * o[1], tz = p.z - sy * o[0] + cy * o[1];
+      var q = r.g.position, dx = tx - q.x, dz = tz - q.z;
+      if (r.baru || dx * dx + dz * dz > 100) { q.set(tx, p.y, tz); r.baru = false; }
+      else { var k = 1 - Math.exp(-5 * dt); q.x += dx * k; q.z += dz * k; }
+      collide(q);
+      q.y += (groundAt(q.x, q.z, p.y + 0.1) - q.y) * (1 - Math.exp(-12 * dt));
+      r.g.rotation.y += angDiff(r.g.rotation.y, yaw) * (1 - Math.exp(-10 * dt));
+      r.pivot.visible = swordPivot.visible;
+      r.pivot.rotation.y = swordPivot.rotation.y;
+    });
+  }
 
   /* Aksi Cyan: serang, dash, lompat */
   var camBase = new THREE.Vector3(0, 0, START_Z), shake = 0; /* titik pusat kamera, mengikuti pemain */
@@ -1176,6 +1237,7 @@ html.pendek .pause .btn { padding: 7px 13px; }
     yaw += angDiff(yaw, targetYaw) * (1 - Math.exp(-14 * dt));
     player.rotation.y = yaw;
     actionStep(dt);
+    rekanStep(dt);
 
     placeholder.position.y = speed > 0.6 ? Math.abs(Math.sin(time * 12)) * 0.06 : 0;
 

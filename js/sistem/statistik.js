@@ -1,5 +1,4 @@
 /** Kurva stat dan stat total karakter. */
-import { CHDEF } from '../data/nia.js';
 import { CURVE_MAX_MUL, CURVE_POW, CURVE_STATS } from '../data/upgrade.js';
 import { eqcBonus } from './equipment.js';
 import { LV_MAX } from './exp.js';
@@ -18,13 +17,13 @@ function dua(v) {
   return Math.round(v * 100) / 100;
 }
 /* Satu-satunya hitungan stat total (halaman Char, Formation, dan gameplay).
-   i = urutan stat di EQC_KEYS. level hanya berlaku untuk Nia; kosong = level sekarang.
-   Nia: dasar sesuai level + Unique Weapon + equipment + Talent (MATK). Karakter lain: stat tetap + equipment. */
+   i = urutan stat di EQC_KEYS; level kosong = level sekarang karakter itu.
+   Semua karakter: dasar sesuai level (kurva dari data karakternya) + Unique Weapon + equipment.
+   Bonus stat Talent baru ada untuk Nia (MATK). */
 function statKarakter(id, i, level) {
-  var nia = id === 'nia',
-    dasar = nia ? ndStatLv(CHDEF.nia, i, level || Char.prog().level) : Char.info(id).stat[i],
-    bonus = eqcBonus(i, id);
-  if (nia) bonus += wBonus(i) + (i === 3 ? talMatk(dasar) : 0);
+  var dasar = ndStatLv(Char.data(id).def, i, level || Char.prog(id).level),
+    bonus = eqcBonus(i, id) + wBonus(i, id);
+  if (i === 3) bonus += talMatk(dasar, id);
   bonus = dua(bonus);
   return { bonus: bonus, total: dua(dasar + bonus) };
 }

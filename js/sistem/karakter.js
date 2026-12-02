@@ -5,7 +5,8 @@ import { DATA } from '../inti/simpanan.js';
 /* ===== Char: satu-satunya pintu ke data karakter (DATA.chars, DATA.prog, DATA.formSel) =====
      Fitur lain (Skill, Talent, Weapon, Equipment, halaman Char) hanya memakai fungsi di sini.
      DATA.player (akun pemain) bukan bagian dari Char dan tidak diubah.
-       Char.prog()        catatan progres Nia (level, EXP, ascension, skill, weapon); dibuat & dirapikan kalau belum ada
+       Char.prog(id)      catatan progres karakter id (level, EXP, ascension, skill, weapon); id kosong = 'nia'; dibuat & dirapikan kalau belum ada
+       Char.data(id)      data karakter id {def, sk, skBase, tl, pas, st} (format sama dengan nia.js); id kosong = 'nia'
        Char.semua()       daftar karakter koleksi {id, name, lv, color, weapon}
        Char.info(id)      karakter yang bisa dipasang di Formation {id, nama, warna, stat?}, atau null
        Char.nama(id)      nama karakter dari id (id tak dikenal dikembalikan apa adanya)
@@ -17,10 +18,10 @@ import { DATA } from '../inti/simpanan.js';
      Penyimpanan progres tetap lewat saveGame() di pemanggil. */
 
 var Char = {
-  prog: function () {
-    var p = DATA.prog.nia;
+  prog: function (id) {
+    var p = DATA.prog[id || 'nia'];
     if (!p)
-      p = DATA.prog.nia = {
+      p = DATA.prog[id || 'nia'] = {
         level: 1,
         currentExp: 0,
         ascensionStage: 0,
@@ -42,6 +43,10 @@ var Char = {
             : 1
         : 0;
     return p;
+  },
+  data: function (id) {
+    var k = Char.info(id || 'nia');
+    return k && k.data;
   },
   semua: function () {
     return DATA.chars || [];

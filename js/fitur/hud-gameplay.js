@@ -52,16 +52,26 @@ function kirim(nama, tim) {
 muatSimpanan();
 var tim = [0, 1, 2].map(anggota);
 tampilkan(tim);
-/* ketuk tombol kanan: karakter itu menjadi aktif, karakter yang tadi aktif menempati tombolnya */
+/* ketuk tombol kanan: karakter itu menjadi aktif, karakter yang tadi aktif menempati tombolnya.
+   Pakai pointerdown (seperti tombol skill) supaya tetap bisa dipakai sambil jari lain menahan joystick;
+   'click' di HP tidak muncul untuk jari kedua. 'click' tanpa ketukan (detail 0) = keyboard. */
+function tukar(n) {
+  var j = sisi[n];
+  if (!tim[j]) return;
+  sisi[n] = aktif;
+  aktif = j;
+  tampilkan(tim);
+  kirim('tim-ganti', tim);
+}
 ['#side1', '#side2'].forEach(function (s, n) {
-  $(s).addEventListener('click', function () {
-    var j = sisi[n];
-    if (!tim[j]) return;
-    sisi[n] = aktif;
-    aktif = j;
-    tampilkan(tim);
-    kirim('tim-ganti', tim);
-    this.blur();
+  var b = $(s);
+  b.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    tukar(n);
+  });
+  b.addEventListener('click', function (e) {
+    if (e.detail === 0) tukar(n);
   });
 });
 kirim('tim-siap', tim);

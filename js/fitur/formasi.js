@@ -53,7 +53,7 @@ function renderRingkasan() {
   sb.innerHTML =
     kepala +
     '<div class="ndst">' +
-    [0, 1, 3, 4, 6, 7, 2, 8]
+    [0, 1, 2, 3, 4, 5, 6, 7]
       .map(function (i) {
         var s = statKarakter(id, i);
         return (

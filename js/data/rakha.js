@@ -1,14 +1,17 @@
 /** Data karakter Rakha (Fighter, Fire): stat, skill, pasif, talent, dan growth. Format sama dengan nia.js. */
 var RAKHA_ST = [
   ['HP', 1000],
+  ['MP', 100],
   ['ATK', 120],
   ['DEF', 70],
-  ['MATK', 40],
-  ['MDEF', 60],
-  ['SPD', 100],
-  ['Crit Rate', '8%'],
   ['Crit DMG', '55%'],
-  ['MP', 100],
+  ['Crit Rate', '8%'],
+  ['SPD', 100],
+  ['MP Regen', 2],
+  ['Healing', '0%'],
+  ['Cooldown Reduction', '0%'],
+  ['HP Regen', 0],
+  ['Lifesteal', '0%'],
 ];
 var RAKHA_SK = [
   {
@@ -43,9 +46,9 @@ var RAKHA_SK_BASE = [
 var CHDEF = {
   rakha: {
     aff: 'FIR',
-    base: [1000, 120, 70, 40, 60, 100, 8, 55, 100],
-    unit: ['', '', '', '', '', '', '%', '%', ''],
-    growth: [100, 12, 7, 4, 6, 0.5, 0.1, 0.3, 0],
+    base: [1000, 100, 120, 70, 55, 8, 100, 2, 0, 0, 0, 0],
+    unit: ['', '', '', '', '%', '%', '', '', '%', '%', '', '%'],
+    growth: [100, 0, 12, 7, 0.3, 0.1, 0.5, 0, 0, 0, 0, 0],
   },
 };
 var RAKHA_PAS = {

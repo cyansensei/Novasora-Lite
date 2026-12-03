@@ -1,14 +1,17 @@
 /** Data karakter Vex (Assassin, Physical): stat, skill, pasif, talent, dan growth. Format sama dengan nia.js. */
 var VEX_ST = [
   ['HP', 700],
-  ['ATK', 150],
-  ['DEF', 35],
-  ['MATK', 40],
-  ['MDEF', 50],
-  ['SPD', 125],
-  ['Crit Rate', '15%'],
-  ['Crit DMG', '70%'],
   ['MP', 100],
+  ['ATK', 150],
+  ['DEF', 50],
+  ['Crit DMG', '70%'],
+  ['Crit Rate', '15%'],
+  ['SPD', 125],
+  ['MP Regen', 2],
+  ['Healing', '0%'],
+  ['Cooldown Reduction', '0%'],
+  ['HP Regen', 0],
+  ['Lifesteal', '0%'],
 ];
 var VEX_SK = [
   {
@@ -43,9 +46,9 @@ var VEX_SK_BASE = [
 var CHDEF = {
   vex: {
     aff: 'PHY',
-    base: [700, 150, 35, 40, 50, 125, 15, 70, 100],
-    unit: ['', '', '', '', '', '', '%', '%', ''],
-    growth: [70, 15, 3.5, 4, 5, 0.5, 0.1, 0.3, 0],
+    base: [700, 100, 150, 50, 70, 15, 125, 2, 0, 0, 0, 0],
+    unit: ['', '', '', '', '%', '%', '', '', '%', '%', '', '%'],
+    growth: [70, 0, 15, 5, 0.3, 0.1, 0.5, 0, 0, 0, 0, 0],
   },
 };
 var VEX_PAS = {

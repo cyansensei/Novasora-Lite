@@ -1,14 +1,17 @@
 /** Data karakter Lyra (Marksman, Wind): stat, skill, pasif, talent, dan growth. Format sama dengan nia.js. */
 var LYRA_ST = [
   ['HP', 750],
-  ['ATK', 140],
-  ['DEF', 40],
-  ['MATK', 40],
-  ['MDEF', 50],
-  ['SPD', 110],
-  ['Crit Rate', '12%'],
-  ['Crit DMG', '60%'],
   ['MP', 100],
+  ['ATK', 140],
+  ['DEF', 50],
+  ['Crit DMG', '60%'],
+  ['Crit Rate', '12%'],
+  ['SPD', 110],
+  ['MP Regen', 2],
+  ['Healing', '0%'],
+  ['Cooldown Reduction', '0%'],
+  ['HP Regen', 0],
+  ['Lifesteal', '0%'],
 ];
 var LYRA_SK = [
   {
@@ -43,9 +46,9 @@ var LYRA_SK_BASE = [
 var CHDEF = {
   lyra: {
     aff: 'WIN',
-    base: [750, 140, 40, 40, 50, 110, 12, 60, 100],
-    unit: ['', '', '', '', '', '', '%', '%', ''],
-    growth: [75, 14, 4, 4, 5, 0.5, 0.1, 0.3, 0],
+    base: [750, 100, 140, 50, 60, 12, 110, 2, 0, 0, 0, 0],
+    unit: ['', '', '', '', '%', '%', '', '', '%', '%', '', '%'],
+    growth: [75, 0, 14, 5, 0.3, 0.1, 0.5, 0, 0, 0, 0, 0],
   },
 };
 var LYRA_PAS = {

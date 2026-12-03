@@ -98,20 +98,20 @@ var UPC = {
     core: [4, 16, 64, 256],
   },
 };
-/* Kurva stat (aturan universal): HP, ATK, DEF, MATK, MDEF naik 12,5x di Lv.90 dengan kurva pangkat 1,3 (melonjak sedikit di level tinggi).
+/* Kurva stat (aturan universal): HP, ATK, DEF naik 12,5x di Lv.90 dengan kurva pangkat 1,3 (melonjak sedikit di level tinggi).
      Stat lain (SPD, Crit Rate, Crit DMG, MP) tetap linear. Rumus: dasar x (1 + (12,5 - 1) x ((Lv - 1) / (90 - 1)) ^ 1,3) */
 
 var CURVE_MAX_MUL = 12.5,
   CURVE_POW = 1.3,
-  CURVE_STATS = 5;
+  CURVE_STATS = [0, 2, 3]; /* indeks HP, ATK, DEF */
 /* tombol buka Star: Star dibuka terpisah dari level (boleh meski level masih rendah), berurutan */
-/* Bonus stat Unique Weapon (naik tiap level). i = indeks stat di NIA_ST: 0 HP, 3 MATK, 4 MDEF, 6 Crit Rate. Nilai = base + (Lv-1) x g */
+/* Bonus stat Unique Weapon (naik tiap level). i = indeks stat di NIA_ST: 0 HP, 2 ATK, 3 DEF, 5 Crit Rate. Nilai = base + (Lv-1) x g */
 
 var WP_BONUS = [
-  { i: 3, base: 10, g: 2 },
+  { i: 2, base: 10, g: 2 },
   { i: 0, base: 60, g: 8 },
-  { i: 4, base: 5, g: 0.8 },
-  { i: 6, base: 0.5, g: 0.1 },
+  { i: 3, base: 5, g: 0.8 },
+  { i: 5, base: 0.5, g: 0.1 },
 ];
 
 export { CURVE_MAX_MUL, CURVE_POW, CURVE_STATS, STAR_CAP, STAR_COST, UPC, WP_BONUS, W_MAX };

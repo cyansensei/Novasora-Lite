@@ -42,14 +42,14 @@ function skTxt(i, lv, pv, id) {
   if (id && id !== 'nia') return skTxtUmum(i, lv, pv, id);
   var n = pv && lv < Char.data().skBase[i].max ? lv + 1 : 0,
     D = pvn(skDmg(i, lv), n ? skDmg(i, n) : null, '%');
-  if (i === 0) return 'Pusaran air besar menghantam semua musuh. DMG ' + D + ' MATK dan +2 Aqua Mark. Butuh 100 MP.';
+  if (i === 0) return 'Pusaran air besar menghantam semua musuh. DMG ' + D + ' ATK dan +2 Aqua Mark. Butuh 100 MP.';
   var C = pvc(skCd(i, lv), n ? skCd(i, n) : null);
   if (i === 1)
-    return 'Menembakkan tombak air ke 3 musuh terdekat. DMG ' + D + ' MATK dan +1 Aqua Mark. Cooldown ' + C + '.';
+    return 'Menembakkan tombak air ke 3 musuh terdekat. DMG ' + D + ' ATK dan +1 Aqua Mark. Cooldown ' + C + '.';
   return (
     'Gelombang air mengenai semua musuh. DMG ' +
     D +
-    ' MATK, +1 Aqua Mark, Slow 20% selama 2 detik, dan knockback ringan. Cooldown ' +
+    ' ATK, +1 Aqua Mark, Slow 20% selama 2 detik, dan knockback ringan. Cooldown ' +
     C +
     '.'
   );
@@ -65,9 +65,9 @@ function paTxt(lv, pv, id) {
     ' damage Nia ke musuh itu selama 5 detik. Basic Attack tidak memberi Mark.'
   );
 }
-/* bonus persen Talent (Star 1 +5%, Star 2 +5% = total +10%) dihitung dari MATK dasar pada level saat ini (tanpa equipment & Unique Weapon) */
+/* bonus persen Talent (Star 1 +5%, Star 2 +5% = total +10%) dihitung dari ATK dasar pada level saat ini (tanpa equipment & Unique Weapon) */
 
-function talMatk(v0, id) {
+function talAtk(v0, id) {
   if (id && id !== 'nia') return 0; /* bonus stat Talent karakter lain belum ditentukan */
   return v0 * 0.05 * Math.min(Char.prog().uniqueWeaponStars, 2);
 }
@@ -75,7 +75,7 @@ function talTxt(i, id) {
   if (id && id !== 'nia') return Char.data(id).tl[i].t;
   if (i === 1)
     return (
-      'Batas Aqua Mark naik dari 5 menjadi 6 dan MATK +5%. Dengan 6 Mark, damage Nia hingga +' +
+      'Batas Aqua Mark naik dari 5 menjadi 6 dan ATK +5%. Dengan 6 Mark, damage Nia hingga +' +
       sk1(6 * paPct(Char.prog().passiveLevel)) +
       '% ke musuh itu.'
     );
@@ -86,4 +86,4 @@ function ndSkLv(i, id) {
   return Char.prog(id)[SK_KEY[i]];
 }
 
-export { SK_KEY, ndSkLv, paTxt, skTxt, talMatk, talTxt };
+export { SK_KEY, ndSkLv, paTxt, skTxt, talAtk, talTxt };

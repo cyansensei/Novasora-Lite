@@ -80,7 +80,14 @@ function ndIdentitas() {
   st[0].setAttribute('stop-color', nia ? idAwal.a : campurPutih(k.warna, 0.55));
   st[1].setAttribute('stop-color', nia ? idAwal.b : k.warna);
 }
+/* stat indeks 8 ke atas tersembunyi; tombol Detail menukar daftar yang tampil */
+function aturStatDetail(buka) {
+  $('#ndSt').classList.toggle('detail', buka);
+  $('#ndStMore').textContent = buka ? 'Kembali' : 'Detail';
+  $('#ndStMore').setAttribute('aria-pressed', String(buka));
+}
 function openNia(id) {
+  aturStatDetail(false);
   Char.setAktif(id || 'nia');
   ndIdentitas();
   updRes();
@@ -159,6 +166,9 @@ function ndRefresh() {
   });
 }
 function pasangDetail() {
+  $('#ndStMore').addEventListener('click', function () {
+    aturStatDetail(!$('#ndSt').classList.contains('detail'));
+  });
   $('#ndSt').innerHTML = Char.dataAktif().st.map(function (x) {
     return '<div><small>' + x[0] + '</small><b>' + x[1] + '</b></div>';
   }).join('');

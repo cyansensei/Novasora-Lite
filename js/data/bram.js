@@ -1,14 +1,17 @@
 /** Data karakter Bram (Tank, Earth): stat, skill, pasif, talent, dan growth. Format sama dengan nia.js. */
 var BRAM_ST = [
   ['HP', 1300],
+  ['MP', 100],
   ['ATK', 60],
   ['DEF', 100],
-  ['MATK', 30],
-  ['MDEF', 90],
-  ['SPD', 90],
-  ['Crit Rate', '5%'],
   ['Crit DMG', '50%'],
-  ['MP', 100],
+  ['Crit Rate', '5%'],
+  ['SPD', 90],
+  ['MP Regen', 2],
+  ['Healing', '0%'],
+  ['Cooldown Reduction', '0%'],
+  ['HP Regen', 0],
+  ['Lifesteal', '0%'],
 ];
 var BRAM_SK = [
   {
@@ -24,7 +27,7 @@ var BRAM_SK = [
   {
     k: '2',
     n: 'Granite Skin',
-    t: 'DEF dan MDEF +30% selama 5 detik. Cooldown 12 detik.',
+    t: 'DEF +30% selama 5 detik. Cooldown 12 detik.',
   },
 ];
 var BRAM_TL = [
@@ -43,9 +46,9 @@ var BRAM_SK_BASE = [
 var CHDEF = {
   bram: {
     aff: 'ERT',
-    base: [1300, 60, 100, 30, 90, 90, 5, 50, 100],
-    unit: ['', '', '', '', '', '', '%', '%', ''],
-    growth: [130, 6, 10, 3, 9, 0.5, 0.1, 0.3, 0],
+    base: [1300, 100, 60, 100, 50, 5, 90, 2, 0, 0, 0, 0],
+    unit: ['', '', '', '', '%', '%', '', '', '%', '%', '', '%'],
+    growth: [130, 0, 6, 10, 0.3, 0.1, 0.5, 0, 0, 0, 0, 0],
   },
 };
 var BRAM_PAS = {

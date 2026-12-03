@@ -788,21 +788,22 @@
   background: #bcd5e8;
 }
 
-/* stat tersembunyi dan tombol Detail */
-#ndSt:not(.detail) > div:nth-child(n + 9),
-#ndSt.detail > div:nth-child(-n + 8) { display: none; }
+/* stat tersembunyi dan tombol titik tiga di pojok kanan atas panel */
+#ndSt:not(.detail) > div:nth-child(n + 10),
+#ndSt.detail > div:nth-child(-n + 9) { display: none; }
 .ndstb {
   position: absolute;
-  right: 24px;
-  top: 244px; /* sel ke-9 pada kisi stat */
-  width: 190px;
-  height: 46px;
-  border: 1px solid #8fb2d9;
-  border-radius: 9px;
-  background: #fff;
+  right: 4px;
+  top: 4px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
   color: #2d5c8f;
-  font: inherit;
-  font-size: 14px;
-  font-weight: 800;
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1;
   cursor: pointer;
 }
+.ndstb[aria-pressed='true'] { background: #d3e6f4; }

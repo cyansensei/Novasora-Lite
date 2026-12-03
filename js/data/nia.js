@@ -9,6 +9,7 @@ var NIA_ST = [
   ['Crit DMG', '55%'],
   ['Crit Rate', '7%'],
   ['SPD', 105],
+  ['ATK SPD', 100],
   ['MP Regen', 2],
   ['Healing', '0%'],
   ['Cooldown Reduction', '0%'],
@@ -51,15 +52,15 @@ var SK_BASE = [
   { dmg: 140, cd: 10, max: 10 },
 ]; /* indeks sama dengan NIA_SK: 0 Ultimate, 1 Skill 1, 2 Skill 2 */
 var EQC_ID = 'nia',
-  EQC_KEYS = ['HP', 'MP', 'ATK', 'DEF', 'CRT_DMG', 'CRT_RATE', 'SPD', 'MP_REGEN', 'HEALING', 'CDR', 'HP_REGEN', 'LIFESTEAL'];
+  EQC_KEYS = ['HP', 'MP', 'ATK', 'DEF', 'CRT_DMG', 'CRT_RATE', 'SPD', 'ATK_SPD', 'MP_REGEN', 'HEALING', 'CDR', 'HP_REGEN', 'LIFESTEAL'];
 /* Growth Rate per stat (urutan sama dengan NIA_ST): null = belum diatur, stat tetap di nilai dasar. HP, ATK, dan DEF memakai kurva di ndStatLv, sisanya linear (dasar + (Lv - 1) x growth) */
 
 var CHDEF = {
   nia: {
     aff: 'WAT',
-    base: [850, 100, 160, 70, 55, 7, 105, 2, 0, 0, 0, 0],
-    unit: ['', '', '', '', '%', '%', '', '', '%', '%', '', '%'],
-    growth: [85, 0, 16, 7, 0.3, 0.1, 0.5, 0, 0, 0, 0, 0],
+    base: [850, 100, 160, 70, 55, 7, 105, 100, 2, 0, 0, 0, 0],
+    unit: ['', '', '', '', '%', '%', '', '', '', '%', '%', '', '%'],
+    growth: [85, 0, 16, 7, 0.3, 0.1, 0.5, 0, 0, 0, 0, 0, 0],
   },
 };
 var NIA_PAS = {

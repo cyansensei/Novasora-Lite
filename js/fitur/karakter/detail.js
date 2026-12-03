@@ -80,10 +80,10 @@ function ndIdentitas() {
   st[0].setAttribute('stop-color', nia ? idAwal.a : campurPutih(k.warna, 0.55));
   st[1].setAttribute('stop-color', nia ? idAwal.b : k.warna);
 }
-/* stat indeks 8 ke atas tersembunyi; tombol Detail menukar daftar yang tampil */
+/* stat indeks 9 ke atas tersembunyi; tombol Detail menukar daftar yang tampil */
 function aturStatDetail(buka) {
   $('#ndSt').classList.toggle('detail', buka);
-  $('#ndStMore').textContent = buka ? 'Kembali' : 'Detail';
+  $('#ndStMore').setAttribute('aria-label', buka ? 'Kembali ke stat utama' : 'Detail stat');
   $('#ndStMore').setAttribute('aria-pressed', String(buka));
 }
 function openNia(id) {

@@ -1,10 +1,10 @@
-// Pemeriksa kesalahan: npx eslint js
+// Pemeriksa kesalahan: npx eslint js game/js
 const browser =
-  'addEventListener cancelAnimationFrame clearTimeout console document getComputedStyle innerHeight innerWidth localStorage location matchMedia performance requestAnimationFrame screen setInterval setTimeout window Event CustomEvent Image';
+  'addEventListener cancelAnimationFrame clearTimeout console document getComputedStyle innerHeight innerWidth localStorage location matchMedia performance requestAnimationFrame screen setInterval setTimeout window Event CustomEvent Image navigator THREE';
 
 export default [
   {
-    files: ['js/**/*.js'],
+    files: ['js/**/*.js', 'game/js/**/*.js'],
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: 'module',

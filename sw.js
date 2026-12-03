@@ -1,5 +1,5 @@
 /* Service worker: jaringan dulu (selalu dapat versi terbaru), cache sebagai cadangan offline. */
-var CACHE = 'novasora-98a920c7e7';
+var CACHE = 'novasora-fda9486927';
 var FILES = [
   './',
   './index.html',
@@ -69,7 +69,19 @@ var FILES = [
   './css/24-gameplay.css',
   './game/css/gameplay.css',
   './game/cyan.html',
-  './game/js/cyan.js',
+  './game/js/aksi.js',
+  './game/js/dunia.js',
+  './game/js/fisika.js',
+  './game/js/input.js',
+  './game/js/inti.js',
+  './game/js/jeda.js',
+  './game/js/kamera.js',
+  './game/js/keadaan.js',
+  './game/js/layar.js',
+  './game/js/main.js',
+  './game/js/pemain.js',
+  './game/js/peta.js',
+  './game/js/tim.js',
   './js/data/awal.js',
   './js/data/bram.js',
   './js/data/equipment.js',

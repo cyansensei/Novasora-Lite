@@ -1,6 +1,8 @@
 /** Angka dasar dan nilai yang diubah oleh lebih dari satu modul gameplay. */
 
-var START_Z = 9; /* titik mulai pemain */
+import { DUNIA } from './data/dunia/index.js';
+
+var START_Z = DUNIA.mulaiZ;
 var SPEED = 5.2;
 var DASH_SPEED = 22;
 

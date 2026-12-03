@@ -34,6 +34,7 @@ game/
   cyan.html           kerangka HTML gameplay (HUD dan kanvas)
   css/gameplay.css    gaya gameplay
   js/                 logika gameplay (modul ES; THREE dari CDN)
+    data/dunia/       data tiap world (ukuran, rintangan, warna); world aktif dipilih di index.js
     main.js           titik masuk dan putaran frame
     inti.js, layar.js, keadaan.js     renderer, ukuran layar, nilai bersama
     dunia.js, pemain.js, tim.js       isi arena

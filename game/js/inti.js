@@ -1,6 +1,8 @@
 /** Renderer, scene, dan kamera 3D. THREE adalah global dari <script> CDN di cyan.html.
     Kalau THREE atau WebGL tidak ada: tampilkan pesan, lalu lempar error supaya modul lain tidak jalan. */
 
+import { DUNIA } from './data/dunia/index.js';
+
 var errBox = document.getElementById('err');
 var renderer, canvas = document.getElementById('c');
 /* induk = halaman lobi, kalau game dibuka di dalam bingkainya (js/fitur/gameplay.js) */
@@ -19,8 +21,8 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
 var scene = new THREE.Scene();
-scene.background = new THREE.Color(0xc4809a);
-scene.fog = new THREE.Fog(0xc4809a, 45, 170); /* jarak pandang diperluas */
+scene.background = new THREE.Color(DUNIA.kabut.warna);
+scene.fog = new THREE.Fog(DUNIA.kabut.warna, DUNIA.kabut.dekat, DUNIA.kabut.jauh);
 
 var camera = new THREE.PerspectiveCamera(45, 1, 0.1, 450);
 

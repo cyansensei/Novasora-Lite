@@ -7,7 +7,7 @@ import { ikutiPemain } from './kamera.js';
 import './jeda.js';
 import { tabrakTim } from './tim.js';
 import { actionStep, vertStep } from './aksi.js';
-import { musuhStep, tabrakMusuh } from './musuh.js';
+import { musuhStep, tabrakMusuh } from './turret.js';
 import { drawMap } from './peta.js';
 import { angDiff, collide } from './fisika.js';
 import { atk, dash, DASH_SPEED, SPEED, status, vel } from './keadaan.js';

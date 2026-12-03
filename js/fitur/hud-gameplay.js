@@ -18,29 +18,38 @@ function anggota(i) {
   EQC_KEYS.forEach(function (k, n) {
     stat[k] = statKarakter(id, n).total;
   });
-  return { id: id, nama: Char.nama(id), warna: Char.info(id).warna, stat: stat };
+  var p = Char.prog(id),
+    level = { ultimate: p.ultimateLevel, skill1: p.skill1Level, skill2: p.skill2Level, pasif: p.passiveLevel };
+  return { id: id, nama: Char.nama(id), warna: Char.info(id).warna, stat: stat, level: level };
 }
 function isiFoto(el, k) {
   el.textContent = k ? k.nama.charAt(0) : '';
   el.style.background = k ? k.warna : '';
 }
-function isiBar(el, nama, nilai) {
-  var teks = nilai === null ? '-' : nilai + '/' + nilai;
+function isiBar(el, nama, nilai, maks) {
+  var teks = nilai === null ? '-' : Math.round(nilai) + '/' + Math.round(maks);
   el.querySelector('b').textContent = teks;
-  el.querySelector('i').style.width = nilai === null ? '0' : '100%';
+  el.querySelector('i').style.width = nilai === null || !maks ? '0' : (nilai / maks) * 100 + '%';
   el.setAttribute('aria-label', nama + ' ' + teks);
+}
+var keadaan = []; /* HP/MP terkini per piringan, dikirim game lewat 'status-tim' */
+function tumbang(i) {
+  return !!keadaan[i] && keadaan[i].hp <= 0;
 }
 function tampilkan(tim) {
   var k = tim[aktif];
   $('#cname').textContent = k ? k.nama : 'Belum ada karakter';
   isiFoto($('#portrait'), k);
-  isiBar($('#hpBar'), 'HP', k ? k.stat.HP : null);
-  isiBar($('#mpBar'), 'MP', k ? k.stat.MP : null);
+  var s = keadaan[aktif];
+  isiBar($('#hpBar'), 'HP', k ? (s ? s.hp : k.stat.HP) : null, k ? (s ? s.hpMax : k.stat.HP) : 0);
+  isiBar($('#mpBar'), 'MP', k ? (s ? s.mp : k.stat.MP) : null, k ? (s ? s.mpMax : k.stat.MP) : 0);
   /* dua tombol bulat: anggota tim yang tidak aktif; disembunyikan kalau kosong */
   ['#side1', '#side2'].forEach(function (s, n) {
     var b = $(s),
       a = tim[sisi[n]];
     b.hidden = !a;
+    b.disabled = tumbang(sisi[n]);
+    b.style.opacity = b.disabled ? '0.35' : '';
     isiFoto(b, a);
     if (a) b.setAttribute('aria-label', 'Ganti ke ' + a.nama);
   });
@@ -57,7 +66,7 @@ tampilkan(tim);
    'click' di HP tidak muncul untuk jari kedua. 'click' tanpa ketukan (detail 0) = keyboard. */
 function tukar(n) {
   var j = sisi[n];
-  if (!tim[j]) return;
+  if (!tim[j] || tumbang(j)) return;
   sisi[n] = aktif;
   aktif = j;
   tampilkan(tim);
@@ -73,5 +82,13 @@ function tukar(n) {
   b.addEventListener('click', function (e) {
     if (e.detail === 0) tukar(n);
   });
+});
+document.addEventListener('status-tim', function (e) {
+  keadaan = e.detail;
+  tampilkan(tim);
+});
+/* karakter aktif tumbang: pindah ke anggota yang masih hidup */
+document.addEventListener('tim-tumbang', function (e) {
+  tukar(sisi.indexOf(e.detail));
 });
 kirim('tim-siap', tim);

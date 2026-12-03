@@ -4,12 +4,13 @@ import { groundAt } from './fisika.js';
 import { scene } from './inti.js';
 import { readInput } from './input.js';
 import { atk, dash, status, vel } from './keadaan.js';
-import { seranganKena } from './musuh.js';
+import { seranganKena } from './turret.js';
+import { EMAX, isiUlang } from './status-karakter.js';
+import { statusAktif } from './tim.js';
 import { arc, arcMat, capsule, player, swordPivot } from './pemain.js';
 
 var atkBtn = document.getElementById('atkBtn'), blkBtn = document.getElementById('blkBtn');
 var DASH_DUR = 0.16, DASH_CD = 0.5;
-var EMAX = 5, EREGEN = 0.5, energy = EMAX, elocked = false;
 var JUMP_V = 8.5, GRAV = 22;
 var effects = [];
 
@@ -33,19 +34,24 @@ function addGhost(x, z, ry) {
   scene.add(m);
   effects.push({ mesh: m, life: 0.45, max: 0.45, op: 0.6, kind: 'ghost' });
 }
+/* tombol Dash selalu menampilkan energi dan jeda milik karakter aktif */
 function setEnergy() {
-  blkBtn.style.setProperty('--e', Math.max(0, Math.min(1, energy / EMAX)));
-  blkBtn.classList.toggle('empty', elocked);
+  var s = statusAktif();
+  blkBtn.style.setProperty('--e', Math.max(0, Math.min(1, s.energy / EMAX)));
+  blkBtn.style.setProperty('--cd', s.dashCd / DASH_CD);
+  blkBtn.classList.toggle('empty', s.elocked);
 }
 function doDash() {
-  if (status.paused || !status.started || dash.cd > 0 || dash.t > 0 || elocked || energy < 1) return;
+  var s = statusAktif();
+  if (status.paused || !status.started || s.dashCd > 0 || dash.t > 0 || s.elocked || s.energy < 1) return;
   var inp = readInput(), dx, dz;
   if (inp.m > 0.2) { dx = Math.cos(status.camYaw) * inp.x - Math.sin(status.camYaw) * inp.y; dz = -Math.sin(status.camYaw) * inp.x - Math.cos(status.camYaw) * inp.y; var n = Math.sqrt(dx * dx + dz * dz) || 1; dx /= n; dz /= n; }
   else { dx = Math.sin(status.yaw); dz = Math.cos(status.yaw); }
-  energy -= 1;
-  if (energy < 1) elocked = true;
+  s.energy -= 1;
+  if (s.energy < 1) s.elocked = true;
+  s.dashCd = DASH_CD;
   setEnergy();
-  dash.t = DASH_DUR; dash.cd = DASH_CD; dash.dx = dx; dash.dz = dz; dash.trail = 0;
+  dash.t = DASH_DUR; dash.dx = dx; dash.dz = dz; dash.trail = 0;
   status.yaw = status.targetYaw = Math.atan2(dx, dz);
   atk.t = 0; atk.win = 0; swordPivot.visible = false; arcMat.opacity = 0;
   status.shake = Math.max(status.shake, 0.08);
@@ -66,16 +72,12 @@ function doJump() {
 }
 
 function actionStep(dt) {
-  if (dash.cd > 0) { dash.cd = Math.max(0, dash.cd - dt); blkBtn.style.setProperty('--cd', dash.cd / DASH_CD); }
+  isiUlang(dt);
+  setEnergy();
   if (dash.t > 0) {
     dash.t -= dt; dash.trail -= dt;
     if (dash.trail <= 0) { addGhost(player.position.x, player.position.z, status.yaw); dash.trail = 0.04; }
     if (dash.t <= 0) { vel.x *= 0.3; vel.z *= 0.3; }
-  }
-  if (energy < EMAX) {
-    energy = Math.min(EMAX, energy + EREGEN * dt);
-    if (elocked && energy >= EMAX) elocked = false;
-    setEnergy();
   }
   if (atk.t > 0) {
     atk.t -= dt;

@@ -1,5 +1,5 @@
 /* Service worker: jaringan dulu (selalu dapat versi terbaru), cache sebagai cadangan offline. */
-var CACHE = 'novasora-8e4203123d';
+var CACHE = 'novasora-98a920c7e7';
 var FILES = [
   './',
   './index.html',
@@ -67,7 +67,9 @@ var FILES = [
   './css/22-skill-karakter.css',
   './css/23-formasi-equipment.css',
   './css/24-gameplay.css',
+  './game/css/gameplay.css',
   './game/cyan.html',
+  './game/js/cyan.js',
   './js/data/awal.js',
   './js/data/bram.js',
   './js/data/equipment.js',

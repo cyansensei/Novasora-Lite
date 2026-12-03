@@ -30,6 +30,10 @@ js/
   ui/                 bagian tampilan yang dipakai bersama: popup, toast, konfirmasi
   inti/               fondasi: simpanan, ukuran layar, transisi, tanggal
   efek/               efek ketuk, geser daftar, layar penuh
+game/
+  cyan.html           kerangka HTML gameplay (HUD dan kanvas)
+  css/gameplay.css    gaya gameplay
+  js/cyan.js          logika gameplay (satu skrip biasa, belum modul; memakai THREE dari CDN)
 assets/
   icons/              ikon aplikasi
   img/
@@ -99,6 +103,7 @@ Dua perintah terakhir butuh Node.js.
 ## Utang yang masih ada
 
 - Detail karakter masih khusus untuk Nia (`js/data/nia.js`, `CHDEF.nia`, ID `nd...`). Sebelum menambah karakter kedua, bagian ini perlu dibuat umum.
+- `game/js/cyan.js` masih satu skrip besar (sekitar 1.000 baris) dalam satu cakupan. Belum dipecah per sistem (dunia, kamera, input, gerak, tim, aksi, peta) karena variabelnya saling dipakai.
 - `index.html` masih memuat semua layar dalam satu file.
 - Beberapa file CSS menimpa gaya dari file sebelumnya (`...-lembut`, `...-lanjutan`, `16-layar-adaptif`), jadi urutannya tidak boleh diubah.
 - Nama variabel lama masih banyak yang singkat (`pg`, `nd`, `iv`).

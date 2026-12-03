@@ -1,5 +1,5 @@
 /** Katalog item inventory. */
-/* ===== KATALOG ITEM (rancangan Story 2): hanya Water + Universal; Affinity lain menyusul ===== */
+/* ===== KATALOG ITEM (rancangan Story 2): Water + Universal di IV_FAMS; elemen lain di IV_ELEMEN ===== */
 
 var ENH_STONE_EXP = [10, 40, 160, 640];
 var IV_V = [1, 4, 16, 64, 256],
@@ -187,6 +187,88 @@ var IV_FAMS = [
     },
   },
 ];
+/* Elemen selain Water: keluarga item sama persis dengan Water, hanya beda nama dan elemen.
+   Urutan names mengikuti 6 keluarga Water: SKART, ULTART, PASART, SKMAN, ULTMAN, PASCORE.
+   Ditaruh di akhir IV_FAMS supaya stok awal item lama (dihitung dari urutan keluarga) tidak berubah. */
+var IV_ELEMEN = [
+  {
+    pre: 'FIR',
+    aff: 'Fire',
+    names: [
+      ['Ember Fragment', 'Flame Shard', 'Blaze Crystal', 'Inferno Essence', 'Sunheart Relic'],
+      ['Flare Fragment', 'Eruption Shard', 'Magma Pearl', 'Phoenix Feather', 'Primordial Flame Core'],
+      ['Spark Rune', 'Ember Rune', 'Flame Sigil', 'Inferno Sigil', 'Eternal Flame Relic'],
+      ['Kindle Notes', 'Flame Manual', 'Blaze Technique Manual', 'Inferno Codex', 'Solar Grimoire'],
+      ['Flare Invocation', 'Blaze Invocation', 'Eruption Scripture', 'Inferno Codex of Ruin', 'Sovereign Flame Grimoire'],
+      ['Ash Core', 'Ember Core', 'Blaze Core', 'Magma Core', 'Solar Heart'],
+    ],
+  },
+  {
+    pre: 'WIN',
+    aff: 'Wind',
+    names: [
+      ['Breeze Fragment', 'Gust Shard', 'Gale Crystal', 'Tempest Essence', 'Skyheart Relic'],
+      ['Draft Fragment', 'Cyclone Shard', 'Vortex Pearl', 'Roc Plume', 'Primordial Gale Core'],
+      ['Zephyr Rune', 'Breeze Rune', 'Gale Sigil', 'Tempest Sigil', 'Eternal Sky Relic'],
+      ['Breeze Notes', 'Gale Manual', 'Cyclone Technique Manual', 'Tempest Codex', 'Skyward Grimoire'],
+      ['Gust Invocation', 'Gale Invocation', 'Cyclone Scripture', 'Tempest Codex of Ruin', 'Sovereign Sky Grimoire'],
+      ['Air Core', 'Breeze Core', 'Gale Core', 'Tempest Core', 'Sky Heart'],
+    ],
+  },
+  {
+    pre: 'ERT',
+    aff: 'Earth',
+    names: [
+      ['Pebble Fragment', 'Stone Shard', 'Granite Crystal', 'Bedrock Essence', 'Worldheart Relic'],
+      ['Quake Fragment', 'Rockslide Shard', 'Mountain Pearl', 'Behemoth Horn', 'Primordial Earth Core'],
+      ['Sand Rune', 'Stone Rune', 'Granite Sigil', 'Bedrock Sigil', 'Eternal Mountain Relic'],
+      ['Soil Notes', 'Stone Manual', 'Granite Technique Manual', 'Bedrock Codex', 'Terran Grimoire'],
+      ['Tremor Invocation', 'Quake Invocation', 'Mountain Scripture', 'Bedrock Codex of Ruin', 'Sovereign Earth Grimoire'],
+      ['Dust Core', 'Stone Core', 'Granite Core', 'Bedrock Core', 'Mountain Heart'],
+    ],
+  },
+  {
+    pre: 'LGT',
+    aff: 'Light',
+    names: [
+      ['Glimmer Fragment', 'Ray Shard', 'Prism Crystal', 'Radiant Essence', 'Dawnheart Relic'],
+      ['Halo Fragment', 'Nova Shard', 'Solstice Pearl', 'Seraph Feather', 'Primordial Light Core'],
+      ['Gleam Rune', 'Ray Rune', 'Halo Sigil', 'Radiant Sigil', 'Eternal Dawn Relic'],
+      ['Glimmer Notes', 'Radiance Manual', 'Halo Technique Manual', 'Radiant Codex', 'Celestial Grimoire'],
+      ['Gleam Invocation', 'Dawn Invocation', 'Halo Scripture', 'Radiant Codex of Ruin', 'Sovereign Dawn Grimoire'],
+      ['Glow Core', 'Ray Core', 'Halo Core', 'Radiant Core', 'Dawn Heart'],
+    ],
+  },
+  {
+    pre: 'PHY',
+    aff: 'Physical',
+    names: [
+      ['Iron Fragment', 'Steel Shard', 'Tempered Crystal', 'Warforged Essence', 'Titanheart Relic'],
+      ['Might Fragment', 'Impact Shard', 'Colossus Pearl', 'Warlord Emblem', 'Primordial Force Core'],
+      ['Grit Rune', 'Iron Rune', 'Steel Sigil', 'Warforged Sigil', 'Eternal Valor Relic'],
+      ['Drill Notes', 'Combat Manual', 'Weapon Technique Manual', 'Warmaster Codex', 'Titan Grimoire'],
+      ['Impact Invocation', 'Valor Invocation', 'Colossus Scripture', 'Warmaster Codex of Ruin', 'Sovereign Force Grimoire'],
+      ['Iron Core', 'Steel Core', 'Tempered Core', 'Warforged Core', 'Titan Heart'],
+    ],
+  },
+];
+var IV_WATER = IV_FAMS.filter(function (f) {
+  return f.pre === 'WAT';
+});
+IV_ELEMEN.forEach(function (el) {
+  IV_WATER.forEach(function (w, i) {
+    IV_FAMS.push(
+      Object.assign({}, w, {
+        pre: el.pre,
+        aff: el.aff,
+        names: el.names[i],
+        d: function (g) {
+          return w.d(g).replace('Water', el.aff);
+        },
+      }),
+    );
+  });
+});
 var IV_ITEMS = [];
 IV_FAMS.forEach(function (f, fi) {
   f.names.forEach(function (n, gi) {

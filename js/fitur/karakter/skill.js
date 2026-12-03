@@ -35,7 +35,7 @@ function ndSkill(i, btn) {
   pop.style.top = top + 'px';
   pop.style.setProperty('--ax', cx - left - 8 + 'px');
 }
-/* bahan upgrade Skill/Pasif dibedakan per elemen (awalan item); baru elemen Water yang punya item */
+/* bahan upgrade Skill/Pasif dibedakan per elemen (awalan item) */
 function bahanAda() {
   if (IV_MAP[Char.dataAktif().def.aff + '_SKART_01']) return true;
   toast('Bahan upgrade elemen ' + Char.info(Char.aktif()).elemen + ' belum tersedia');

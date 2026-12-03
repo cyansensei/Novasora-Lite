@@ -19,7 +19,7 @@ var KARAKTER = [
     id: 'vex',
     nama: 'Vex',
     warna: '#5b4a8a',
-    elemen: 'Dark',
+    elemen: 'Physical',
     peran: 'Assassin',
     stat: VEX_CHDEF.vex.base,
     data: { def: VEX_CHDEF.vex, sk: VEX_SK, skBase: VEX_SK_BASE, tl: VEX_TL, pas: VEX_PAS, st: VEX_ST },

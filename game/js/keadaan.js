@@ -21,7 +21,7 @@ var status = {
 };
 var vel = new THREE.Vector3();
 
-var atk = { t: 0, total: 0.32, combo: 0, win: 0, buf: false, held: false };
+var atk = { t: 0, total: 0.32, combo: 0, win: 0, buf: false, held: false, kena: false };
 var dash = { t: 0, cd: 0, dx: 0, dz: 0, trail: 0 };
 
 export { atk, dash, DASH_SPEED, SPEED, START_Z, status, vel };

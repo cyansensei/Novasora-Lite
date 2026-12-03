@@ -40,6 +40,7 @@ game/
     dunia.js, pemain.js, tim.js       isi arena
     input.js, kamera.js, jeda.js      kendali, kamera, menu jeda
     aksi.js, fisika.js, peta.js       serang/dash/lompat, tabrakan, peta
+    musuh.js                          musuh dummy: HP, damage dari serangan dasar, muncul lagi
 assets/
   icons/              ikon aplikasi
   img/

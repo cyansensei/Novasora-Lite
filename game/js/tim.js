@@ -87,4 +87,7 @@ function tabrakTim(p) {
   }
 }
 
-export { tabrakTim };
+/* stat total karakter yang sedang dikendalikan (kunci = EQC_KEYS), atau null */
+function statAktif() { return pemain ? pemain.stat : null; }
+
+export { statAktif, tabrakTim };

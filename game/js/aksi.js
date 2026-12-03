@@ -4,6 +4,7 @@ import { groundAt } from './fisika.js';
 import { scene } from './inti.js';
 import { readInput } from './input.js';
 import { atk, dash, status, vel } from './keadaan.js';
+import { seranganKena } from './musuh.js';
 import { arc, arcMat, capsule, player, swordPivot } from './pemain.js';
 
 var atkBtn = document.getElementById('atkBtn'), blkBtn = document.getElementById('blkBtn');
@@ -14,7 +15,7 @@ var effects = [];
 
 function startAttack() {
   atk.combo = atk.win > 0 ? (atk.combo % 3) + 1 : 1;
-  atk.win = 0; atk.buf = false;
+  atk.win = 0; atk.buf = false; atk.kena = false;
   atk.total = atk.t = atk.combo === 3 ? 0.45 : 0.32;
   vel.x += Math.sin(status.yaw) * 5; vel.z += Math.cos(status.yaw) * 5;
   swordPivot.visible = true;
@@ -81,6 +82,7 @@ function actionStep(dt) {
     var pr = Math.min(1, 1 - Math.max(0, atk.t) / atk.total);
     var a0 = atk.combo % 2 ? -1.3 : 1.3;
     swordPivot.rotation.y = a0 * (1 - 2 * pr);
+    if (!atk.kena && pr >= 0.3) { atk.kena = true; seranganKena(atk.combo); }
     arcMat.opacity = pr > 0.25 ? 0.65 * Math.max(0, 1 - (pr - 0.25) / 0.75) : 0;
     if (atk.t <= 0) {
       swordPivot.visible = false; arcMat.opacity = 0; atk.win = 0.5;

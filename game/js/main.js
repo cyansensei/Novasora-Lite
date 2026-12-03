@@ -7,6 +7,7 @@ import { ikutiPemain } from './kamera.js';
 import './jeda.js';
 import { tabrakTim } from './tim.js';
 import { actionStep, vertStep } from './aksi.js';
+import { musuhStep, tabrakMusuh } from './musuh.js';
 import { drawMap } from './peta.js';
 import { angDiff, collide } from './fisika.js';
 import { atk, dash, DASH_SPEED, SPEED, status, vel } from './keadaan.js';
@@ -32,6 +33,7 @@ function tick() {
   player.position.z += vel.z * dt;
   collide(player.position);
   tabrakTim(player.position);
+  tabrakMusuh(player.position);
   collide(player.position);
   vertStep(dt);
   xray.visible = (player.position.x * player.position.x + player.position.z * player.position.z) < 64;
@@ -41,6 +43,7 @@ function tick() {
   status.yaw += angDiff(status.yaw, status.targetYaw) * (1 - Math.exp(-14 * dt));
   player.rotation.y = status.yaw;
   actionStep(dt);
+  musuhStep(dt);
 
   placeholder.position.y = speed > 0.6 ? Math.abs(Math.sin(time * 12)) * 0.06 : 0;
   ikutiPemain(dt, inp, keys);

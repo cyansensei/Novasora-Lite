@@ -135,7 +135,7 @@ Supaya perubahan berikutnya tidak bentrok atau berantakan:
 
 ## Utang yang masih ada
 
-- Pustaka THREE diambil dari CDN dan tidak ikut disimpan `sw.js`.
+- Pustaka THREE diambil dari CDN. `sw.js` menyimpannya untuk offline; kalau versinya diganti di `game/cyan.html`, ganti juga `THREE_URL` di `sw.js`.
 - `index.html` masih memuat semua layar dalam satu file.
 - Beberapa file CSS menimpa gaya dari file sebelumnya (`...-lembut`, `...-lanjutan`, `16-layar-adaptif`), jadi urutannya tidak boleh diubah.
 - Nama variabel lama masih banyak yang singkat (`pg`, `nd`, `iv`).

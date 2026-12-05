@@ -148,12 +148,17 @@ var FILES = [
   './js/ui/toast.js',
   './manifest.json',
 ];
+/* Pustaka dari CDN. Samakan dengan <script> di game/cyan.html. */
+var THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js';
 self.addEventListener('install', function (e) {
   e.waitUntil(
     caches
       .open(CACHE)
       .then(function (c) {
-        return c.addAll(FILES);
+        return c.addAll(FILES).then(function () {
+          /* CDN gagal tidak boleh membatalkan instal */
+          return c.add(THREE_URL).catch(function () {});
+        });
       })
       .then(function () {
         return self.skipWaiting();
@@ -180,20 +185,43 @@ self.addEventListener('activate', function (e) {
       }),
   );
 });
+function simpan(kunci, r) {
+  if (r.ok) {
+    var cp = r.clone();
+    caches.open(CACHE).then(function (c) {
+      c.put(kunci, cp);
+    });
+  }
+  return r;
+}
 self.addEventListener('fetch', function (e) {
-  if (e.request.method !== 'GET' || e.request.url.indexOf(self.location.origin) !== 0) return;
+  if (e.request.method !== 'GET') return;
+  /* THREE: versinya tetap, jadi ambil dari cache dulu */
+  if (e.request.url === THREE_URL) {
+    e.respondWith(
+      caches.match(THREE_URL, { ignoreVary: true }).then(function (m) {
+        return (
+          m ||
+          fetch(THREE_URL).then(function (r) {
+            return simpan(THREE_URL, r);
+          })
+        );
+      }),
+    );
+    return;
+  }
+  if (e.request.url.indexOf(self.location.origin) !== 0) return;
   e.respondWith(
     fetch(e.request)
       .then(function (r) {
-        var cp = r.clone();
-        caches.open(CACHE).then(function (c) {
-          c.put(e.request, cp);
-        });
-        return r;
+        return simpan(e.request, r);
       })
       .catch(function () {
-        return caches.match(e.request).then(function (m) {
-          return m || caches.match('./index.html');
+        var halaman = e.request.mode === 'navigate';
+        return caches.match(e.request, { ignoreSearch: halaman }).then(function (m) {
+          if (m) return m;
+          /* index.html hanya pengganti untuk halaman, bukan gambar atau skrip */
+          return halaman ? caches.match('./index.html') : Response.error();
         });
       }),
   );

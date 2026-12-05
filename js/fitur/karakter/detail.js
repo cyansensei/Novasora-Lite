@@ -116,8 +116,8 @@ function ndRefresh() {
   $('#ndSt').innerHTML = Char.dataAktif().st.map(function (x, i) {
     var st = statKarakter(Char.aktif(), i, p.level),
       b = st.bonus,
-      tot = st.total,
-      nx = statKarakter(Char.aktif(), i, pl).total;
+      tot = st.dasar,
+      nx = statKarakter(Char.aktif(), i, pl).dasar;
     return (
       '<div><small>' +
       x[0] +

@@ -60,7 +60,7 @@ function renderRingkasan() {
           '<div><small>' +
           NIA_ST[i][0] +
           '</small><b>' +
-          s.total +
+          s.dasar +
           unit[i] +
           (s.bonus ? '<em>+' + s.bonus + unit[i] + '</em>' : '') +
           '</b></div>'

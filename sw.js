@@ -1,5 +1,5 @@
 /* Service worker: jaringan dulu (selalu dapat versi terbaru), cache sebagai cadangan offline. */
-var CACHE = 'novasora-2c5a7c9050';
+var CACHE = 'novasora-7fac69ae69';
 var FILES = [
   './',
   './index.html',
@@ -98,6 +98,7 @@ var FILES = [
   './js/data/selene.js',
   './js/data/shop.js',
   './js/data/surat.js',
+  './js/data/talent-stat.js',
   './js/data/upgrade.js',
   './js/data/vex.js',
   './js/efek/geser.js',

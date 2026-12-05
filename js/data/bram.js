@@ -1,60 +1,47 @@
-/** Data karakter Bram (Tank, Earth): stat, skill, pasif, talent, dan growth. Format sama dengan nia.js. */
+/** Data karakter Garrick (id lama: bram) (Tank, Earth): stat, skill, pasif, talent, dan growth. Format sama dengan nia.js. */
 var BRAM_ST = [
-  ['HP', 1300],
-  ['MP', 100],
-  ['ATK', 60],
-  ['DEF', 100],
-  ['Crit DMG', '50%'],
-  ['Crit Rate', '5%'],
-  ['SPD', 90],
-  ['ATK SPD', 100],
-  ['MP Regen', 2],
-  ['Healing', '0%'],
-  ['Cooldown Reduction', '0%'],
-  ['HP Regen', 0],
-  ['Lifesteal', '0%'],
+  ["HP", 1300],
+  ["MP", 70],
+  ["ATK", 60],
+  ["DEF", 100],
+  ["Crit DMG", "50%"],
+  ["Crit Rate", "5%"],
+  ["SPD", 90],
+  ["ATK SPD", 90],
+  ["MP Regen", 2],
+  ["Healing", 10],
+  ["Cooldown Reduction", "0%"],
+  ["HP Regen", 2],
+  ["Lifesteal", "0%"],
 ];
 var BRAM_SK = [
-  {
-    k: 'U',
-    n: 'Mountain\'s Bastion',
-    t: 'Semua musuh terprovokasi 4 detik. Bram mendapat perisai 250% DEF dan memberi DMG 200% DEF ke semua musuh. Butuh 100 MP.',
-  },
-  {
-    k: '1',
-    n: 'Stone Slam',
-    t: 'Membanting tanah di depan. DMG 150% DEF dan provokasi 2 detik. Cooldown 6 detik.',
-  },
-  {
-    k: '2',
-    n: 'Granite Skin',
-    t: 'DEF +30% selama 5 detik. Cooldown 12 detik.',
-  },
+  { k: "U", n: "Guardian's Call", t: "Taunt pada musuh di sekitar dan DEF +{b60}% selama {r6} detik.", mp: 0, en: 0 },
+  { k: "1", n: "Earth Charge", t: "Berlari mendorong musuh di depan dengan damage {d600}% ATK.", mp: 10, en: 9 },
+  { k: "2", n: "Stone Barrier", t: "Memunculkan perisai setara {b25}% HP yang memblokir seluruh serangan ke perisai selama {r7} detik.", mp: 15, en: 17 },
 ];
 var BRAM_TL = [
-  { n: 'Earth Affinity', t: 'Earth DMG Bonus +8% dan DEF +5%.' },
-  { n: 'Unbreakable', t: 'Pengalihan Aegis Link naik dari 20% menjadi 30% dan HP +8%.' },
-  { n: 'Titan\'s Will', t: 'HP tidak bisa turun di bawah 1 selama 3 detik, sekali tiap 60 detik. Damage yang dialihkan ke Bram dikurangi 30%.' },
+  { n: "Stonehide", t: "HP +8% dan DEF +5%." },
+  { n: "Fortress Pulse", t: "Saat Iron Guard aktif, sekutu di sekitar mendapat Shield 8% Max HP Garrick selama 3 detik. Cooldown 10 detik." },
+  { n: "Unyielding Anchor", t: "Saat HP di bawah 30%, damage diterima -10% selama 5 detik. Cooldown 30 detik." },
 ];
-/* Skala skill sama seperti Nia (linear dari Lv.1): damage maks = 2x Lv.1; cooldown maks = -20% dari Lv.1.
-   dmg = nilai utama skill dalam persen (skala ke stat di teks skill); indeks sama dengan BRAM_SK: 0 Ultimate, 1 Skill 1, 2 Skill 2 */
+/* Teks skill: {d..} damage 2x, {b..} buff/heal/shield 2x, {s..} debuff 1,5x, {r..} durasi 1,5x di level maks; cooldown -20% (Ulti tanpa cooldown). */
 var BRAM_SK_BASE = [
-  { dmg: 200, max: 5 },
-  { dmg: 150, cd: 6, max: 10 },
-  { dmg: 30, cd: 12, max: 10 },
+  { max: 5 },
+  { cd: 8, max: 10 },
+  { cd: 15, max: 10 },
 ];
 /* Growth Rate per stat (urutan sama dengan BRAM_ST), pola sama seperti Nia */
 var CHDEF = {
   bram: {
     aff: 'ERT',
-    base: [1300, 100, 60, 100, 50, 5, 90, 100, 2, 0, 0, 0, 0],
-    unit: ['', '', '', '', '%', '%', '', '', '', '%', '%', '', '%'],
+    base: [1300, 70, 60, 100, 50, 5, 90, 90, 2, 10, 0, 2, 0],
+    unit: ['', '', '', '', '%', '%', '', '', '', '', '%', '', '%'],
     growth: [130, 0, 6, 10, 0.3, 0.1, 0.5, 0, 0, 0, 0, 0, 0],
   },
 };
 var BRAM_PAS = {
-  n: 'Aegis Link',
-  t: 'Pasif: 20% damage yang diterima sekutu dialihkan ke Bram.',
+  n: "Iron Guard",
+  t: "Pasif: Setiap terkena 5 hit, damage berikutnya berkurang 40%. Energi Ulti +1% tiap hit yang diterima (maks sekali per detik).",
 };
 
 export { CHDEF, BRAM_PAS, BRAM_SK, BRAM_SK_BASE, BRAM_ST, BRAM_TL };

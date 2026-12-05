@@ -1,6 +1,6 @@
 /** Karakter yang bisa dipasang di Formation.
     Tiap karakter punya `data` {def, sk, skBase, tl, pas, st} (format sama dengan nia.js); `stat` = stat dasar Lv.1.
-    Stat Vex, Rakha, Lyra, Bram, dan Selene diambil dari nilai dasar di file datanya masing-masing. */
+    Id lama (vex, rakha, lyra, bram, selene) dipertahankan agar simpanan aman. Stat selain Nia diambil dari nilai dasar di file datanya masing-masing. */
 import { CHDEF as NIA_CHDEF, NIA_PAS, NIA_SK, NIA_ST, NIA_TL, SK_BASE as NIA_SK_BASE } from './nia.js';
 import { CHDEF as BRAM_CHDEF, BRAM_PAS, BRAM_SK, BRAM_SK_BASE, BRAM_ST, BRAM_TL } from './bram.js';
 import { CHDEF as LYRA_CHDEF, LYRA_PAS, LYRA_SK, LYRA_SK_BASE, LYRA_ST, LYRA_TL } from './lyra.js';
@@ -17,7 +17,7 @@ var KARAKTER = [
   },
   {
     id: 'vex',
-    nama: 'Vex',
+    nama: 'Cyan',
     warna: '#5b4a8a',
     elemen: 'Physical',
     peran: 'Assassin',
@@ -26,7 +26,7 @@ var KARAKTER = [
   },
   {
     id: 'rakha',
-    nama: 'Rakha',
+    nama: 'Raven',
     warna: '#e0603a',
     elemen: 'Fire',
     peran: 'Fighter',
@@ -35,7 +35,7 @@ var KARAKTER = [
   },
   {
     id: 'lyra',
-    nama: 'Lyra',
+    nama: 'Nyra',
     warna: '#3fb894',
     elemen: 'Wind',
     peran: 'Marksman',
@@ -44,7 +44,7 @@ var KARAKTER = [
   },
   {
     id: 'bram',
-    nama: 'Bram',
+    nama: 'Garrick',
     warna: '#9a7a48',
     elemen: 'Earth',
     peran: 'Tank',
@@ -53,7 +53,7 @@ var KARAKTER = [
   },
   {
     id: 'selene',
-    nama: 'Selene',
+    nama: 'Elysia',
     warna: '#d9b63c',
     elemen: 'Light',
     peran: 'Support',

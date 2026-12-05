@@ -128,7 +128,7 @@ Supaya perubahan berikutnya tidak bentrok atau berantakan:
 - Jangan mengubah urutan file CSS.
 
 **Sesudah mengubah**
-1. Jalankan `python3 alat/perbarui-sw.py`. Kalau `sw.js` bentrok saat merge, jangan diedit manual; jalankan ulang skrip ini.
+1. Jalankan `node alat/cek-data.mjs`, lalu `python3 alat/perbarui-sw.py`. Kalau `sw.js` bentrok saat merge, jangan diedit manual; jalankan ulang skrip ini.
 2. Coba halaman Char, detail karakter, Formation, dan Play. Pastikan konsol tanpa error.
 3. Perbarui README kalau struktur folder atau aturan berubah.
 4. Satu commit untuk satu hal, diawali jenisnya (`Data:`, `UI:`, `Gameplay:`, `Rapikan:`, `Dokumen:`).

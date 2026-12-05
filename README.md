@@ -112,6 +112,27 @@ npx prettier --write js css    # rapikan format
 
 Dua perintah terakhir butuh Node.js.
 
+## Aturan setiap update
+
+Supaya perubahan berikutnya tidak bentrok atau berantakan:
+
+**Sebelum mengubah**
+- Mulai dari commit terbaru (`git pull`). Cek branch lain, karena `main` bisa tertinggal.
+- Satu pekerjaan satu branch. Jangan dua orang atau dua sesi mengubah branch yang sama bersamaan.
+
+**Saat mengubah**
+- Angka dan teks karakter hanya di file karakternya (`js/data/`). Jangan menulis pengecualian per karakter (`id === '...'`) di `fitur/` atau `sistem/`.
+- Stat total hanya dihitung di `statKarakter` (`js/sistem/statistik.js`).
+- Jangan mengganti `id` karakter, `id` item, atau kunci simpanan tanpa migrasi di `muatSimpanan()`.
+- Stat baru harus ditambahkan ke ketiga daftar di `js/data/stat.js` dan ke semua file karakter.
+- Jangan mengubah urutan file CSS.
+
+**Sesudah mengubah**
+1. Jalankan `python3 alat/perbarui-sw.py`. Kalau `sw.js` bentrok saat merge, jangan diedit manual; jalankan ulang skrip ini.
+2. Coba halaman Char, detail karakter, Formation, dan Play. Pastikan konsol tanpa error.
+3. Perbarui README kalau struktur folder atau aturan berubah.
+4. Satu commit untuk satu hal, diawali jenisnya (`Data:`, `UI:`, `Gameplay:`, `Rapikan:`, `Dokumen:`).
+
 ## Utang yang masih ada
 
 - Pustaka THREE diambil dari CDN dan tidak ikut disimpan `sw.js`.

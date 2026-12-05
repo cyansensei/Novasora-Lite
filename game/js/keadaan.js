@@ -3,7 +3,7 @@
 import { DUNIA } from './data/dunia/index.js';
 
 var START_Z = DUNIA.mulaiZ;
-var SPEED = 5.2;
+var SPEED = 5.2; /* kecepatan gerak pada SPD 100 */
 var DASH_SPEED = 22;
 
 var status = {

@@ -139,4 +139,4 @@ function cekTim() {
   }
 }
 
-export { anggotaHidup, cekTim, lukai, statusAktif, tabrakTim };
+export { anggotaHidup, cekTim, kabari, lukai, statusAktif, tabrakTim };

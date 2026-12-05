@@ -5,7 +5,7 @@ import { scene } from './inti.js';
 import { angDiff } from './fisika.js';
 import { status } from './keadaan.js';
 import { player } from './pemain.js';
-import { anggotaHidup, cekTim, lukai, statusAktif } from './tim.js';
+import { anggotaHidup, cekTim, kabari, lukai, statusAktif } from './tim.js';
 
 var POS = { x: 0, z: 0 }; /* tepat di tengah arena */
 var HP_MAX = 3000, R_MUSUH = 0.8, JANGKAUAN = 3.0, SUDUT = 1.25, JEDA_MUNCUL = 5;
@@ -60,14 +60,14 @@ function gambarBar() {
 }
 gambarBar();
 
-function munculkanAngka(n, warna, x, y, z) {
+function munculkanAngka(n, warna, x, y, z, besar) {
   var c = document.createElement('canvas'); c.width = 128; c.height = 64;
   var g = c.getContext('2d');
   g.font = '800 44px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.lineWidth = 7; g.strokeStyle = 'rgba(0,0,0,0.75)'; g.fillStyle = warna;
   g.strokeText(String(n), 64, 32); g.fillText(String(n), 64, 32);
   var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthTest: false }));
-  sp.scale.set(1.2, 0.6, 1); sp.renderOrder = 7;
+  sp.scale.set(1.2, 0.6, 1).multiplyScalar(besar || 1); sp.renderOrder = 7;
   sp.position.set(x + (Math.random() - 0.5) * 0.6, y, z);
   scene.add(sp);
   angka.push({ sp: sp, umur: 0.8 });
@@ -80,12 +80,21 @@ function seranganKena(combo) {
   var jarak = Math.sqrt(dx * dx + dz * dz);
   if (jarak > JANGKAUAN + R_MUSUH) return;
   if (Math.abs(angDiff(status.yaw, Math.atan2(dx, dz))) > SUDUT) return;
-  var st = statusAktif().stat, atk = st && st.ATK > 0 ? st.ATK : ATK_CADANGAN;
+  var s = statusAktif(), st = s.stat, atk = st && st.ATK > 0 ? st.ATK : ATK_CADANGAN;
   var kali = combo === 3 ? 1.5 : 1; /* ayunan ketiga lebih kuat */
+  /* Crit Rate dan Crit DMG dalam persen: Crit DMG 55 = damage x 1,55 */
+  var crit = !!st && Math.random() * 100 < st.CRT_RATE;
+  if (crit) kali *= 1 + st.CRT_DMG / 100;
   var dmg = Math.max(1, Math.round(atk * kali));
-  hp = Math.max(0, hp - dmg);
+  var masuk = Math.min(hp, dmg); /* damage yang benar-benar mengurangi HP sasaran */
+  hp -= masuk;
+  /* Lifesteal: persen dari damage yang masuk menjadi HP penyerang */
+  if (st && st.LIFESTEAL > 0 && s.hp > 0) {
+    s.hp = Math.min(s.hpMax, s.hp + (masuk * st.LIFESTEAL) / 100);
+    kabari();
+  }
   kilat = 0.1;
-  munculkanAngka(dmg, combo === 3 ? '#ffd24a' : '#ffffff', POS.x, 3.2, POS.z);
+  munculkanAngka(dmg, crit ? '#ff8a1f' : combo === 3 ? '#ffd24a' : '#ffffff', POS.x, 3.2, POS.z, crit ? 1.5 : 1);
   gambarBar();
   if (hp <= 0) { mati = JEDA_MUNCUL; bar.visible = false; bidik = 0; tanda.visible = isi.visible = false; }
 }

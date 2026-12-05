@@ -84,6 +84,13 @@ Migrasi data lama dilakukan di `muatSimpanan()`. Kalau menambah kunci baru ke si
 
 Satu karakter satu file di `js/data/` (`nia.js`, `cyan.js`, `raven.js`, `nyra.js`, `garrick.js`, `elysia.js`). Daftarnya ada di `js/data/karakter.js`, beserta cara mengedit. Susunan stat bersama ada di `js/data/stat.js`. Nama file mengikuti nama tampilan, tetapi `id` lama (`vex`, `rakha`, `lyra`, `bram`, `selene`) tetap dipakai di simpanan.
 
+## Stat di gameplay
+
+- SPD dan ATK SPD: 100 = standar. Ayunan paling cepat 2x. SPD tidak naik saat level karakter naik.
+- Crit Rate, Crit DMG, Lifesteal dalam persen (Crit DMG 55 = damage x 1,55; Lifesteal 50 = pulih 50% dari damage yang masuk).
+- HP Regen dan MP Regen: poin per detik, termasuk anggota yang tidak aktif; yang tumbang tidak pulih.
+- Belum dipakai: MP (pemakaian), Cooldown Reduction, Healing.
+
 ## Menambah layar baru
 
 1. Tambahkan elemen layarnya di `index.html`.

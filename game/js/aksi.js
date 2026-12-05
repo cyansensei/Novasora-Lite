@@ -6,18 +6,20 @@ import { readInput } from './input.js';
 import { atk, dash, status, vel } from './keadaan.js';
 import { seranganKena } from './turret.js';
 import { EMAX, isiUlang } from './status-karakter.js';
-import { statusAktif } from './tim.js';
+import { kabari, statusAktif } from './tim.js';
 import { arc, arcMat, capsule, player, swordPivot } from './pemain.js';
 
 var atkBtn = document.getElementById('atkBtn'), blkBtn = document.getElementById('blkBtn');
 var DASH_DUR = 0.16, DASH_CD = 0.5;
 var JUMP_V = 8.5, GRAV = 22;
+var ATK_SPD_MAKS = 2; /* ayunan paling cepat 2x */
 var effects = [];
 
 function startAttack() {
   atk.combo = atk.win > 0 ? (atk.combo % 3) + 1 : 1;
   atk.win = 0; atk.buf = false; atk.kena = false;
-  atk.total = atk.t = atk.combo === 3 ? 0.45 : 0.32;
+  var st = statusAktif().stat, cepat = st && st.ATK_SPD > 0 ? Math.min(ATK_SPD_MAKS, st.ATK_SPD / 100) : 1;
+  atk.total = atk.t = (atk.combo === 3 ? 0.45 : 0.32) / cepat;
   vel.x += Math.sin(status.yaw) * 5; vel.z += Math.cos(status.yaw) * 5;
   swordPivot.visible = true;
   arc.scale.setScalar(atk.combo === 3 ? 1.25 : 1);
@@ -72,7 +74,7 @@ function doJump() {
 }
 
 function actionStep(dt) {
-  isiUlang(dt);
+  if (isiUlang(dt)) kabari(); /* HP/MP pulih: perbarui HUD */
   setEnergy();
   if (dash.t > 0) {
     dash.t -= dt; dash.trail -= dt;

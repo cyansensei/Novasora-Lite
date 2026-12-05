@@ -5,7 +5,7 @@ import { updateDunia } from './dunia.js';
 import { keys, readInput } from './input.js';
 import { ikutiPemain } from './kamera.js';
 import './jeda.js';
-import { tabrakTim } from './tim.js';
+import { statusAktif, tabrakTim } from './tim.js';
 import { actionStep, vertStep } from './aksi.js';
 import { musuhStep, tabrakMusuh } from './turret.js';
 import { drawMap } from './peta.js';
@@ -24,7 +24,8 @@ function tick() {
   var mv = atk.t > 0 ? 0.35 : 1;
   /* Arah joystick mengikuti arah kamera */
   var cwx = Math.cos(status.camYaw) * inp.x - Math.sin(status.camYaw) * inp.y, cwz = -Math.sin(status.camYaw) * inp.x - Math.cos(status.camYaw) * inp.y;
-  var tx = cwx * SPEED * mv, tz = cwz * SPEED * mv;
+  var st = statusAktif().stat, laju = SPEED * (st && st.SPD > 0 ? st.SPD / 100 : 1); /* SPD 100 = standar */
+  var tx = cwx * laju * mv, tz = cwz * laju * mv;
   var k = 1 - Math.exp(-12 * dt);
   vel.x += (tx - vel.x) * k;
   vel.z += (tz - vel.z) * k;

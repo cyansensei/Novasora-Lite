@@ -33,7 +33,7 @@ var NIA = {
     LIFESTEAL: 0,
   },
   /* kenaikan per level (HP, ATK, DEF memakai kurva, tidak ditulis di sini) */
-  growth: { CRT_DMG: 0.3, CRT_RATE: 0.1, SPD: 0.5 },
+  growth: { CRT_DMG: 0.3, CRT_RATE: 0.1 },
   skill: [
     {
       k: 'U',

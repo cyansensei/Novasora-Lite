@@ -99,7 +99,7 @@ var UPC = {
   },
 };
 /* Kurva stat (aturan universal): HP, ATK, DEF naik 12,5x di Lv.90 dengan kurva pangkat 1,3 (melonjak sedikit di level tinggi).
-     Stat lain (SPD, Crit Rate, Crit DMG, MP) tetap linear. Rumus: dasar x (1 + (12,5 - 1) x ((Lv - 1) / (90 - 1)) ^ 1,3) */
+     Stat lain yang ada di growth karakter naik linear. Rumus: dasar x (1 + (12,5 - 1) x ((Lv - 1) / (90 - 1)) ^ 1,3) */
 
 var CURVE_MAX_MUL = 12.5,
   CURVE_POW = 1.3,

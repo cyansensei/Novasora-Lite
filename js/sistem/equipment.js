@@ -1,6 +1,6 @@
 /** Eq: satu-satunya pintu ke data equipment, plus hitungan statnya. */
 import { EQ_DEF, EQ_ORDER } from '../data/equipment.js';
-import { EQC_ID, EQC_KEYS } from '../data/nia.js';
+import { EQC_KEYS } from '../data/stat.js';
 import { DATA } from '../inti/simpanan.js';
 
 function eqStat(inst, key) {
@@ -80,7 +80,7 @@ var Eq = {
 function eqcBonus(i, c) {
   var k = EQC_KEYS[i],
     v = 0;
-  Eq.slot(c || EQC_ID).forEach(function (u) {
+  Eq.slot(c || 'nia').forEach(function (u) {
     var it = u && Eq.cari(u);
     if (it) v += eqStat(it, k);
   });

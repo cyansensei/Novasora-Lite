@@ -7,7 +7,8 @@ import { closeShop } from './shop.js';
 import { $ } from '../inti/dom.js';
 import { saveGame } from '../inti/simpanan.js';
 import { KARAKTER } from '../data/karakter.js';
-import { CHDEF, DROP_SVG, NIA_PAS, NIA_SK, NIA_ST } from '../data/nia.js';
+import { DROP_SVG } from '../data/ikon-nia.js';
+import { STAT_NAMA, STAT_UNIT } from '../data/stat.js';
 import { ndSkLv, paTxt, skTxt } from '../sistem/skill.js';
 import { statKarakter } from '../sistem/statistik.js';
 import { go } from '../inti/transisi.js';
@@ -43,7 +44,7 @@ function renderRingkasan() {
     sb.innerHTML = '<p class="cpsh">Pilih karakter di kanan untuk dipasang ke piringan ini.</p>';
     return;
   }
-  var unit = CHDEF.nia.unit,
+  var unit = STAT_UNIT,
     kepala =
       id === 'nia'
         ? '<div class="ndh"><b>Nia</b><i>&#9670;&#9670;&#9670;&#9670;</i><div class="ndlv"><b>Lv. ' +
@@ -58,7 +59,7 @@ function renderRingkasan() {
         var s = statKarakter(id, i);
         return (
           '<div><small>' +
-          NIA_ST[i][0] +
+          STAT_NAMA[i] +
           '</small><b>' +
           s.dasar +
           unit[i] +
@@ -106,7 +107,7 @@ function bukaPopSkill(k, btn) {
   btn.classList.add('on');
   var pop = $('#cpSp'),
     lv = k === 3 ? Char.prog().passiveLevel : ndSkLv(k),
-    nm = k === 3 ? NIA_PAS.n : NIA_SK[k].n;
+    nm = k === 3 ? Char.data().pas.n : Char.data().sk[k].n;
   pop.innerHTML =
     '<b>' + nm + '</b><span class="ndlvl">Lv ' + lv + '</span><p>' + (k === 3 ? paTxt(lv) : skTxt(k, lv)) + '</p>';
   pop.classList.add('on');

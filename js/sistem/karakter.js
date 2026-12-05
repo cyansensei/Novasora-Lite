@@ -6,7 +6,7 @@ import { DATA } from '../inti/simpanan.js';
      Fitur lain (Skill, Talent, Weapon, Equipment, halaman Char) hanya memakai fungsi di sini.
      DATA.player (akun pemain) bukan bagian dari Char dan tidak diubah.
        Char.prog(id)      catatan progres karakter id (level, EXP, ascension, skill, weapon); id kosong = 'nia'; dibuat & dirapikan kalau belum ada
-       Char.data(id)      data karakter id {def, sk, skBase, tl, pas, st} (format sama dengan nia.js); id kosong = 'nia'
+       Char.data(id)      data karakter id {def, sk, skBase, tl, pas, st} (disusun di data/karakter.js); id kosong = 'nia'
        Char.semua()       daftar karakter koleksi {id, name, lv, color, weapon}
        Char.info(id)      karakter yang bisa dipasang di Formation {id, nama, warna, stat?}, atau null
        Char.aktif()       id karakter yang sedang dibuka di halaman detail (awal 'nia'); Char.setAktif(id) mengubahnya

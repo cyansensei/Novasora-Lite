@@ -1,6 +1,6 @@
 /** Halaman Char: kartu semua karakter. */
 import { KARAKTER } from '../data/karakter.js';
-import { DROP_SVG } from '../data/nia.js';
+import { DROP_SVG } from '../data/ikon-nia.js';
 import { openNia } from './karakter/detail.js';
 import { esc } from '../inti/dom.js';
 import { go } from '../inti/transisi.js';

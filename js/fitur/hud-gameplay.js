@@ -1,7 +1,7 @@
 /** HUD gameplay (game/cyan.html): menampilkan tim dari formasi aktif di lobi.
     Hanya membaca simpanan, tidak mengubahnya. Data tim dikirim ke game lewat event 'tim-siap'.
     Dua tombol bulat di kanan = anggota yang sedang tidak dipakai; mengetuknya menukar karakter aktif ('tim-ganti'). */
-import { EQC_KEYS } from '../data/nia.js';
+import { EQC_KEYS } from '../data/stat.js';
 import { $ } from '../inti/dom.js';
 import { muatSimpanan } from '../inti/simpanan.js';
 import { Char } from '../sistem/karakter.js';

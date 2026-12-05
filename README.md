@@ -110,7 +110,7 @@ Dua perintah terakhir butuh Node.js.
 
 ## Utang yang masih ada
 
-- Detail karakter masih khusus untuk Nia (`js/data/nia.js`, `CHDEF.nia`, ID `nd...`). Sebelum menambah karakter kedua, bagian ini perlu dibuat umum.
+- Detail karakter masih khusus untuk Nia (teks tampilan Nia di `index.html`, ID `nd...`). Sebelum menambah karakter kedua, bagian ini perlu dibuat umum.
 - Pustaka THREE diambil dari CDN dan tidak ikut disimpan `sw.js`.
 - `index.html` masih memuat semua layar dalam satu file.
 - Beberapa file CSS menimpa gaya dari file sebelumnya (`...-lembut`, `...-lanjutan`, `16-layar-adaptif`), jadi urutannya tidak boleh diubah.

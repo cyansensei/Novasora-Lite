@@ -1,5 +1,5 @@
 /** Kurva stat dan stat total karakter. */
-import { TALENT_STAT } from '../data/talent-stat.js';
+import { EQC_KEYS } from '../data/stat.js';
 import { CURVE_MAX_MUL, CURVE_POW, CURVE_STATS } from '../data/upgrade.js';
 import { eqcBonus } from './equipment.js';
 import { LV_MAX } from './exp.js';
@@ -23,8 +23,9 @@ function dua(v) {
 function statKarakter(id, i, level) {
   var p = Char.prog(id),
     polos = ndStatLv(Char.data(id).def, i, level || p.level),
-    tl = (p.uniqueWeaponStars > 0 && TALENT_STAT[id || 'nia']) || {},
-    dasar = dua(polos * (1 + ((tl.persen || {})[i] || 0) / 100) + ((tl.tambah || {})[i] || 0)),
+    tl = (p.uniqueWeaponStars > 0 && Char.data(id).bonusStar1) || {},
+    k = EQC_KEYS[i],
+    dasar = dua(polos * (1 + ((tl.persen || {})[k] || 0) / 100) + ((tl.tambah || {})[k] || 0)),
     bonus = eqcBonus(i, id) + wBonus(i, id);
   if (i === 2) bonus *= 1 + (tl.atkBonus || 0) / 100;
   bonus = dua(bonus);

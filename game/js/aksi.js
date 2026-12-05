@@ -12,14 +12,14 @@ import { arc, arcMat, capsule, player, swordPivot } from './pemain.js';
 var atkBtn = document.getElementById('atkBtn'), blkBtn = document.getElementById('blkBtn');
 var DASH_DUR = 0.16, DASH_CD = 0.5;
 var JUMP_V = 8.5, GRAV = 22;
-var ATK_SPD_MAKS = 2; /* ayunan paling cepat 2x */
+var ATK_DUR = 1, ATK_DUR_3 = 1.4; /* detik per ayunan pada ATK SPD 100; ayunan ke-3 sedikit lebih lama */
 var effects = [];
 
 function startAttack() {
   atk.combo = atk.win > 0 ? (atk.combo % 3) + 1 : 1;
   atk.win = 0; atk.buf = false; atk.kena = false;
-  var st = statusAktif().stat, cepat = st && st.ATK_SPD > 0 ? Math.min(ATK_SPD_MAKS, st.ATK_SPD / 100) : 1;
-  atk.total = atk.t = (atk.combo === 3 ? 0.45 : 0.32) / cepat;
+  var st = statusAktif().stat, cepat = st && st.ATK_SPD > 0 ? st.ATK_SPD / 100 : 1; /* tanpa batas */
+  atk.total = atk.t = (atk.combo === 3 ? ATK_DUR_3 : ATK_DUR) / cepat;
   vel.x += Math.sin(status.yaw) * 5; vel.z += Math.cos(status.yaw) * 5;
   swordPivot.visible = true;
   arc.scale.setScalar(atk.combo === 3 ? 1.25 : 1);

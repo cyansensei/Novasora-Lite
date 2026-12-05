@@ -86,9 +86,10 @@ Satu karakter satu file di `js/data/` (`nia.js`, `cyan.js`, `raven.js`, `nyra.js
 
 ## Stat di gameplay
 
-- SPD dan ATK SPD: 100 = standar. Ayunan paling cepat 2x. SPD tidak naik saat level karakter naik.
+- SPD: 100 = standar, tidak naik saat level karakter naik.
+- ATK SPD: 100 = 1 basic attack per detik (ayunan ke-3 1,4 detik), tanpa batas.
 - Crit Rate, Crit DMG, Lifesteal dalam persen (Crit DMG 55 = damage x 1,55; Lifesteal 50 = pulih 50% dari damage yang masuk).
-- HP Regen dan MP Regen: poin per detik, termasuk anggota yang tidak aktif; yang tumbang tidak pulih.
+- HP Regen dan MP Regen: poin per detik, termasuk anggota yang tidak aktif; yang tumbang tidak pulih. Pemulihan berhenti saat penuh.
 - Belum dipakai: MP (pemakaian), Cooldown Reduction, Healing.
 
 ## Menambah layar baru

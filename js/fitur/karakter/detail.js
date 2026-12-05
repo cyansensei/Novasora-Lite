@@ -31,8 +31,7 @@ function ndPage(p) {
   if (p === 3 && !wasSk) pilihSkillPertama();
   skRender();
 }
-/* Teks dan warna di halaman detail yang tertulis untuk Nia di index.html; disimpan sekali, lalu diisi ulang tiap membuka karakter */
-var idAwal = null;
+/* Isi teks dan warna halaman detail sesuai karakter yang dibuka */
 function campurPutih(hex, t) {
   var n = parseInt(hex.slice(1), 16);
   return (
@@ -47,38 +46,24 @@ function campurPutih(hex, t) {
 }
 function ndIdentitas() {
   var k = Char.info(Char.aktif()),
+    v = k.data.tampilan,
     q = function (s) {
       return ndOv.querySelector(s);
     },
-    tl = q('.ndtl'),
     ro = q('.ndr').children,
-    st = q('#ndga').children;
-  if (!idAwal)
-    idAwal = {
-      label: ndOv.getAttribute('aria-label'),
-      nama: q('.ndh b').textContent,
-      tl: tl.firstChild.nodeValue,
-      peran: ro[0].innerHTML,
-      pos: ro[1].innerHTML,
-      sn: q('.ndwn').textContent,
-      sy: q('.ndwy span').innerHTML,
-      sp: q('.ndwp').textContent,
-      wh: q('#wpOv h4').textContent,
-      a: st[0].getAttribute('stop-color'),
-      b: st[1].getAttribute('stop-color'),
-    };
-  var nia = k.id === 'nia';
-  ndOv.setAttribute('aria-label', nia ? idAwal.label : 'Detail karakter ' + k.nama);
-  q('.ndh b').textContent = nia ? idAwal.nama : k.nama;
-  tl.firstChild.nodeValue = nia ? idAwal.tl : k.peran + ' - ' + k.elemen;
-  ro[0].innerHTML = nia ? idAwal.peran : '&#9876; ' + k.peran;
-  ro[1].innerHTML = nia ? idAwal.pos : k.elemen;
-  q('.ndwn').textContent = nia ? idAwal.sn : Char.senjata(k.id);
-  q('.ndwy span').innerHTML = nia ? idAwal.sy : 'Unique Weapon &middot; ' + k.elemen;
-  q('.ndwp').textContent = nia ? idAwal.sp : '';
-  q('#wpOv h4').textContent = nia ? idAwal.wh : Char.senjata(k.id) + ': Upgrade';
-  st[0].setAttribute('stop-color', nia ? idAwal.a : campurPutih(k.warna, 0.55));
-  st[1].setAttribute('stop-color', nia ? idAwal.b : k.warna);
+    st = q('#ndga').children,
+    warna = v.gradasi || [campurPutih(k.warna, 0.55), k.warna];
+  ndOv.setAttribute('aria-label', 'Detail karakter ' + k.nama);
+  q('.ndh b').textContent = k.nama;
+  q('.ndtl').firstChild.nodeValue = v.judul || k.peran + ' - ' + k.elemen;
+  ro[0].textContent = '\u2694 ' + (v.peran || k.peran);
+  ro[1].textContent = v.posisi || k.elemen;
+  q('.ndwn').textContent = Char.senjata(k.id);
+  q('.ndwy span').textContent = v.jenisSenjata || 'Unique Weapon \u00B7 ' + k.elemen;
+  q('.ndwp').textContent = v.ceritaSenjata || '';
+  q('#wpOv h4').textContent = Char.senjata(k.id) + ': Upgrade';
+  st[0].setAttribute('stop-color', warna[0]);
+  st[1].setAttribute('stop-color', warna[1]);
 }
 /* stat indeks 9 ke atas tersembunyi; tombol Detail menukar daftar yang tampil */
 function aturStatDetail(buka) {

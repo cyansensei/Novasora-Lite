@@ -7,7 +7,6 @@ import { closeShop } from './shop.js';
 import { $ } from '../inti/dom.js';
 import { saveGame } from '../inti/simpanan.js';
 import { KARAKTER } from '../data/karakter.js';
-import { DROP_SVG } from '../data/ikon-nia.js';
 import { STAT_NAMA, STAT_UNIT } from '../data/stat.js';
 import { ndSkLv, paTxt, skTxt } from '../sistem/skill.js';
 import { statKarakter } from '../sistem/statistik.js';
@@ -35,7 +34,6 @@ function renderRingkasan() {
     b.classList.toggle('sel', b.getAttribute('data-id') === id);
   });
   panel.classList.toggle('has', id !== null);
-  panel.classList.toggle('tanpa-skill', id !== 'nia');
   cpEl.classList.toggle('lihat', id !== null);
   /* tombol di bawah piringan: Use memasang, Lepas mengosongkan piringan */
   $('#cpUse').textContent = id !== null && Char.piringan(cpSlot) === id ? 'Lepas' : 'Use';
@@ -44,13 +42,21 @@ function renderRingkasan() {
     sb.innerHTML = '<p class="cpsh">Pilih karakter di kanan untuk dipasang ke piringan ini.</p>';
     return;
   }
-  var unit = STAT_UNIT,
+  var k = Char.info(id),
+    v = k.data.tampilan,
+    unit = STAT_UNIT,
     kepala =
-      id === 'nia'
-        ? '<div class="ndh"><b>Nia</b><i>&#9670;&#9670;&#9670;&#9670;</i><div class="ndlv"><b>Lv. ' +
-          Char.prog().level +
-          '</b></div></div><div class="ndtl">Water Magician - &#128167; Water</div><div class="ndr"><div>&#9876; DPS</div><div>Middle</div></div>'
-        : '<div class="ndh"><b>' + Char.nama(id) + '</b></div><div class="ndtl">' + (Char.info(id).elemen ? Char.info(id).elemen + ' - ' + Char.info(id).peran : 'Karakter sementara') + '</div>';
+      '<div class="ndh"><b>' +
+      k.nama +
+      '</b><i>&#9670;&#9670;&#9670;&#9670;</i><div class="ndlv"><b>Lv. ' +
+      Char.prog(id).level +
+      '</b></div></div><div class="ndtl">' +
+      (v.judul || k.peran + ' - ' + k.elemen) +
+      '</div><div class="ndr"><div>&#9876; ' +
+      (v.peran || k.peran) +
+      '</div><div>' +
+      (v.posisi || k.elemen) +
+      '</div></div>';
   sb.innerHTML =
     kepala +
     '<div class="ndst">' +
@@ -78,7 +84,7 @@ function buatDaftar() {
     b.setAttribute('data-id', k.id);
     b.setAttribute('aria-label', k.nama);
     b.innerHTML =
-      (k.id === 'nia' ? DROP_SVG : '<i class="cpsh1" style="background:' + k.warna + '">' + k.nama.charAt(0) + '</i>') +
+      (k.data.tampilan.ikon || '<i class="cpsh1" style="background:' + k.warna + '">' + k.nama.charAt(0) + '</i>') +
       '<span>' +
       k.nama +
       '</span>';
@@ -106,10 +112,11 @@ function bukaPopSkill(k, btn) {
   cpSkill = k;
   btn.classList.add('on');
   var pop = $('#cpSp'),
-    lv = k === 3 ? Char.prog().passiveLevel : ndSkLv(k),
-    nm = k === 3 ? Char.data().pas.n : Char.data().sk[k].n;
+    id = cpLihat,
+    lv = k === 3 ? Char.prog(id).passiveLevel : ndSkLv(k, id),
+    nm = k === 3 ? Char.data(id).pas.n : Char.data(id).sk[k].n;
   pop.innerHTML =
-    '<b>' + nm + '</b><span class="ndlvl">Lv ' + lv + '</span><p>' + (k === 3 ? paTxt(lv) : skTxt(k, lv)) + '</p>';
+    '<b>' + nm + '</b><span class="ndlvl">Lv ' + lv + '</span><p>' + (k === 3 ? paTxt(lv, false, id) : skTxt(k, lv, false, id)) + '</p>';
   pop.classList.add('on');
   var sum = cpEl.querySelector('.cpsum'),
     cx = btn.offsetLeft + btn.offsetWidth / 2 + $('#cpSk').offsetLeft;

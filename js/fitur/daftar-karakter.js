@@ -1,6 +1,5 @@
 /** Halaman Char: kartu semua karakter. */
 import { KARAKTER } from '../data/karakter.js';
-import { DROP_SVG } from '../data/ikon-nia.js';
 import { openNia } from './karakter/detail.js';
 import { esc } from '../inti/dom.js';
 import { go } from '../inti/transisi.js';
@@ -10,38 +9,25 @@ import { go } from '../inti/transisi.js';
 function renderDaftarKarakter(L, anim) {
   L.innerHTML = '';
   KARAKTER.forEach(function (k) {
-    var d = document.createElement('div');
-    d.className = 'chcard';
-    L.appendChild(d);
-    if (k.id === 'nia') {
-      d.classList.add('nia');
-      d.innerHTML =
-        '<div class="ncs">&#9670;&#9670;&#9670;&#9670;</div>' +
-        DROP_SVG +
-        '<div class="ncn">Nia</div><div class="nce">Water &middot; DPS &middot; Middle</div>';
-      d.addEventListener('click', function () {
-        go(function () {
-          openNia('nia');
-        });
-      });
-      return;
-    }
-    d.classList.add('baru');
+    var v = k.data.tampilan,
+      d = document.createElement('div');
+    /* karakter dengan ikon sendiri memakai gaya kartu .nia, sisanya .baru (huruf awal) */
+    d.className = 'chcard ' + (v.ikon ? 'nia' : 'baru');
     d.innerHTML =
-      '<i class="ncp" style="background:' +
-      esc(k.warna) +
-      '">' +
-      esc(k.nama.charAt(0)) +
-      '</i><div class="ncn">' +
+      (v.ikon
+        ? '<div class="ncs">&#9670;&#9670;&#9670;&#9670;</div>' + v.ikon
+        : '<i class="ncp" style="background:' + esc(k.warna) + '">' + esc(k.nama.charAt(0)) + '</i>') +
+      '<div class="ncn">' +
       esc(k.nama) +
       '</div><div class="nce">' +
-      (k.elemen ? esc(k.elemen) + ' &middot; ' + esc(k.peran) : 'Karakter sementara') +
+      esc([k.elemen, v.peran || k.peran, v.posisi].filter(Boolean).join(' · ')) +
       '</div>';
     d.addEventListener('click', function () {
       go(function () {
         openNia(k.id);
       });
     });
+    L.appendChild(d);
   });
   if (anim) L.classList.add('anim-in');
 }

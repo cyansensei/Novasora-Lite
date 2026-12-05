@@ -604,9 +604,6 @@
     0 3px 6px rgba(80, 130, 180, 0.2);
 }
 .cpsum:not(.has) .cpsk,
-.cpsum.tanpa-skill .cpsk {
-  display: none;
-}
 /* huruf awal untuk karakter yang belum punya gambar */
 .cpsc .cpsh1 {
   position: absolute;

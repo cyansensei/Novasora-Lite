@@ -2,6 +2,7 @@
     id dipakai di simpanan, jadi jangan diubah.
 
     Cara mengedit file karakter:
+    - tampilan (opsional): ikon, warna, judul, dan senjata khusus. Lihat contoh di nia.js.
     - Teks skill: {d..} damage 2x, {b..} buff/heal/shield 2x, {s..} debuff 1,5x, {r..} durasi 1,5x di level maks.
     - cd (detik, turun 20% di level maks), mp (biaya), en (energi Ulti %). Ulti tidak punya ketiganya.
     - bonusStar1: persen = % dari stat dasar; tambah = angka langsung;
@@ -36,11 +37,12 @@ function susun(c) {
       return [n, base[i] + (STAT_UNIT[i] || '')];
     }),
     bonusStar1: c.bonusStar1,
+    tampilan: c.tampilan || {},
   };
 }
 
 var KARAKTER = [
-  { id: 'nia', nama: 'Nia', warna: '#3f8fd8', data: susun(NIA) },
+  { id: 'nia', nama: 'Nia', warna: '#3f8fd8', elemen: 'Water', peran: 'Mage', data: susun(NIA) },
   { id: 'vex', nama: 'Cyan', warna: '#5b4a8a', elemen: 'Physical', peran: 'Assassin', data: susun(CYAN) },
   { id: 'rakha', nama: 'Raven', warna: '#e0603a', elemen: 'Fire', peran: 'Fighter', data: susun(RAVEN) },
   { id: 'lyra', nama: 'Nyra', warna: '#3fb894', elemen: 'Wind', peran: 'Marksman', data: susun(NYRA) },

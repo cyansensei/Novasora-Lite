@@ -80,6 +80,10 @@ Progres pemain ada di `DATA` (`js/inti/simpanan.js`). Tiga bagian di antaranya d
 
 Migrasi data lama dilakukan di `muatSimpanan()`. Kalau menambah kunci baru ke simpanan, beri nilai awalnya di `js/data/awal.js`.
 
+## Data karakter
+
+Satu karakter satu file di `js/data/` (`nia.js`, `cyan.js`, `raven.js`, `nyra.js`, `garrick.js`, `elysia.js`). Daftarnya ada di `js/data/karakter.js`, beserta cara mengedit. Susunan stat bersama ada di `js/data/stat.js`. Nama file mengikuti nama tampilan, tetapi `id` lama (`vex`, `rakha`, `lyra`, `bram`, `selene`) tetap dipakai di simpanan.
+
 ## Menambah layar baru
 
 1. Tambahkan elemen layarnya di `index.html`.
@@ -110,7 +114,6 @@ Dua perintah terakhir butuh Node.js.
 
 ## Utang yang masih ada
 
-- Detail karakter masih khusus untuk Nia (teks tampilan Nia di `index.html`, ID `nd...`). Sebelum menambah karakter kedua, bagian ini perlu dibuat umum.
 - Pustaka THREE diambil dari CDN dan tidak ikut disimpan `sw.js`.
 - `index.html` masih memuat semua layar dalam satu file.
 - Beberapa file CSS menimpa gaya dari file sebelumnya (`...-lembut`, `...-lanjutan`, `16-layar-adaptif`), jadi urutannya tidak boleh diubah.

@@ -1,6 +1,20 @@
 /** Nia.
     Urutan: stat, skill, pasif, talent. Cara mengedit ada di karakter.js. */
+import { DROP_SVG } from './ikon-nia.js';
+
 var NIA = {
+  /* tampilan khusus; karakter tanpa bagian ini memakai bawaan dari peran, elemen, dan warna */
+  tampilan: {
+    ikon: DROP_SVG,
+    gradasi: ['#9fe0f6', '#4f9de0'],
+    judul: 'Water Magician - \u{1F4A7} Water',
+    peran: 'DPS',
+    posisi: 'Middle',
+    senjata: 'Tidal Heart',
+    jenisSenjata: 'Unique Weapon \u00B7 Water',
+    ceritaSenjata:
+      'Relik pusaran air yang berdenyut seperti jantung samudra. Menyatu dengan Nia, ia menguatkan sihir air dan menjaga alirannya tetap tenang di tengah pertempuran.',
+  },
   aff: 'WAT', /* awalan bahan upgrade */
   /* stat Lv.1 */
   stat: {
@@ -42,11 +56,13 @@ var NIA = {
   ],
   pasif: {
     n: 'Aqua Mark',
-    t: 'Pasif: Skill memberi Aqua Mark ke tiap musuh yang terkena, maks 5 Mark. Tiap Mark menambah 3% damage Nia ke musuh itu selama 5 detik. Basic Attack tidak memberi Mark.',
+    t: 'Pasif: Skill memberi Aqua Mark ke tiap musuh yang terkena, maks {mark} Mark. Tiap Mark menambah {pct}% damage Nia ke musuh itu selama 5 detik. Basic Attack tidak memberi Mark.',
+    /* nilai {pct} naik per level pasif; {mark} bertambah di Star 2 */
+    skala: { pct: 3, naik: 0.5, mark: 5, markStar2: 6 },
   },
   talent: [
     { n: 'Water Affinity', t: 'ATK Bonus +8% dan ATK +5%.' },
-    { n: 'Enhanced Resonance', t: 'Batas Aqua Mark naik dari 5 menjadi 6. Dengan 6 Mark, damage Nia +18% ke musuh itu.' },
+    { n: 'Enhanced Resonance', t: 'Batas Aqua Mark naik dari 5 menjadi 6. Dengan 6 Mark, damage Nia +{total}% ke musuh itu.' },
     { n: 'Oceanic Mastery', t: 'Saat menyerang musuh dengan 6 Aqua Mark, Crit Rate +10% dan Crit DMG +15%.' },
   ],
   /* bonus stat tetap dari Star 1 */

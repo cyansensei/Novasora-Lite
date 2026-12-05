@@ -1,4 +1,5 @@
 /** Rumus dan teks skill. */
+import { UPC } from '../data/upgrade.js';
 import { Char } from './karakter.js';
 
 function sk1(x) {
@@ -11,12 +12,6 @@ function skNilai(v, jenis, lv, max) {
 function skCd(i, lv, id) {
   var b = Char.data(id).skBase[i];
   return b.cd * (1 - (0.2 * (lv - 1)) / (b.max - 1));
-}
-function paPct(lv) {
-  return 3 + (lv - 1) * 0.5;
-}
-function paMax() {
-  return Char.prog().uniqueWeaponStars >= 2 ? 6 : 5;
 }
 function pvn(cur, nxt, suf) {
   return sk1(cur) + suf + (nxt == null ? '' : '<span class="pvg"> &gt; ' + sk1(nxt) + suf + '</span>');
@@ -45,25 +40,25 @@ function skTxt(i, lv, pv, id) {
     '%.'
   );
 }
-/* Pasif: satu-satunya bagian yang berbeda tiap karakter. Selain Nia, teks apa adanya (skala level pasif belum ditentukan). */
+/* Pasif tanpa `skala` tampil apa adanya. Yang punya `skala` (Nia) angkanya ikut level pasif dan Star. */
+function paPct(skala, lv) {
+  return skala.pct + (lv - 1) * skala.naik;
+}
+function paMark(skala, id) {
+  return Char.prog(id).uniqueWeaponStars >= 2 ? skala.markStar2 : skala.mark;
+}
 function paTxt(lv, pv, id) {
-  if (id && id !== 'nia') return Char.data(id).pas.t;
-  return (
-    'Pasif: Skill memberi Aqua Mark ke tiap musuh yang terkena, maks ' +
-    paMax() +
-    ' Mark. Tiap Mark menambah ' +
-    pvn(paPct(lv), pv && lv < 5 ? paPct(lv + 1) : null, '%') +
-    ' damage Nia ke musuh itu selama 5 detik. Basic Attack tidak memberi Mark.'
-  );
+  var pas = Char.data(id).pas,
+    s = pas.skala;
+  if (!s) return pas.t;
+  var next = pv && lv < UPC.pas.max ? paPct(s, lv + 1) : null;
+  return pas.t.replace('{mark}', paMark(s, id)).replace('{pct}%', pvn(paPct(s, lv), next, '%'));
 }
 function talTxt(i, id) {
-  if ((!id || id === 'nia') && i === 1)
-    return (
-      'Batas Aqua Mark naik dari 5 menjadi 6. Dengan 6 Mark, damage Nia +' +
-      sk1(6 * paPct(Char.prog().passiveLevel)) +
-      '% ke musuh itu.'
-    );
-  return Char.data(id).tl[i].t;
+  var d = Char.data(id),
+    t = d.tl[i].t,
+    s = d.pas.skala;
+  return s ? t.replace('{total}', sk1(s.markStar2 * paPct(s, Char.prog(id).passiveLevel))) : t;
 }
 var SK_KEY = ['ultimateLevel', 'skill1Level', 'skill2Level'];
 function ndSkLv(i, id) {

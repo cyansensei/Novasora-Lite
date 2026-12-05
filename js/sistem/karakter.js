@@ -11,7 +11,7 @@ import { DATA } from '../inti/simpanan.js';
        Char.info(id)      karakter yang bisa dipasang di Formation {id, nama, warna, stat?}, atau null
        Char.aktif()       id karakter yang sedang dibuka di halaman detail (awal 'nia'); Char.setAktif(id) mengubahnya
        Char.dataAktif()   Char.data(Char.aktif())
-       Char.senjata(id)   nama Unique Weapon ('Tidal Heart' untuk Nia; lainnya belum bernama)
+       Char.senjata(id)   nama Unique Weapon ('Unique Weapon' bila belum diberi nama di data karakter)
        Char.nama(id)      nama karakter dari id (id tak dikenal dikembalikan apa adanya)
        Char.formAktif()   nomor form tim yang dipilih (0-3)
        Char.setForm(n)    pilih form tim
@@ -63,7 +63,8 @@ var Char = {
     return Char.data(aktifId);
   },
   senjata: function (id) {
-    return (id || aktifId) === 'nia' ? 'Tidal Heart' : 'Unique Weapon';
+    var d = Char.data(id || aktifId);
+    return (d && d.tampilan.senjata) || 'Unique Weapon';
   },
   semua: function () {
     return DATA.chars || [];

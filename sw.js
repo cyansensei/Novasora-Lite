@@ -1,5 +1,5 @@
 /* Service worker: jaringan dulu (selalu dapat versi terbaru), cache sebagai cadangan offline. */
-var CACHE = 'novasora-732202a8ff';
+var CACHE = 'novasora-420546395d';
 var FILES = [
   './',
   './index.html',

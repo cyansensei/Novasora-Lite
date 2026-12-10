@@ -11,7 +11,7 @@ var CYAN = {
     CRT_DMG: 70,
     CRT_RATE: 15,
     SPD: 125,
-    ATK_SPD: 110,
+    ATK_SPD: 200,
     MP_REGEN: 2,
     HEALING: 10,
     CDR: 0,

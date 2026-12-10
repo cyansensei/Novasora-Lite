@@ -11,7 +11,7 @@ var ELYSIA = {
     CRT_DMG: 50,
     CRT_RATE: 5,
     SPD: 105,
-    ATK_SPD: 95,
+    ATK_SPD: 150,
     MP_REGEN: 3,
     HEALING: 100,
     CDR: 0,

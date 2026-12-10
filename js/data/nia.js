@@ -25,7 +25,7 @@ var NIA = {
     CRT_DMG: 55,
     CRT_RATE: 8,
     SPD: 105,
-    ATK_SPD: 100,
+    ATK_SPD: 150,
     MP_REGEN: 3,
     HEALING: 10,
     CDR: 0,

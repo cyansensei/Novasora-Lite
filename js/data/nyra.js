@@ -11,7 +11,7 @@ var NYRA = {
     CRT_DMG: 65,
     CRT_RATE: 14,
     SPD: 110,
-    ATK_SPD: 100,
+    ATK_SPD: 200,
     MP_REGEN: 2,
     HEALING: 10,
     CDR: 0,

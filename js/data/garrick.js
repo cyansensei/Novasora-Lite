@@ -11,7 +11,7 @@ var GARRICK = {
     CRT_DMG: 50,
     CRT_RATE: 5,
     SPD: 90,
-    ATK_SPD: 90,
+    ATK_SPD: 150,
     MP_REGEN: 2,
     HEALING: 10,
     CDR: 0,
